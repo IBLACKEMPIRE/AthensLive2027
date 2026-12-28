@@ -15,7 +15,7 @@ An offline-first web app for a family trip to Athens, 29 December 2026 to 4 Janu
 
 ## Publish
 
-Settings > Pages > Source: GitHub Actions, then push to `main` or run the workflow by hand. GitHub Pages is free for public repositories. The workflow downloads the Greece extract from Geofabrik, builds the Athens map pack and publishes everything. The map build is cached until `tools/build_map.py` changes.
+Push to `main` or run the workflow by hand. It updates the `gh-pages` branch, which GitHub Pages serves. If Pages is set to build from a branch, a push made by the workflow may not refresh the site on its own; push any commit to `gh-pages` to refresh it. GitHub Pages is free for public repositories. The workflow downloads the Greece extract from Geofabrik, builds the Athens map pack and publishes everything. The map build is cached until `tools/build_map.py` changes.
 
 To host it elsewhere, download `athens-live-site` from the latest workflow run, unzip it and upload the folder to any HTTPS static host.
 

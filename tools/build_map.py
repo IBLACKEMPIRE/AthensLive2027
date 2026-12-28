@@ -6,7 +6,7 @@
 Writes athens.pmtiles (map), graph.bin.gz (walking network), pois.json.gz (search)
 and manifest.json. Data (c) OpenStreetMap contributors, ODbL 1.0.
 """
-import sys, os, json, gzip, hashlib, math, subprocess, tempfile, datetime
+import sys, os, json, unicodedata, gzip, hashlib, math, subprocess, tempfile, datetime
 import numpy as np, osmium, shapely
 from shapely.geometry import LineString, box, mapping, Point
 from shapely.ops import polygonize, unary_union, linemerge
@@ -23,6 +23,28 @@ CLASS = {'motorway': 1, 'motorway_link': 1, 'trunk': 1, 'trunk_link': 1, 'primar
          'footway': 8, 'path': 8, 'track': 8, 'cycleway': 8, 'steps': 9}
 GREEN = {('leisure', 'park'), ('leisure', 'garden'), ('leisure', 'pitch'), ('landuse', 'forest'), ('landuse', 'grass'), ('landuse', 'recreation_ground'),
          ('natural', 'wood'), ('natural', 'scrub'), ('leisure', 'nature_reserve'), ('landuse', 'cemetery'), ('landuse', 'orchard'), ('landuse', 'vineyard')}
+
+# Greek to Latin, close to ELOT 743 as used on Greek road signs.
+PAIRS = {'ου': 'ou', 'αυ': 'av', 'ευ': 'ev', 'ηυ': 'iv', 'μπ': 'mp', 'ντ': 'nt', 'γγ': 'ng', 'γχ': 'nch', 'γξ': 'nx'}
+ONE = dict(zip('αβγδεζηθικλμνξοπρσςτυφχψω', 'a v g d e z i th i k l m n x o p r s s t y f ch ps o'.split()))
+def latin(name):
+    if not any('\u0370' <= c <= '\u03ff' for c in name): return ''
+    out, i = '', 0
+    dia = lambda c: '\u0308' in unicodedata.normalize('NFD', c)
+    base = lambda c: unicodedata.normalize('NFD', c)[0].lower()
+    while i < len(name):
+        c = name[i]; two = base(c) + base(name[i + 1]) if i + 1 < len(name) else ''
+        start = i == 0 or not name[i - 1].isalpha()
+        if two in PAIRS and not dia(name[i + 1]):
+            r = PAIRS[two]; nxt = base(name[i + 2]) if i + 2 < len(name) else ''
+            if r[-1] == 'v' and (nxt in 'θκξπσςτφχψ' or not nxt.isalpha()): r = r[0] + 'f'
+            if two == 'μπ' and start: r = 'b'
+            n = 2
+        else: r, n = ONE.get(base(c), c), 1
+        if c.isupper() and base(c) in ONE: r = r.upper() if n < len(name) - i and name[i + n].isupper() and len(r) > 1 else r[0].upper() + r[1:]
+        out += r; i += n
+    return out
+def english(t): return t.get('name:en') or t.get('int_name') or latin(t.get('name', ''))
 
 def poi_cat(t):
     a, s, to, r, h = (t.get(k) for k in ('amenity', 'shop', 'tourism', 'railway', 'historic'))
@@ -59,7 +81,7 @@ pois, seen, ways, coast, streets = [], set(), [], [], {}
 def add_poi(t, lat, lon):
     c = poi_cat(t)
     if not c or not (W <= lon <= E and S <= lat <= N): return
-    nm, en = t.get('name'), t.get('name:en') or t.get('int_name')
+    nm, en = t.get('name'), english(t)
     if not (nm or en):
         if c not in ('toilets', 'playground', 'pharmacy', 'money', 'taxi'): return
         nm = ''
@@ -78,7 +100,7 @@ for o in fp:
         if o.location.valid(): add_poi(t, o.location.lat, o.location.lon)
         if t.get('place') and t.get('name') and W <= o.location.lon <= E and S <= o.location.lat <= N:
             r = {'city': 6, 'town': 9, 'suburb': 11, 'village': 11, 'quarter': 13, 'neighbourhood': 13, 'square': 15}.get(t['place'])
-            if r: put('places', Point(o.location.lon, o.location.lat), {'name': t['name'], 'en': t.get('name:en', ''), 'rank': r}, r)
+            if r: put('places', Point(o.location.lon, o.location.lat), {'name': t['name'], 'en': english(t), 'rank': r}, r)
     elif o.is_way():
         hw = t.get('highway'); rail = t.get('railway')
         if not (hw or rail in ('subway', 'rail', 'light_rail', 'tram') or t.get('natural') == 'coastline'): continue
@@ -89,15 +111,15 @@ for o in fp:
         if not line.intersects(frame): continue
         if hw in CLASS:
             k = CLASS[hw]
-            put('roads', line, {'c': k, 'name': t.get('name', ''), 'en': t.get('name:en', ''), 'tn': int(t.get('tunnel') == 'yes')}, {1: 6, 2: 8, 3: 9, 4: 11, 5: 12, 6: 14, 7: 13, 8: 14, 9: 14}[k])
+            put('roads', line, {'c': k, 'name': t.get('name', ''), 'en': english(t), 'tn': int(t.get('tunnel') == 'yes')}, {1: 6, 2: 8, 3: 9, 4: 11, 5: 12, 6: 14, 7: 13, 8: 14, 9: 14}[k])
             if t.get('name') and t['name'] not in streets:
-                m = line.interpolate(.5, normalized=True); streets[t['name']] = [t['name'], t.get('name:en', ''), 'street', round(m.y, 5), round(m.x, 5), '', '']
+                m = line.interpolate(.5, normalized=True); streets[t['name']] = [t['name'], english(t), 'street', round(m.y, 5), round(m.x, 5), '', '']
         elif rail and not hw:
             put('rail', line, {'k': rail, 'tn': int(t.get('tunnel') == 'yes')}, 10)
         if hw and hw not in NOWALK and t.get('area') != 'yes':
             foot, acc = t.get('foot'), t.get('access')
             if foot in ('no', 'private') or (acc in ('no', 'private') and foot not in ('yes', 'designated', 'permissive')): continue
-            ways.append((pts, t.get('name:en') or t.get('name') or '', t.get('name') or '', 1 if hw == 'steps' else 0))
+            ways.append((pts, english(t) or t.get('name') or '', t.get('name') or '', 1 if hw == 'steps' else 0))
     elif o.is_area():
         green = any((k, t.get(k)) in GREEN for k in ('leisure', 'landuse', 'natural'))
         water = t.get('natural') == 'water' or t.get('waterway') == 'riverbank'

@@ -181,7 +181,7 @@ async function showMap() {
     mv.innerHTML = `<div id="mcan"></div><div class="ms"><label class="mq">${ic('search')}<input id="mq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t('searchMap')}" aria-label="${t('searchMap')}"></label><div class="chips" id="chips"></div></div>
       <div class="mc"><button class="ib" data-a="north" aria-label="${t('north')}">${ic('compass')}</button><button class="ib" data-a="d3" aria-label="${t('threeD')}">${ic('box')}</button><button class="ib" data-a="zin" aria-label="${t('zoomIn')}">${ic('plus')}</button><button class="ib" data-a="zout" aria-label="${t('zoomOut')}">${ic('minus')}</button><button class="ib cy" data-a="me" aria-label="${t('recenter')}">${ic('locate-fixed')}</button></div><div id="mp" class="mp" aria-live="polite"></div>`;
     let q; $('#mq').addEventListener('input', () => { clearTimeout(q); q = setTimeout(find, 160); }); chips();
-    try { await mapmod.show($('#mcan'), lang, { onTap: tapMap, onHold: p => meet(null, p), onMove: () => { if (nav) nav.follow = false; } }); } catch (e) { console.error(e); mv.innerHTML = `<div class="mempty">${empty('map', t('error'))}</div>`; return; }
+    try { await mapmod.show($('#mcan'), lang, { onTap: tapMap, onHold: p => meet(null, p), onMove: () => { if (nav) nav.follow = false; } }); } catch (e) { console.error(e); mv.innerHTML = `<div class="mempty">${empty('map', t(/WebGL/i.test(e.message) ? 'noGL' : 'error'))}</div>`; return; }
   } else mapmod.map?.resize();
   if (cat && !poi && !nav && !pick) find(); else { pins(); panel(); } if (watch == null) gps(); else onPos();
 }
