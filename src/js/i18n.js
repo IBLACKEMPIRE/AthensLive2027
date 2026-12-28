@@ -72,6 +72,21 @@ msgT|Message in English, ready to send|הודעה באנגלית, מוכנה ל�
 copy|Copy|העתקה|نسخ|Αντιγραφή
 noBookT|No booking needed|לא צריך להזמין|لا حاجة للحجز|Χωρίς κράτηση
 checked28|Checked on 28 December 2026. Confirm prices and times on the official page.|נבדק ב־28 בדצמבר 2026. ודאו מחירים ושעות בעמוד הרשמי.|تم التحقق في 28 ديسمبر 2026. تأكدوا من الموقع الرسمي.|Έλεγχος 28/12/2026. Επιβεβαιώστε στην επίσημη σελίδα.
+airport|Airport to hotel|משדה התעופה למלון|من المطار إلى الفندق|Αεροδρόμιο – ξενοδοχείο
+airportS|The cheap way, step by step|הדרך הזולה, צעד אחר צעד|الطريقة الأرخص خطوة بخطوة|Ο οικονομικός τρόπος, βήμα βήμα
+bestPick|Our pick for you|הבחירה שלנו בשבילכם|اختيارنا لكم|Η πρότασή μας
+bothWays|There and back, everyone together|הלוך ושוב, כולם יחד|ذهاباً وإياباً للجميع|Μετ’ επιστροφής, για όλους
+saves|{v} less than taxis|חיסכון של {v} לעומת מוניות|أقل بـ {v} من التاكسي|{v} λιγότερα από τα ταξί
+under6|Children under 6 (they ride free)|ילדים מתחת לגיל 6 (נוסעים חינם)|أطفال دون 6 سنوات (مجاناً)|Παιδιά κάτω των 6 (δωρεάν)
+compare|All the options|כל האפשרויות|كل الخيارات|Όλες οι επιλογές
+arrive|On arrival|ביום ההגעה|عند الوصول|Κατά την άφιξη
+goBack|Back to the airport, 4 January|חזרה לשדה התעופה, 4 בינואר|العودة إلى المطار، 4 يناير|Επιστροφή, 4 Ιανουαρίου
+walkFromSt|Walk from the station|הליכה מהתחנה למלון|المشي من المحطة|Περπάτημα από τον σταθμό
+whenVan|When a van is worth it|מתי עדיף ואן|متى يفضل الفان|Πότε αξίζει το βαν
+vanSite|Van from €82|ואן החל מ־82 אירו|فان من ‎€82|Βαν από €82
+watchOut|Watch your bags|לשמור על התיקים|انتبهوا للحقائب|Προσοχή στις τσάντες
+timetable|Official timetable|לוח זמנים רשמי|الجدول الرسمي|Επίσημο ωράριο
+kidsFare|Children aged 6 and over count as a full ticket here, because the reduced fare needs a personal card.|ילדים מגיל 6 מחושבים כאן כרגיל, כי להנחה צריך כרטיס אישי.|الأطفال من 6 سنوات محسوبون بالسعر الكامل لأن التخفيض يتطلب بطاقة شخصية.|Παιδιά από 6 ετών υπολογίζονται με πλήρες εισιτήριο.
 bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
 dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
 getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη

@@ -76,3 +76,9 @@ test('taxi fares follow the official tariff and links carry the trip', async () 
 test('booking list is complete in every language', async () => {
   const { BEFORE, FOOD, NOBOOK } = await import('../src/js/before.js'); for (const x of [...BEFORE.flatMap(b => [b.name, b.when, b.text]), ...FOOD.flatMap(f => [f.area, f.text]), NOBOOK]) assert.ok(x.length === 4 && x.every(Boolean)); assert.equal(new Set(BEFORE.map(b => b.id)).size, BEFORE.length);
 });
+test('airport ride: totals, trains and the saved plan', async () => {
+  const { options, trains } = await import('../src/js/airport.js'), { update } = await import('../src/js/seed.js'), v = o => Object.fromEntries(o.map(x => [x.id, x.v]));
+  assert.deepEqual(v(options(6)), { metro: 96, bus: 80.4, van: 164, taxi: 200 }); assert.equal(v(options(6, 2)).metro, 64); assert.equal(v(options(6, 2)).taxi, 200);
+  assert.deepEqual(trains('15:45'), ['15:46', '16:22', '16:58']); assert.equal(trains('06:00')[0], '06:10'); assert.deepEqual(trains('23:30'), ['23:34']);
+  const o = update({ plan: [{ id: 'x', date: '2026-12-29', time: '16:10', icon: 'car-taxi-front', title: ['Transfer to the hotel'], done: true }], check: [], favs: [] }, 2); assert.equal(o.plan[0].go, 'airport'); assert.equal(o.plan[0].time, '16:10'); assert.equal(o.plan[0].done, true); assert.equal(o.rev, 3);
+});
