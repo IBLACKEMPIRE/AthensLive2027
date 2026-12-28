@@ -192,7 +192,7 @@ export function defaults() {
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
     plan: PLAN.map(a => ({ id: uid(), ...a })), expenses: [], rate: { v: null, ts: 0 }, target: null,
-    meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false,
+    meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {},
   };
 }
 

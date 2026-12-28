@@ -68,3 +68,11 @@ test('a day becomes stops and hops', async () => {
   const out = dayStops([{ time: '05:00', icon: 'bed' }, { time: '05:45', icon: 'car-taxi-front', place: 'far' }, { time: '06:50', icon: 'luggage', place: 'far' }], hotel, place, { departure: true }); assert.deepEqual(out.map(x => x.time), ['05:00', '06:50']); assert.equal(dayLegs(out, null)[0].ride, true);
   assert.match(gmapsDay(s), /origin=37\.98500,23\.72700&destination=37\.98500,23\.72700&waypoints=/); assert.equal(dayStops([], {}, place).length, 0);
 });
+test('taxi fares follow the official tariff and links carry the trip', async () => {
+  const { fare, cars, uber, AIRPORT } = await import('../src/js/ride.js'), a = { lat: 37.985, lon: 23.727 }, b = { lat: 38.0011, lon: 23.7382, name: 'Open Market, Athens' };
+  assert.deepEqual(fare(AIRPORT, a), { lo: 50, hi: 50, flat: true }); assert.equal(fare(a, AIRPORT, true).lo, 65); const f = fare(a, b), n = fare(a, b, true); assert.ok(f.lo === 4 && f.hi > f.lo && f.hi < 9 && n.hi >= f.hi); const z = fare(a, { lat: 37.9812, lon: 23.9074 }); assert.ok(!z.flat && z.lo > 15 && z.hi < 40);
+  assert.deepEqual([1, 4, 5, 6, 9].map(cars), [1, 1, 2, 2, 3]); assert.match(uber(null, b), /pickup=my_location&dropoff\[latitude\]=38.0011&dropoff\[longitude\]=23.7382&dropoff\[nickname\]=Open%20Market%2C%20Athens$/);
+});
+test('booking list is complete in every language', async () => {
+  const { BEFORE, FOOD, NOBOOK } = await import('../src/js/before.js'); for (const x of [...BEFORE.flatMap(b => [b.name, b.when, b.text]), ...FOOD.flatMap(f => [f.area, f.text]), NOBOOK]) assert.ok(x.length === 4 && x.every(Boolean)); assert.equal(new Set(BEFORE.map(b => b.id)).size, BEFORE.length);
+});

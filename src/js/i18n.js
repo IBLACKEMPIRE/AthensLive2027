@@ -37,6 +37,41 @@ videoInfo|Video and info|סרטון ומידע|فيديو ومعلومات|Βί�
 dayMap|Today’s route|המסלול של היום|مسار اليوم|Η διαδρομή της ημέρας
 dayStops|Stops, times and distances|תחנות, שעות ומרחקים|المحطات والأوقات والمسافات|Στάσεις, ώρες και αποστάσεις
 orRide|long walk, consider the metro or a taxi|הליכה ארוכה, אפשר במטרו או במונית|مشي طويل، يمكن بالمترو أو التاكسي|μεγάλη διαδρομή, ίσως μετρό ή ταξί
+taxi|Taxi|מונית|تاكسي|Ταξί
+before|Book ahead|הזמנות|الحجوزات|Κρατήσεις
+beforeT|Before you fly|לפני הטיסה|قبل السفر|Πριν το ταξίδι
+beforeS|Tickets, tables and rides: {a} of {b} done|כרטיסים, מסעדות ונסיעות: {a} מתוך {b} בוצעו|تذاكر ومطاعم ومواصلات: {a} من {b}|Εισιτήρια, τραπέζια, μεταφορές: {a} από {b}
+orderTaxi|Order a taxi|הזמנת מונית|اطلب تاكسي|Κλήση ταξί
+rideFrom|From|מאיפה|من|Από
+estHotel|Until your location is on in Athens, the estimate is from the hotel.|עד שהמיקום יופעל באתונה, ההערכה מחושבת מהמלון.|إلى أن يعمل تحديد الموقع في أثينا، يُحسب التقدير من الفندق.|Μέχρι να ενεργοποιηθεί η θέση στην Αθήνα, η εκτίμηση είναι από το ξενοδοχείο.
+rideTo|To|לאן|إلى|Προς
+myLoc|My location|המיקום שלי|موقعي|Η θέση μου
+estFare|Estimated price for one car|הערכת מחיר למונית אחת|السعر التقديري لسيارة|Εκτίμηση για ένα ταξί
+flatFare|Fixed official price for one car|מחיר רשמי קבוע למונית אחת|سعر رسمي ثابت لسيارة|Σταθερή επίσημη τιμή
+nightFare|00:00–05:00: {v}|בין 00:00 ל־05:00: {v}|00:00–05:00: ‏{v}|00:00–05:00: {v}
+carsN|{n} passengers need {c} standard taxis: {v} in total|{n} נוסעים צריכים {c} מוניות רגילות: יחד {v}|{n} ركاب يحتاجون {c} سيارات: المجموع {v}|{n} επιβάτες, {c} ταξί: σύνολο {v}
+fareNote|Worked out from the official tariff, not a live quote. The app shows its own price before you order.|חישוב לפי התעריף הרשמי, לא הצעת מחיר חיה. המחיר של כל אפליקציה מופיע אצלה לפני ההזמנה.|محسوب حسب التعرفة الرسمية وليس سعراً مباشراً. يعرض التطبيق سعره قبل الطلب.|Υπολογισμός από το επίσημο τιμολόγιο, όχι ζωντανή τιμή.
+openApp|Open {a}|פתיחת {a}|افتح {a}|Άνοιγμα {a}
+pasteDest|The address is copied when you tap. Paste it as the destination.|הכתובת מועתקת בלחיצה. מדביקים אותה כיעד באפליקציה.|يُنسخ العنوان عند الضغط. الصقوه كوجهة.|Η διεύθυνση αντιγράφεται. Επικολλήστε την ως προορισμό.
+cheapT|How to pay less|איך לשלם פחות|كيف تدفعون أقل|Πώς να πληρώσετε λιγότερο
+cheap1|Every app sends a licensed taxi at the same tariff. Open Uber and Bolt, compare the two prices and order the lower one.|כל האפליקציות שולחות מונית מורשית באותו תעריף. פתחו Uber ו־Bolt, השוו את שני המחירים והזמינו את הזול.|كل التطبيقات ترسل تاكسي مرخصاً بالتعرفة نفسها. قارنوا بين Uber وBolt واطلبوا الأرخص.|Όλες στέλνουν ταξί με το ίδιο τιμολόγιο. Συγκρίνετε Uber και Bolt.
+cheap2|For six people, also check one XL car in Freenow before you order two taxis.|לשישה נוסעים, בדקו גם רכב XL אחד ב־Freenow לפני שמזמינים שתי מוניות.|لستة أشخاص، تحققوا أيضاً من سيارة XL واحدة في Freenow.|Για έξι άτομα δείτε και ένα XL στο Freenow.
+cheap3|The metro is much cheaper in the centre: €1.20 a person. To the airport it is €9 a person.|במרכז המטרו זול בהרבה: €1.20 לאדם. לשדה התעופה €9 לאדם.|المترو أرخص بكثير في الوسط: ‎€1.20 للشخص، وإلى المطار ‎€9.|Το μετρό είναι πιο φθηνό: €1,20, προς αεροδρόμιο €9.
+trackT|Follow the ride|מעקב אחרי הנסיעה|تتبع الرحلة|Παρακολούθηση
+track1|After ordering, the taxi app shows the car on a map, the driver and the plate number. Use its Share trip button to let the family follow you.|אחרי ההזמנה רואים באפליקציית המוניות את הרכב על המפה, את הנהג ואת מספר הרכב. בכפתור שיתוף הנסיעה שלה המשפחה יכולה לעקוב.|بعد الطلب يعرض التطبيق السيارة على الخريطة والسائق ورقم اللوحة. استخدموا زر مشاركة الرحلة.|Η εφαρμογή δείχνει το όχημα στον χάρτη, τον οδηγό και την πινακίδα. Μοιραστείτε τη διαδρομή.
+noDest|Choose a destination|בחרו יעד|اختاروا وجهة|Επιλέξτε προορισμό
+setHotel|Save the hotel’s location to use it here|שמרו את מיקום המלון כדי להשתמש בו כאן|احفظوا موقع الفندق لاستخدامه هنا|Αποθηκεύστε τη θέση του ξενοδοχείου
+tickets|Tickets|כרטיסים|تذاكر|Εισιτήρια
+register|Registration|הרשמה|التسجيل|Εγγραφή
+bookTable|Book a table|הזמנת שולחן|حجز طاولة|Κράτηση
+toCheckin|To check-in|לצ׳ק־אין|لتسجيل الدخول|Για check-in
+closesAt|Do it before {t}|לסיים עד {t}|أنجزوه قبل {t}|Έως {t}
+foodT|Restaurants|מסעדות|مطاعم|Εστιατόρια
+foodNote|Confirm by phone that they are open on your date. Most tavernas are fine without a booking at lunch.|ודאו בטלפון שהמקום פתוח בתאריך שלכם. ברוב הטברנות אין צורך להזמין לצהריים.|تأكدوا هاتفياً أن المكان مفتوح في تاريخكم.|Επιβεβαιώστε ότι είναι ανοιχτά την ημέρα σας.
+msgT|Message in English, ready to send|הודעה באנגלית, מוכנה לשליחה|رسالة بالإنجليزية جاهزة|Μήνυμα στα αγγλικά
+copy|Copy|העתקה|نسخ|Αντιγραφή
+noBookT|No booking needed|לא צריך להזמין|لا حاجة للحجز|Χωρίς κράτηση
+checked28|Checked on 28 December 2026. Confirm prices and times on the official page.|נבדק ב־28 בדצמבר 2026. ודאו מחירים ושעות בעמוד הרשמי.|تم التحقق في 28 ديسمبر 2026. تأكدوا من الموقع الرسمي.|Έλεγχος 28/12/2026. Επιβεβαιώστε στην επίσημη σελίδα.
 bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
 dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
 getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη
