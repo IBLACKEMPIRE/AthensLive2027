@@ -12,7 +12,12 @@ documents|Documents|מסמכים|المستندات|Έγγραφα
 budget|Budget|תקציב|الميزانية|Έξοδα
 places|Places|מקומות|الأماكن|Μέρη
 transport|Transport|תחבורה|المواصلات|Μετακίνηση
-festive|Holidays|חגים|الأعياد|Γιορτές
+festive|Christmas markets|שוקי חג המולד|أسواق الميلاد|Χριστουγεννιάτικες αγορές
+events|Holiday events|אירועי החג|فعاليات العيد|Εκδηλώσεις
+todo|To do today|לעשות היום|مهام اليوم|Σήμερα να γίνουν
+fromHotel|{m} min walk from the hotel|{m} דק׳ הליכה מהמלון|{m} دقيقة مشياً من الفندق|{m}′ με τα πόδια από το ξενοδοχείο
+farHotel|Take the metro or a taxi from the hotel|מהמלון: מטרו או מונית|من الفندق: مترو أو تاكسي|Μετρό ή ταξί από το ξενοδοχείο
+inPlan|In your plan: {d}|בתוכנית: {d}|في البرنامج: {d}|Στο πρόγραμμα: {d}
 phrasebook|Greek phrases|ביטויים ביוונית|عبارات يونانية|Φράσεις
 emergency|Emergency|חירום|الطوارئ|Έκτακτη ανάγκη
 weather|Weather|מזג אוויר|الطقس|Καιρός

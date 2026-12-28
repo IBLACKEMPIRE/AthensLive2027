@@ -33,6 +33,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Walking routes, turn-by-turn, rerouting, avoiding steps | Offline, on real OpenStreetMap paths, while the app is open |
 | Family positions | Last position someone sent, by message or QR code. Not live |
 | Meeting points | Works offline |
+| Christmas markets with walking time from the hotel, and a to-do list per day | Works offline |
 | Weather | Saved from Open-Meteo when online, with a timestamp |
 | Greek phrases | Text offline. Speech needs a Greek voice on the phone |
 | Reminders | By adding the plan to the phone calendar |

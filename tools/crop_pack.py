@@ -4,7 +4,7 @@ import sys, os, gzip, json, math, numpy as np
 from pmtiles.reader import Reader, MmapSource, all_tiles
 from pmtiles.writer import Writer
 from pmtiles.tile import zxy_to_tileid
-src, out = sys.argv[1:3]; W, S, E, N = 23.714, 37.962, 23.757, 37.988; os.makedirs(out, exist_ok=True)
+src, out = sys.argv[1:3]; W, S, E, N = 23.704, 37.962, 23.757, 38.006; os.makedirs(out, exist_ok=True)
 def xy(lon, lat, z):
     n = 2 ** z; r = math.radians(lat); return int((lon + 180) / 360 * n), int((1 - math.asinh(math.tan(r)) / math.pi) / 2 * n)
 with open(f'{src}/athens.pmtiles', 'rb') as f, open(f'{out}/athens.pmtiles', 'wb') as o:

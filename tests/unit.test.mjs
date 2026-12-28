@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import zlib from 'node:zlib';
 import { Graph, dist, search, parseLoc, settle, zoned, progress } from '../src/js/geo.js';
-import { migrate } from '../src/js/store.js'; import { defaults, PLACES, PLAN, TRANSPORT, FESTIVE, CHECK, PHRASES, DATES } from '../src/js/seed.js'; import { STR } from '../src/js/i18n.js';
+import { migrate } from '../src/js/store.js'; import { defaults, PLACES, PLAN, TRANSPORT, FESTIVE, CHECK, PHRASES, DATES, MARKETS, TODO } from '../src/js/seed.js'; import { STR } from '../src/js/i18n.js';
 const dir = process.env.MAP || '/tmp/map', raw = zlib.gunzipSync(fs.readFileSync(dir + '/graph.bin.gz'));
 const g = new Graph(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
 // Reference answer: plain Dijkstra between graph nodes.
@@ -35,6 +35,6 @@ test('trip data checks', () => { assert.throws(() => migrate({})); assert.throws
 test('every text has four languages, every plan item is valid', () => {
   for (const k in STR) assert.equal(STR[k].filter(Boolean).length, 4, k);
   const four = x => assert.ok(Array.isArray(x) && x.length === 4 && x.every(Boolean), JSON.stringify(x).slice(0, 80));
-  for (const p of PLACES) { four(p.name); four(p.info); } for (const p of [...TRANSPORT, ...FESTIVE]) { four(p.name); four(p.text); } CHECK.forEach(four); PHRASES.forEach(p => assert.equal(p.length, 5));
+  for (const p of PLACES) { four(p.name); four(p.info); } for (const p of [...TRANSPORT, ...FESTIVE]) { four(p.name); four(p.text); } CHECK.forEach(four); TODO.forEach(x => { assert.ok(DATES.includes(x[0])); four(x[1]); }); for (const m of MARKETS) { assert.ok(PLACES.some(p => p.id === m.place) || (m.lat && m.name)); if (m.name) four(m.name); if (m.text) four(m.text); } for (const d of DATES) { const T = PLAN.filter(a => a.date === d && a.time).map(a => a.time); assert.deepEqual(T, [...T].sort(), d); assert.equal(new Set(T).size, T.length); } PHRASES.forEach(p => assert.equal(p.length, 5));
   const ids = new Set(PLACES.map(p => p.id)); for (const a of PLAN) { four(a.title); if (a.note) four(a.note); assert.ok(!a.place || ids.has(a.place)); assert.ok(DATES.includes(a.date)); }
 });
