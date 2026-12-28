@@ -4,6 +4,14 @@ const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs
 export const stats = { ranges: 0, failAfter: Infinity };
 /** A small Nostr relay for tests: checks signatures, stores events, replaces events with the same d tag. */
 export const relay = { log: [], off: false };
+/** A small Blossom server for tests: checks the signed permission and the hash. */
+export const vault = { m: new Map(), off: false };
+async function vaultServe(q, r) {
+  const { schnorr } = await import('@noble/curves/secp256k1.js'), { createHash } = await import('node:crypto'), un = h => Uint8Array.from(Buffer.from(h, 'hex')), sum = b => createHash('sha256').update(b).digest('hex'), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization', 'access-control-allow-methods': '*' }, end = (c, b) => { r.writeHead(c, H); r.end(b); };
+  if (vault.off) return q.socket.destroy(); if (q.method === 'OPTIONS') return end(204); const x = q.url.split('/').pop(), ok = (act, hash) => { try { const e = JSON.parse(Buffer.from(q.headers.authorization.split(' ')[1], 'base64')), id = sum(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])); return id === e.id && e.kind === 24242 && schnorr.verify(un(e.sig), un(e.id), un(e.pubkey)) && e.tags.some(t => t[0] === 't' && t[1] === act) && e.tags.some(t => t[0] === 'x' && t[1] === hash) && e.pubkey; } catch { return false; } };
+  if (q.method === 'PUT') { const c = []; for await (const b of q) c.push(b); const b = Buffer.concat(c), h = sum(b), pk = ok('upload', h); if (!pk) return end(401); vault.m.set(h, { b, pk }); return end(200, JSON.stringify({ sha256: h })); }
+  const v = vault.m.get(x); if (!v) return end(404); if (q.method === 'DELETE') { if (ok('delete', x) !== v.pk) return end(403); vault.m.delete(x); return end(204); } end(200, q.method === 'HEAD' ? undefined : v.b);
+}
 async function attach(server) {
   const { WebSocketServer } = await import('ws'), { schnorr } = await import('@noble/curves/secp256k1.js'), { createHash } = await import('node:crypto'), un = h => Uint8Array.from(Buffer.from(h, 'hex')), d = e => e.tags.find(t => t[0] === 'd')?.[1];
   const ws = new WebSocketServer({ noServer: true }), subs = new Map(), fits = (f, e) => f.kinds.includes(e.kind) && f.authors.includes(e.pubkey) && (!f.since || e.created_at >= f.since);
@@ -13,6 +21,7 @@ async function attach(server) {
   }); }); });
 }
 export const serve = (dir, port, base = '/AthensLive2027') => new Promise(ok => { const s = http.createServer((q, r) => {
+  if (q.url.startsWith('/vault')) return vaultServe(q, r).catch(e => { console.error(e); r.destroy(); });
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (!p.startsWith(base + '/')) { r.writeHead(404); return r.end(); } p = path.join(dir, path.normalize(p.slice(base.length))); if (p.endsWith('/')) p += 'index.html';
   if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } const b = fs.readFileSync(p), h = { 'content-type': T[path.extname(p)] || 'application/octet-stream', 'accept-ranges': 'bytes' }, m = /bytes=(\d+)-(\d+)/.exec(q.headers.range || '');
   if (m) { if (++stats.ranges > stats.failAfter) return q.socket.destroy(); const c = b.subarray(+m[1], +m[2] + 1); r.writeHead(206, { ...h, 'content-length': c.length, 'content-range': `bytes ${m[1]}-${+m[1] + c.length - 1}/${b.length}` }); return r.end(c); } r.writeHead(200, h); r.end(b); }).listen(port, () => attach(s).then(() => ok(s), () => ok(s))); });

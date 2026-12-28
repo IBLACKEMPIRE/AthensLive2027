@@ -22,7 +22,7 @@ export async function open(key) {
 }
 
 // ---- the shared part of the trip, one entry per item; the newest change to an item wins
-const LISTS = ['plan', 'check', 'meeting', 'expenses', 'members', 'contacts', 'flights'], ONE = ['hotel', 'rate', 'target', 'booked'], OK = new RegExp(`^(?:(${LISTS.join('|')})/[\\w-]{1,40}|o/(${ONE.join('|')}))$`);
+const LISTS = ['plan', 'check', 'meeting', 'expenses', 'members', 'contacts', 'flights', 'photos', 'shared'], ONE = ['hotel', 'rate', 'target', 'booked'], OK = new RegExp(`^(?:(${LISTS.join('|')})/[\\w-]{1,40}|o/(${ONE.join('|')}))$`);
 export const flat = s => { const o = {}; for (const l of LISTS) for (const x of s[l]) o[`${l}/${x.id}`] = JSON.stringify(x); for (const k of ONE) o['o/' + k] = JSON.stringify(s[k] ?? null); return o; };
 /** Entries that changed since the last look. Updates base and times. */
 export function changes(s, f, now) {
@@ -30,12 +30,15 @@ export function changes(s, f, now) {
   for (const k in cur) if (f.base[k] !== cur[k]) add(k, cur[k]); for (const k in f.base) if (f.base[k] != null && !(k in cur)) add(k, null); return out;
 }
 const num = x => { if (x && 'lat' in x) { x.lat = x.lat == null ? null : +x.lat; x.lon = x.lon == null ? null : +x.lon; } return x; };
+const at = x => /^20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d$/.test(x), hs = a => Array.isArray(a) && a.length > 0 && a.length < 200 && a.every(x => /^[0-9a-f]{64}$/.test(x));
+/** Album entries and shared documents from other phones must have the right shape. */
+export const okItem = (l, v) => l === 'photos' ? at(v.at) && isKey(v.k) && hs(v.tp) && hs(v.fp) && /^(image|video)\/[\w.+-]{1,40}$/.test(v.ty) && !(v.c && typeof v.c !== 'string') : l === 'shared' ? isKey(v.k) && hs(v.fp) && typeof v.name === 'string' && /^[\w.+-]{1,40}\/[\w.+-]{1,80}$/.test(v.type) : true;
 export function merge(s, f, ops) {
   let n = 0;
   for (const [k, t, v] of ops) {
     if (!OK.test(k) || !(t > (f.t[k] || 0)) || t > Date.now() + 864e5) continue; const [l, id] = k.split('/');
     if (l === 'o') { if (v != null && typeof v !== (id === 'target' ? 'number' : 'object')) continue; if (v == null && id !== 'target') continue; s[id] = num(v); }
-    else if (v == null) s[l] = s[l].filter(x => x.id !== id); else { if (typeof v !== 'object' || v.id !== id || (l === 'expenses' && !(v.amount > 0 && Array.isArray(v.who)))) continue; num(v); const i = s[l].findIndex(x => x.id === id); i < 0 ? s[l].push(v) : s[l][i] = v; }
+    else if (v == null) s[l] = s[l].filter(x => x.id !== id); else { if (typeof v !== 'object' || v.id !== id || (l === 'expenses' && !(v.amount > 0 && Array.isArray(v.who))) || !okItem(l, v)) continue; num(v); const i = s[l].findIndex(x => x.id === id); i < 0 ? s[l].push(v) : s[l][i] = v; }
     f.t[k] = t; f.base[k] = v == null ? null : JSON.stringify(v); n++;
   }
   return n;
@@ -44,8 +47,8 @@ export function merge(s, f, ops) {
 // ---- the live group on this phone
 export let F = null; let box = null, socks = [], on = {}, parts = new Map(), flushing = false, timer = null, answers = new Set(), hidAt = 0; export let state = 'off';
 const keep = () => db.put('kv', 'fam', structuredClone(F)), set = x => { if (state !== x) { state = x; on.state?.(); } }, now = () => (F.clock = Math.max(Date.now(), (F.clock || 0) + 1));
-const fresh = key => ({ key, dev: rnd(6), base: flat(S), t: {}, msgs: [], out: [], ids: [], last: 0, seen: 0, live: false, joining: false, hi: 0, clock: 0 });
-export async function boot(h) { on = h; F = (await db.get('kv', 'fam')) || null; if (F) await connect(); addEventListener('online', () => F && connect()); addEventListener('offline', () => F && set('wait')); document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (F && (Date.now() - hidAt > 15000 || !up())) connect(); }); }
+const fresh = key => ({ v: 2, key, dev: rnd(6), base: flat(S), t: {}, msgs: [], out: [], ids: [], last: 0, seen: 0, live: false, joining: false, hi: 0, clock: 0 });
+export async function boot(h) { on = h; F = (await db.get('kv', 'fam')) || null; if (F && F.v !== 2) { F.v = 2; F.last = 0; F.ids = []; await keep(); } if (F) await connect(); addEventListener('online', () => F && connect()); addEventListener('offline', () => F && set('wait')); document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (F && (Date.now() - hidAt > 15000 || !up())) connect(); }); }
 /** Start a group from the trip on this phone. */
 export async function create() { F = fresh(newKey()); await keep(); await connect(); await snap(true); }
 /** full: take the whole trip from the group. origin: the trip file both phones started from, so that later edits on this phone are sent too. */
@@ -75,6 +78,8 @@ function dial(s) {
 /** True once at least one relay has stored the event. */
 const publish = e => new Promise(ok => { const l = socks.filter(s => s.ok); let left = l.length; if (!left) return ok(false); const end = setTimeout(() => ok(false), 9000); for (const s of l) { s.acks.set(e.id, v => { if (v) { clearTimeout(end); ok(true); } else if (!--left) { clearTimeout(end); ok(false); } }); try { s.ws.send(JSON.stringify(['EVENT', e])); } catch { } } });
 async function snap(full, re = '') { const ops = Object.keys(F.base).filter(k => full || F.t[k]).map(k => [k, F.t[k] || 1, F.base[k] == null ? null : JSON.parse(F.base[k])]); await post({ k: 'snap', id: rnd(9), re, full: !!full, ops, msgs: F.msgs.slice(-40), locs: S.locs }); }
+/** Leaves a complete copy with the relays, so that someone invited can join while the other phones are closed. */
+export async function offer() { if (!F || F.joining) return; await changed(true); await snap(true); }
 async function hello() { F.hi = Date.now(); const id = rnd(9); F.hid = id; await post({ k: 'hi', id, full: !!F.joining }); }
 async function got(m) {
   if (!F) return; const [, id, i, n, d] = /^(\w+)\.(\d+)\.(\d+)\.([\w-]+)$/.exec(m.content || '') || []; if (!id || F.ids.includes(id) || +n > MAX) return;

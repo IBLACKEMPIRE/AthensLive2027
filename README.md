@@ -9,7 +9,7 @@ An offline-first web app for a family trip to Athens, 29 December 2026 to 4 Janu
 1. Open the site: `https://iblackempire.github.io/AthensLive2027/`
 2. **iPhone:** in Safari, tap Share, then Add to Home Screen. **Android:** in Chrome, open the menu and tap Install app.
 3. Open Athens Live **from the Home Screen**. On iPhone the installed app keeps separate data from Safari, so do the next steps there.
-4. More > Settings > Import trip file.
+4. Open the family invitation link, or More > Settings > Import trip file.
 5. More > Offline map > Download, on Wi-Fi.
 6. Turn on airplane mode, close the app, open it again and check the plan and the map.
 
@@ -35,6 +35,8 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Walking time, distance and when to leave before each stop in the plan | Offline after the map download |
 | Before you fly: tickets, tables, check-in, with links and ticks | Links need internet |
 | Family group: chat, locations, one shared trip on all phones | Needs internet; works offline and sends later. Encrypted on the phone (AES-256-GCM), kept and passed on by four public Nostr relays. The key is only in the invitation link or the private family file |
+| Family album: photos and videos from everyone, arranged by capture time; slideshow; film (MP4, made on the phone); ZIP by day | Needs internet to share. Photos are resized to 2560 px and lose their location; videos up to 300 MB go as they are. Files are encrypted on the phone and kept on public Blossom servers, which promise no storage time, so the phone that added a file puts it back if it disappears |
+| Shared documents | Only after someone confirms sharing. Encrypted in the same way |
 | Place videos | Streamed from YouTube on tap; needs internet |
 | Appearance | Bright holiday look, night look, or same as phone |
 | Budget in EUR and ILS, shared costs, who owes what | Works offline. The rate is typed in or fetched on request |

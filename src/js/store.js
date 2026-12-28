@@ -27,7 +27,7 @@ export function migrate(x) {
   for (const k in d) if (x[k] !== undefined && x[k] !== null && Array.isArray(d[k]) === Array.isArray(x[k])) o[k] = x[k];
   o.hotel = { ...d.hotel, ...x.hotel };
   const okDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '');
-  o.plan = o.plan.filter(a => a && a.id && okDate(a.date)); o.members = o.members.filter(m => m && m.id);
+  o.plan = o.plan.filter(a => a && a.id && okDate(a.date)); o.members = o.members.filter(m => m && m.id); o.photos = o.photos.filter(p => p && p.id && okDate(String(p.at || '').slice(0, 10)) && p.k); o.shared = o.shared.filter(p => p && p.id && p.k);
   const ids = new Set(o.members.map(m => m.id));
   o.expenses = o.expenses.filter(e => e && e.amount > 0).map(e => ({ ...e, who: (e.who || []).filter(i => ids.has(i)), by: ids.has(e.by) ? e.by : o.members[0]?.id }));
   o.locs = Object.fromEntries(Object.entries(o.locs || {}).filter(([k, l]) => ids.has(k) && isFinite(l?.lat) && isFinite(l?.lon)));

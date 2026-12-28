@@ -95,3 +95,15 @@ test('group: sealed messages, newest change wins, bad data ignored', async () =>
   assert.equal(merge(s2, f2, [[`plan/${id}`, now - 5, { ...s1.plan[0], done: false }]]), 0); s2.plan = s2.plan.filter(p => p.id !== id); assert.equal(merge(s1, f1, changes(s2, f2, now + 9)), 1); assert.ok(!s1.plan.some(p => p.id === id));
   assert.equal(merge(s1, f1, [['me/x', now + 20, 'z'], ['plan/<b>', now + 20, {}], ['plan/ok', now + 20, { id: 'other' }], ['o/hotel', now + 20, null], ['plan/far', now + 9e9, { id: 'far' }]]), 0);
 });
+
+test('album: capture time from photos and videos, wherever the camera clock was', async () => {
+  const { exifDate, mp4Date, isAt, crc32, zip } = await import('../src/js/media.js'), rd = f => new Uint8Array(fs.readFileSync(new URL('./media/' + f, import.meta.url)));
+  assert.equal(exifDate(rd('p1.jpg')), '2026-12-29T16:10:05'); assert.equal(exifDate(rd('p5.jpg')), '2026-12-30T11:00:00'); assert.equal(exifDate(rd('p7.jpg')), '');
+  const mp4 = f => { const u = rd(f); return mp4Date(u.length, async (a, b) => u.slice(a, b)); }; assert.equal(await mp4('v1.mp4'), '2026-12-30T14:00:00'); assert.equal(await mp4('v2.mp4'), '2026-12-31T20:15:00'); assert.equal(await mp4('p1.jpg'), '');
+  assert.ok(isAt('2026-12-30T14:00:00') && !isAt('2026-13-30T14:00:00') && !isAt('x')); assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926);
+  const z = new Uint8Array(await (await zip([{ name: 'א/1.txt', blob: new Blob(['hello']), at: '2026-12-30T14:00:00' }])).arrayBuffer()), { unzipSync } = await import('fflate'); assert.equal(new TextDecoder().decode(unzipSync(z)['א/1.txt']), 'hello');
+});
+test('album: entries from other phones are checked before they are kept', async () => {
+  const { okItem, newKey } = await import('../src/js/sync.js'), h = 'a'.repeat(64), p = { at: '2026-12-30T14:00:00', k: newKey(), tp: [h], fp: [h], ty: 'image/jpeg' };
+  assert.ok(okItem('photos', p)); for (const x of [{ ...p, fp: ['../x'] }, { ...p, ty: 'text/html' }, { ...p, at: '"><b>' }, { ...p, k: 'x' }, { ...p, tp: undefined }]) assert.ok(!okItem('photos', x)); assert.ok(!okItem('shared', { k: p.k, fp: [h], name: 'a', type: '"x' }));
+});

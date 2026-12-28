@@ -107,7 +107,7 @@ startGroup|Start a group|פתיחת קבוצה|إنشاء مجموعة|Δημι�
 joinGroup|Join a group|הצטרפות לקבוצה|انضمام إلى مجموعة|Συμμετοχή σε ομάδα
 invite|Invite the family|הזמנת בני משפחה|دعوة العائلة|Πρόσκληση
 inviteT|Send this link only to the family. Whoever has it can read the group and change the trip.|שלחו את הקישור רק למשפחה. מי שיש לו אותו יכול לקרוא את הקבוצה ולשנות את הטיול.|أرسلوا الرابط للعائلة فقط. من يملكه يمكنه قراءة المجموعة وتعديل الرحلة.|Στείλτε τον σύνδεσμο μόνο στην οικογένεια. Όποιος τον έχει διαβάζει την ομάδα και αλλάζει το ταξίδι.
-inviteIOS|On iPhone: copy the link, open Athens Live from the Home Screen, then Family, Join a group, and paste.|באייפון: העתיקו את הקישור, פתחו את אתונה לייב ממסך הבית, ואז משפחה, הצטרפות לקבוצה, והדביקו.|على iPhone: انسخوا الرابط وافتحوا التطبيق من الشاشة الرئيسية ثم العائلة، انضمام، والصقوه.|Σε iPhone: αντιγράψτε τον σύνδεσμο, ανοίξτε την εφαρμογή από την αρχική οθόνη, Οικογένεια, Συμμετοχή, επικόλληση.
+inviteIOS|On iPhone the link shows how to add the app to the Home Screen first. If the app opens without the trip, paste the link there.|באייפון הקישור מראה קודם איך להוסיף את האפליקציה למסך הבית. אם היא נפתחת בלי הטיול, מדביקים בה את הקישור.|على iPhone يوضح الرابط أولاً كيفية إضافة التطبيق إلى الشاشة الرئيسية. إن فُتح دون الرحلة فالصقوا الرابط فيه.|Στο iPhone ο σύνδεσμος δείχνει πρώτα πώς προστίθεται η εφαρμογή στην Αφετηρία. Αν ανοίξει χωρίς το ταξίδι, επικολλήστε τον εκεί.
 inviteMsg|Join our Athens Live family group|הצטרפו לקבוצה המשפחתית באתונה לייב|انضموا إلى مجموعتنا في Athens Live|Μπείτε στην ομάδα μας στο Athens Live
 sendInvite|Send link|שליחת קישור|إرسال الرابط|Αποστολή
 pasteLink|Invitation link|קישור ההזמנה|رابط الدعوة|Σύνδεσμος πρόσκλησης
@@ -398,6 +398,82 @@ back|Back|חזרה|رجوع|Πίσω
 noGL|This phone’s browser can’t draw the map. Update it, or turn off Lockdown Mode for this site.|הדפדפן בטלפון לא מצליח להציג את המפה. עדכנו אותו או כבו את מצב הנעילה עבור האתר.|لا يستطيع متصفح هذا الهاتف عرض الخريطة. حدّثوه أو أوقفوا وضع المنع لهذا الموقع.|Ο περιηγητής δεν μπορεί να σχεδιάσει τον χάρτη. Ενημερώστε τον.
 error|Something went wrong. Try again.|משהו השתבש. נסו שוב.|حدث خطأ. حاولوا مجدداً.|Κάτι πήγε στραβά. Δοκιμάστε ξανά.
 required|Fill this in|יש למלא|يرجى التعبئة|Συμπληρώστε το
+album|Family album|האלבום המשפחתי|ألبوم العائلة|Οικογενειακό άλμπουμ
+alTitle|Our Athens album|האלבום שלנו מאתונה|ألبومنا من أثينا|Το άλμπουμ μας από την Αθήνα
+alHome|Photos and videos from everyone, in one place|תמונות וסרטונים מכולם, במקום אחד|صور وفيديوهات الجميع في مكان واحد|Φωτογραφίες και βίντεο όλων, σε ένα μέρος
+alItems|{n} photos and videos|{n} תמונות וסרטונים|{n} من الصور والفيديوهات|{n} φωτογραφίες και βίντεο
+alPhotos|{n} photos|{n} תמונות|{n} صورة|{n} φωτογραφίες
+alVideos|{n} videos|{n} סרטונים|{n} فيديو|{n} βίντεο
+alEmpty|The album is waiting for the first photo|האלבום מחכה לתמונה הראשונה|الألبوم ينتظر الصورة الأولى|Το άλμπουμ περιμένει την πρώτη φωτογραφία
+alIntro|Everyone adds photos and videos. The app reads when each was taken and arranges them by day.|כל אחד מוסיף תמונות וסרטונים. האפליקציה מזהה מתי צולמו ומסדרת אותם לפי ימים.|يضيف الجميع صوراً وفيديوهات. يقرأ التطبيق وقت التصوير ويرتبها حسب الأيام.|Όλοι προσθέτουν. Η εφαρμογή διαβάζει πότε τραβήχτηκαν και τα βάζει ανά ημέρα.
+alAdd|Add photos and videos|הוספת תמונות וסרטונים|إضافة صور وفيديوهات|Προσθήκη φωτογραφιών και βίντεο
+alPrep|Preparing {a} of {b}…|מכינים {a} מתוך {b}…|تجهيز {a} من {b}…|Προετοιμασία {a} από {b}…
+alSynced|Everything is shared|הכול משותף עם המשפחה|تمت مشاركة كل شيء|Όλα έχουν κοινοποιηθεί
+alLocal|Saved on this phone. Join the family group to share.|נשמר בטלפון הזה. כדי לשתף, הצטרפו לקבוצה המשפחתית.|محفوظ على هذا الهاتف. انضموا إلى مجموعة العائلة للمشاركة.|Αποθηκεύτηκε εδώ. Μπείτε στην ομάδα για κοινή χρήση.
+alWait|{n} waiting for internet|{n} מחכים לאינטרנט|{n} بانتظار الإنترنت|{n} περιμένουν σύνδεση
+alSending|Sharing, {n} left. Keep the app open|משתפים, נשארו {n}. השאירו את האפליקציה פתוחה|جارٍ المشاركة، بقي {n}. أبقوا التطبيق مفتوحاً|Αποστολή, απομένουν {n}. Κρατήστε ανοιχτή την εφαρμογή
+alAdded|{n} added|נוספו {n}|أُضيف {n}|Προστέθηκαν {n}
+alDup|{n} already in the album|{n} כבר באלבום|{n} موجودة في الألبوم|{n} υπάρχουν ήδη
+alBig|{n} videos are over 300 MB|{n} סרטונים גדולים מ־300 מ״ב|{n} فيديو أكبر من 300 م.ب|{n} βίντεο πάνω από 300 MB
+alBad|{n} could not be opened|{n} לא נפתחו|تعذر فتح {n}|{n} δεν άνοιξαν
+alFull|No space left on this phone|אין מספיק מקום בטלפון|لا توجد مساحة كافية|Δεν υπάρχει χώρος
+alFormat|This phone cannot open this file|הטלפון הזה לא פותח את הקובץ|لا يستطيع هذا الهاتف فتح الملف|Το αρχείο δεν ανοίγει εδώ
+alGone|The file is not on the servers right now. It returns when the phone that added it opens the app.|הקובץ לא נמצא כרגע בשרתים. הוא יחזור כשהטלפון שהוסיף אותו יפתח את האפליקציה.|الملف غير متاح حالياً. سيعود عندما يفتح الهاتف الذي أضافه التطبيق.|Το αρχείο δεν είναι διαθέσιμο. Θα επιστρέψει όταν ανοίξει την εφαρμογή το κινητό που το πρόσθεσε.
+alNoPlay|This phone cannot play this video. You can still save it.|הטלפון הזה לא מנגן את הסרטון. אפשר עדיין לשמור אותו.|لا يستطيع هذا الهاتف تشغيل الفيديو، لكن يمكن حفظه.|Το βίντεο δεν παίζει εδώ, αλλά μπορείτε να το αποθηκεύσετε.
+alDel|Delete this for the whole family?|למחוק אצל כל המשפחה?|حذف لدى كل العائلة؟|Διαγραφή για όλη την οικογένεια;
+alMiss|{n} could not be downloaded and are missing here|{n} לא ירדו וחסרים כאן|تعذر تنزيل {n} وهي ناقصة هنا|{n} δεν κατέβηκαν και λείπουν
+alKeepOpen|Collecting the originals from the album. Keep this screen open; Wi-Fi is best.|אוספים את הקבצים מהאלבום. השאירו את המסך פתוח, ועדיף בוויי־פיי.|نجمع الملفات من الألبوم. أبقوا الشاشة مفتوحة، ويفضل Wi-Fi.|Συλλογή αρχείων. Κρατήστε ανοιχτή την οθόνη, καλύτερα με Wi-Fi.
+alGather|Collecting {a} of {b}|אוספים {a} מתוך {b}|جمع {a} من {b}|Συλλογή {a} από {b}
+packing|Packing…|אורזים…|جارٍ التجميع…|Συσκευασία…
+photo|Photo|תמונה|صورة|Φωτογραφία
+slides|Slideshow|מצגת|عرض شرائح|Προβολή
+movie|Make a film|יצירת סרטון|إنشاء فيلم|Δημιουργία ταινίας
+movieLen|How long should it be? Photos are picked evenly from all days.|כמה ארוך? התמונות נבחרות באופן שווה מכל הימים.|ما الطول؟ تُختار الصور بالتساوي من كل الأيام.|Πόσο μεγάλη; Οι φωτογραφίες επιλέγονται ισόποσα από όλες τις ημέρες.
+movieS|Short, up to 40 photos and videos|קצר, עד 40 תמונות וסרטונים|قصير، حتى 40|Σύντομη, έως 40
+movieL|Long, up to 150 photos and videos|ארוך, עד 150 תמונות וסרטונים|طويل، حتى 150|Μεγάλη, έως 150
+movieWait|The film is made on this phone. Keep this screen open until it is ready.|הסרטון נוצר בטלפון. השאירו את המסך פתוח עד שהוא מוכן.|يُنشأ الفيلم على هذا الهاتف. أبقوا الشاشة مفتوحة حتى يجهز.|Η ταινία φτιάχνεται στο κινητό. Κρατήστε ανοιχτή την οθόνη.
+movieP|Making the film, {p}%|יוצרים את הסרטון, {p}%|إنشاء الفيلم، {p}%|Δημιουργία, {p}%
+nofilm|This phone cannot make films. Try another phone, or use the slideshow.|הטלפון הזה לא יודע ליצור סרטון. נסו מטלפון אחר, או השתמשו במצגת.|لا يستطيع هذا الهاتف إنشاء أفلام. جربوا هاتفاً آخر أو العرض.|Αυτό το κινητό δεν φτιάχνει ταινίες. Δοκιμάστε άλλο ή την προβολή.
+theEnd|See you on the next trip|נתראה בטיול הבא|إلى اللقاء في الرحلة القادمة|Τα λέμε στο επόμενο ταξίδι
+getAll|Download everything|הורדת הכול|تنزيل الكل|Λήψη όλων
+saveDay|Save this day|שמירת היום הזה|حفظ هذا اليوم|Αποθήκευση ημέρας
+saveOne|Save to this phone|שמירה בטלפון|حفظ في الهاتف|Αποθήκευση
+saveN|Save {n} files|שמירת {n} קבצים|حفظ {n} ملفات|Αποθήκευση {n} αρχείων
+partN|Files {a} to {b}|קבצים {a} עד {b}|الملفات {a} إلى {b}|Αρχεία {a} έως {b}
+rdyIOS|Ready. Tap, then choose Save to Photos.|מוכן. הקישו, ואז בחרו שמירה לתמונות.|جاهز. اضغطوا ثم اختاروا الحفظ في الصور.|Έτοιμο. Πατήστε και επιλέξτε αποθήκευση στις Φωτογραφίες.
+rdyAnd|Ready. Tap to save to this phone’s downloads.|מוכן. הקישו כדי לשמור בהורדות של הטלפון.|جاهز. اضغطوا للحفظ في تنزيلات الهاتف.|Έτοιμο. Πατήστε για αποθήκευση στις Λήψεις.
+zipIOS|Ready. Tap, then choose Save to Files. The photos are in folders by day, and album.html opens them as an album.|מוכן. הקישו ובחרו ”שמירה בקבצים”. התמונות בתיקיות לפי ימים, ו־album.html פותח אותן כאלבום.|جاهز. اضغطوا ثم الحفظ في الملفات. الصور في مجلدات حسب الأيام، ويفتحها album.html كألبوم.|Έτοιμο. Πατήστε και αποθηκεύστε στα Αρχεία. Φάκελοι ανά ημέρα, και το album.html τα ανοίγει ως άλμπουμ.
+zipAnd|Ready. Tap to save. The photos are in folders by day, and album.html opens them as an album.|מוכן. הקישו לשמירה. התמונות בתיקיות לפי ימים, ו־album.html פותח אותן כאלבום.|جاهز. اضغطوا للحفظ. الصور في مجلدات حسب الأيام، ويفتحها album.html كألبوم.|Έτοιμο. Πατήστε για αποθήκευση. Φάκελοι ανά ημέρα, και το album.html τα ανοίγει ως άλμπουμ.
+caption|Caption|כיתוב|تعليق|Λεζάντα
+takenAt|Taken on|צולם ב־|تاريخ التصوير|Ώρα λήψης
+estT|estimated time|שעה משוערת|وقت تقديري|κατ’ εκτίμηση
+prevP|Previous|הקודם|السابق|Προηγούμενο
+nextP|Next|הבא|التالي|Επόμενο
+music|Music|מוזיקה|موسيقى|Μουσική
+pause|Pause|השהיה|إيقاف مؤقت|Παύση
+resumeS|Continue|המשך|متابعة|Συνέχεια
+version|Version {v}|גרסה {v}|الإصدار {v}|Έκδοση {v}
+shDocs|Share the documents with the family|שיתוף המסמכים עם המשפחה|مشاركة المستندات مع العائلة|Κοινή χρήση εγγράφων με την οικογένεια
+shDocsQ|Share {n} documents with everyone in the group? They may show passport numbers. They are encrypted, and everyone with the invitation can open them.|לשתף {n} מסמכים עם כל מי שבקבוצה? יכולים להופיע בהם מספרי דרכון. הם מוצפנים, וכל מי שיש לו את ההזמנה יכול לפתוח אותם.|مشاركة {n} مستندات مع كل المجموعة؟ قد تظهر فيها أرقام جوازات. هي مشفرة، ويستطيع فتحها كل من لديه الدعوة.|Κοινή χρήση {n} εγγράφων με την ομάδα; Ίσως δείχνουν αριθμούς διαβατηρίων. Κρυπτογραφούνται, και τα ανοίγει όποιος έχει την πρόσκληση.
+shDocsY|Share|לשתף|مشاركة|Κοινή χρήση
+shDocsP|Sharing documents, {a} of {b}|משתפים מסמכים, {a} מתוך {b}|مشاركة المستندات، {a} من {b}|Αποστολή εγγράφων, {a} από {b}
+shDocsOk|The documents are shared|המסמכים משותפים|تمت مشاركة المستندات|Τα έγγραφα κοινοποιήθηκαν
+shDone|Shared with the family|משותף עם המשפחה|مشترك مع العائلة|Κοινό με την οικογένεια
+unshareQ|Delete this document for the whole family?|למחוק את המסמך אצל כל המשפחה?|حذف المستند لدى كل العائلة؟|Διαγραφή του εγγράφου για όλους;
+docsGot|The family’s documents were updated|המסמכים המשפחתיים עודכנו|تم تحديث مستندات العائلة|Τα έγγραφα της οικογένειας ενημερώθηκαν
+joiningT|Getting the family’s trip|מקבלים את הטיול המשפחתי|جارٍ استلام رحلة العائلة|Λήψη του ταξιδιού
+gotInvite|Were you invited?|קיבלתם הזמנה?|هل تلقيتم دعوة؟|Λάβατε πρόσκληση;
+gotInviteS|Paste the link you were sent, and the whole trip appears here.|הדביקו את הקישור ששלחו לכם, וכל הטיול יופיע כאן.|الصقوا الرابط الذي وصلكم وستظهر الرحلة كلها هنا.|Επικολλήστε τον σύνδεσμο και θα εμφανιστεί όλο το ταξίδι.
+pasteInvite|Paste the invitation|הדבקת ההזמנה|لصق الدعوة|Επικόλληση πρόσκλησης
+stT|Almost on your iPhone|עוד רגע זה באייפון שלכם|لحظة ويصبح على iPhone|Σε λίγο στο iPhone σας
+stS|Add Athens Live to the Home Screen, and join the family from there.|הוסיפו את אתונה לייב למסך הבית, והצטרפו למשפחה משם.|أضيفوا التطبيق إلى الشاشة الرئيسية وانضموا إلى العائلة من هناك.|Προσθέστε την εφαρμογή στην Αφετηρία και μπείτε στην ομάδα από εκεί.
+st1|In Safari, tap the Share button. If you do not see it, tap ••• first.|בספארי, הקישו על כפתור השיתוף. אם הוא לא מופיע, הקישו קודם על •••|في Safari اضغطوا زر المشاركة. إن لم يظهر فاضغطوا ••• أولاً.|Στο Safari πατήστε Κοινή χρήση. Αν δεν φαίνεται, πατήστε πρώτα •••
+st2|Choose Add to Home Screen, then Add.|בחרו ”הוסף למסך הבית”, ואז ”הוסף”.|اختاروا إضافة إلى الشاشة الرئيسية ثم إضافة.|Επιλέξτε Προσθήκη στην οθόνη Αφετηρίας και μετά Προσθήκη.
+st3|Open Athens Live from the new icon.|פתחו את אתונה לייב מהסמל החדש.|افتحوا التطبيق من الأيقونة الجديدة.|Ανοίξτε το Athens Live από το νέο εικονίδιο.
+st4|Choose who you are. That is all.|בחרו מי אתם. זה הכול.|اختاروا من أنتم. هذا كل شيء.|Επιλέξτε ποιοι είστε. Αυτό είναι όλο.
+stCopy|Copy the invitation|העתקת ההזמנה|نسخ الدعوة|Αντιγραφή πρόσκλησης
+stCopyS|Copy it now, just in case. If the app opens without the trip, tap Paste the invitation.|כדאי להעתיק עכשיו, ליתר ביטחון. אם האפליקציה נפתחת בלי הטיול, הקישו על ”הדבקת ההזמנה”.|انسخوها الآن للاحتياط. إن فُتح التطبيق دون الرحلة فاضغطوا لصق الدعوة.|Αντιγράψτε την για σιγουριά. Αν ανοίξει χωρίς το ταξίδι, πατήστε Επικόλληση πρόσκλησης.
+stHere|Continue in the browser instead|להמשיך בדפדפן במקום|المتابعة في المتصفح|Συνέχεια στον περιηγητή
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
