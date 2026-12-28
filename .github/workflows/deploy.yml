@@ -39,6 +39,12 @@ jobs:
       - name: Test map pack against the app code
         continue-on-error: true
         run: "[ ! -f mapout/manifest.json ] || node tests/pack.mjs mapout | tee dist/map-check.txt"
+      - name: Report map result
+        run: |
+          for f in dist/map-check.txt dist/map-log.txt; do [ -f $f ] && echo "::notice title=$(basename $f)::$(tail -c 3500 $f | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; done; true
+      - name: Keep the finished site as a download
+        uses: actions/upload-artifact@v4
+        with: { name: athens-live-site, path: dist, retention-days: 14 }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
