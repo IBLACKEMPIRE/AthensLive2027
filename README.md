@@ -38,7 +38,8 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Weather | Saved from Open-Meteo when online, with a timestamp |
 | Greek phrases | Text offline. Speech needs a Greek voice on the phone |
 | Reminders | By adding the plan to the phone calendar |
-| English, Hebrew, Arabic, Greek | All screens, right-to-left where needed |
+| Hebrew by default; English, Arabic and Greek in Settings | All screens, right-to-left where needed |
+| Hebrew street and area names on the map | Known names from a list, the rest spelled phonetically; directions also show the Latin spelling on street signs |
 | Trip file with optional password | PBKDF2 (600,000 rounds) and AES-256-GCM |
 
 ## Not included
@@ -70,7 +71,7 @@ Real map pack: `python tools/build_map.py athens.osm.pbf mapout`, then `npm run 
 
 ### Test report, 28 December 2026
 
-12 data and routing tests and 17 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
+14 data and routing tests and 17 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
 
 The real map pack (33 MB, 174,981 junctions, 34,743 places) is checked on every publish. The result, including walking routes between the listed places, is in `/map-check.txt` on the site and in the workflow summary; a problem there does not stop publishing. The browser tests use a synthetic street grid.
 

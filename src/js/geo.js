@@ -1,7 +1,8 @@
+import { heb } from './hebrew.js';
 export const R = 111195, rad = Math.PI / 180;
 export const dist = (a, b) => Math.hypot((a.lon - b.lon) * Math.cos((a.lat + b.lat) / 2 * rad), a.lat - b.lat) * R;
 export const bearing = (a, b) => (Math.atan2((b.lon - a.lon) * Math.cos((a.lat + b.lat) / 2 * rad), b.lat - a.lat) / rad + 360) % 360;
-export const fmtDist = m => m < 1000 ? `${m < 30 ? Math.round(m) : Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(m < 1e4 ? 1 : 0)} km`;
+export const fmtDist = (m, he) => m < 1000 ? `${m < 30 ? Math.round(m) : Math.round(m / 10) * 10} ${he ? 'מ׳' : 'm'}` : `${(m / 1000).toFixed(m < 1e4 ? 1 : 0)} ${he ? 'ק״מ' : 'km'}`;
 
 /** Compact walking network read from graph.bin (layout in tools/build_map.py). */
 export class Graph {
@@ -117,7 +118,7 @@ export function search(pois, q, cat, near, max = 40) {
   const f = fold(q.trim()), r = [];
   for (const p of pois) {
     if (cat && p[2] !== cat) continue; let s = 0;
-    if (f) { p.f ??= [fold(p[0]), fold(p[1])]; const i = Math.min(...p.f.map(x => { const j = x.indexOf(f); return j < 0 ? 99 : j === 0 ? 0 : /\s/.test(x[j - 1]) ? 1 : 2; })); if (i === 99) continue; s = p.f.includes(f) ? -3e3 : i * 3e3; }
+    if (f) { p.f ??= [fold(p[0]), fold(p[1]), ...(p[1] && ['street', 'area', 'transit'].includes(p[2]) ? [heb(p[1])] : [])]; const i = Math.min(...p.f.map(x => { const j = x.indexOf(f); return j < 0 ? 99 : j === 0 ? 0 : /\s/.test(x[j - 1]) ? 1 : 2; })); if (i === 99) continue; s = p.f.includes(f) ? -3e3 : i * 3e3; }
     r.push([s + (near ? dist(near, { lat: p[3], lon: p[4] }) : 0), p]);
   }
   return r.sort((a, b) => a[0] - b[0]).slice(0, max).map(x => x[1]);

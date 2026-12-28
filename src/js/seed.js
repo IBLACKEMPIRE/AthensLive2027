@@ -6,7 +6,7 @@ export const DAYS = {
   '2026-12-29': ['syntagma', ['Hello, Athens!', 'שלום, אתונה!', 'مرحباً أثينا!', 'Γεια σου, Αθήνα!']],
   '2026-12-30': ['xmas-village', ['Christmas markets day', 'יום של שוקי חג מולד', 'يوم أسواق الميلاد', 'Ημέρα χριστουγεννιάτικων αγορών']],
   '2026-12-31': ['xmas-square', ['New Year’s Eve', 'ערב השנה החדשה', 'ليلة رأس السنة', 'Παραμονή Πρωτοχρονιάς']],
-  '2027-01-01': ['xmas-factory', ['Sweets and Christmas Factory', 'מתוקים ו־Christmas Factory', 'حلويات وChristmas Factory', 'Γλυκά και Christmas Factory']],
+  '2027-01-01': ['xmas-factory', ['Sweets and Christmas Factory', 'מתוקים ומפעל חג המולד', 'حلويات وChristmas Factory', 'Γλυκά και Christmas Factory']],
   '2027-01-02': ['zoo', ['Animals and lights', 'חיות ואורות', 'حيوانات وأضواء', 'Ζώα και φώτα']],
   '2027-01-03': ['flisvos', ['Views, sea and skating', 'נוף, ים והחלקה', 'إطلالات وبحر وتزلج', 'Θέα, θάλασσα και πατινάζ']],
   '2027-01-04': ['airport', ['Time to fly home', 'חוזרים הביתה', 'العودة إلى البيت', 'Ώρα για το σπίτι']],
@@ -28,7 +28,7 @@ export const PLACES = [
   { id: 'monastiraki', icon: 'store', lat: 37.9761, lon: 23.7257, name: ['Monastiraki', 'מונסטיראקי', 'موناستيراكي', 'Μοναστηράκι'],
     info: ['Market streets and a busy square. Keep phones and wallets zipped away in crowds. Metro lines 1 and 3.', 'רחובות שוק וכיכר הומה. שמרו טלפונים וארנקים בתיק סגור. מטרו קווים 1 ו־3.', 'شوارع سوق وساحة مزدحمة. أبقوا الهواتف والمحافظ في حقيبة مغلقة. المترو خطا 1 و3.', 'Αγορά και πολυσύχναστη πλατεία. Προσοχή στα προσωπικά αντικείμενα. Μετρό γραμμές 1 και 3.'] },
   { id: 'little-kook', icon: 'cake-slice', lat: 37.9777, lon: 23.7243, name: ['Little Kook', 'ליטל קוק', 'ليتل كوك', 'Little Kook'],
-    info: ['Fairy-tale dessert café at Karaiskaki 17. Listed hours 09:00–00:00. Expect a queue. +30 210 321 4144', 'קפה קינוחים בסגנון אגדות, Karaiskaki 17. שעות מפורסמות 09:00–00:00. צפוי תור. ‎+30 210 321 4144', 'مقهى حلويات بأجواء خيالية، Karaiskaki 17. الساعات المعلنة 09:00–00:00. توقعوا طابوراً. ‎+30 210 321 4144', 'Παραμυθένιο καφέ, Καραϊσκάκη 17. Ώρες 09:00–00:00. Αναμένεται ουρά. +30 210 321 4144'], url: 'https://littlekook.gr', src: 'https://littlekook.gr/visit-us-contact/' },
+    info: ['Fairy-tale dessert café at Karaiskaki 17. Listed hours 09:00–00:00. Expect a queue. +30 210 321 4144', 'קפה קינוחים בסגנון אגדות, קראיסקאקי 17. שעות מפורסמות 09:00–00:00. צפוי תור. ‎+30 210 321 4144', 'مقهى حلويات بأجواء خيالية، Karaiskaki 17. الساعات المعلنة 09:00–00:00. توقعوا طابوراً. ‎+30 210 321 4144', 'Παραμυθένιο καφέ, Καραϊσκάκη 17. Ώρες 09:00–00:00. Αναμένεται ουρά. +30 210 321 4144'], url: 'https://littlekook.gr', src: 'https://littlekook.gr/visit-us-contact/' },
   { id: 'national-garden', icon: 'trees', lat: 37.9735, lon: 23.7373, name: ['National Garden', 'הגן הלאומי', 'الحديقة الوطنية', 'Εθνικός Κήπος'],
     info: ['Free, shady park beside Syntagma. It closes around sunset.', 'פארק מוצל בכניסה חופשית ליד סינטגמה. נסגר בסביבות השקיעה.', 'حديقة مظللة ومجانية بجوار سينتاغما. تغلق قرب الغروب.', 'Δωρεάν πάρκο δίπλα στο Σύνταγμα. Κλείνει γύρω στη δύση.'] },
   { id: 'stadium', icon: 'medal', lat: 37.9683, lon: 23.7411, name: ['Panathenaic Stadium', 'האצטדיון הפנאתנאי', 'الملعب الباناثينايكي', 'Παναθηναϊκό Στάδιο'],
@@ -42,14 +42,14 @@ export const PLACES = [
   { id: 'snfcc', icon: 'snowflake', lat: 37.9397, lon: 23.6917, name: ['SNFCC and ice rink', 'מרכז סטאברוס ניארכוס ומחליקיים', 'مركز نيارخوس وحلبة التزلج', 'ΚΠΙΣΝ και παγοδρόμιο'],
     info: ['Free Christmas park with light displays. Ice rink daily 10:00–22:00 until 7 January, free, ages 5 and up, weather permitting; book online if you can. Live piano at the rink 17:00–19:00 on 2, 3 and 4 January.', 'פארק חג מולד חינם עם מיצגי אור. משטח החלקה מדי יום 10:00–22:00 עד 7 בינואר, חינם, מגיל 5, בכפוף למזג האוויר; כדאי להזמין באתר. פסנתר חי ליד המשטח 17:00–19:00 ב־2, 3 ו־4 בינואר.', 'حديقة ميلادية مجانية بعروض ضوئية. حلبة التزلج يومياً 10:00–22:00 حتى 7 يناير، مجاناً، من عمر 5 سنوات، حسب الطقس؛ يُفضل الحجز عبر الموقع. عزف بيانو 17:00–19:00 في 2 و3 و4 يناير.', 'Δωρεάν χριστουγεννιάτικο πάρκο με φώτα. Παγοδρόμιο καθημερινά 10:00–22:00 έως 7/1, δωρεάν, από 5 ετών, ανάλογα με τον καιρό. Πιάνο 17:00–19:00 στις 2, 3 και 4/1.'], url: 'https://www.snfcc.org/en/event/ice-rink-by-the-canal/', src: 'https://www.snfcc.org/en/event/ice-rink-by-the-canal/' },
   { id: 'xmas-village', icon: 'ferris-wheel', lat: 37.9925, lon: 23.7332, name: ['Christmas Village, Pedion tou Areos', 'כפר חג המולד, פדיון טו אראוס', 'قرية الميلاد، بيديون تو آريوس', 'Χριστουγεννιάτικο Χωριό, Πεδίον του Άρεως'],
-    info: ['The biggest free Christmas village in the centre: wooden stalls, carousel (€5, ages 3–10), Ferris wheel (€8, up to age 4 free with an adult), ice rink (listed at €15) and light shows 17:00–22:00. Until 7 January. Its own site says 10:00–22:30 daily, but the Region lists weekdays from 16:30, so go after 16:30 on weekdays. Main entrance: Mavrommateon and Alexandras.', 'כפר חג המולד הגדול במרכז, בכניסה חופשית: דוכני עץ, קרוסלה (€5, גילאי 3–10), גלגל ענק (€8, חינם עד גיל 4 עם מבוגר), משטח החלקה (לפי הפרסום €15) ומופעי אור 17:00–22:00. עד 7 בינואר. באתר הכפר כתוב 10:00–22:30 בכל יום, אך המחוז מפרסם פתיחה ב־16:30 בימי חול, לכן בימי חול הגיעו אחרי 16:30. כניסה ראשית: Mavrommateon פינת Alexandras.', 'أكبر قرية ميلادية مجانية في الوسط: أكشاك خشبية، دوامة خيل (‎€5 لأعمار 3–10)، عجلة دوارة (‎€8، ومجاناً حتى 4 سنوات مع بالغ)، حلبة تزلج (‎€15 حسب المنشور) وعروض ضوئية 17:00–22:00. حتى 7 يناير. يذكر موقعها 10:00–22:30 يومياً، لكن المقاطعة تذكر الفتح 16:30 في أيام الأسبوع، لذا اذهبوا بعد 16:30. المدخل الرئيسي: Mavrommateon وAlexandras.', 'Το μεγαλύτερο δωρεάν χωριό στο κέντρο: ξύλινα σπιτάκια, καρουζέλ (€5, 3–10 ετών), ρόδα (€8, έως 4 ετών δωρεάν με ενήλικα), παγοδρόμιο (€15) και φώτα 17:00–22:00. Έως 7/1. Τις καθημερινές πηγαίνετε μετά τις 16:30. Είσοδος: Μαυρομματαίων και Αλεξάνδρας.'],
+    info: ['The biggest free Christmas village in the centre: wooden stalls, carousel (€5, ages 3–10), Ferris wheel (€8, up to age 4 free with an adult), ice rink (listed at €15) and light shows 17:00–22:00. Until 7 January. Its own site says 10:00–22:30 daily, but the Region lists weekdays from 16:30, so go after 16:30 on weekdays. Main entrance: Mavrommateon and Alexandras.', 'כפר חג המולד הגדול במרכז, בכניסה חופשית: דוכני עץ, קרוסלה (€5, גילאי 3–10), גלגל ענק (€8, חינם עד גיל 4 עם מבוגר), משטח החלקה (לפי הפרסום €15) ומופעי אור 17:00–22:00. עד 7 בינואר. באתר הכפר כתוב 10:00–22:30 בכל יום, אך המחוז מפרסם פתיחה ב־16:30 בימי חול, לכן בימי חול הגיעו אחרי 16:30. כניסה ראשית: מברומטאון פינת אלכסנדרס.', 'أكبر قرية ميلادية مجانية في الوسط: أكشاك خشبية، دوامة خيل (‎€5 لأعمار 3–10)، عجلة دوارة (‎€8، ومجاناً حتى 4 سنوات مع بالغ)، حلبة تزلج (‎€15 حسب المنشور) وعروض ضوئية 17:00–22:00. حتى 7 يناير. يذكر موقعها 10:00–22:30 يومياً، لكن المقاطعة تذكر الفتح 16:30 في أيام الأسبوع، لذا اذهبوا بعد 16:30. المدخل الرئيسي: Mavrommateon وAlexandras.', 'Το μεγαλύτερο δωρεάν χωριό στο κέντρο: ξύλινα σπιτάκια, καρουζέλ (€5, 3–10 ετών), ρόδα (€8, έως 4 ετών δωρεάν με ενήλικα), παγοδρόμιο (€15) και φώτα 17:00–22:00. Έως 7/1. Τις καθημερινές πηγαίνετε μετά τις 16:30. Είσοδος: Μαυρομματαίων και Αλεξάνδρας.'],
     url: 'https://www.stayinkypseli.com/pedion-areos', src: 'https://thesquarehotel.gr/athens-christmas-markets-2026/' },
-  { id: 'xmas-factory', icon: 'gift', lat: 37.9780, lon: 23.7135, name: ['Christmas Factory, Technopolis', 'Christmas Factory, טכנופוליס', 'Christmas Factory، تكنوبوليس', 'Christmas Factory, Τεχνόπολη'],
-    info: ['Christmas park in the old gasworks at Gazi, with a market, children’s workshops, rides and an ice rink. Until 6 January: Mon–Thu and Sun 10:00–22:00, Fri–Sat 10:00–23:00, 31 December 10:00–19:00, 1 January 12:00–23:00. About €10 each, free up to age 3; family ticket for 2 adults and 2 children from €36. Rides cost extra. Metro Kerameikos.', 'פארק חג מולד במפעל הגז הישן בגאזי, עם שוק, סדנאות לילדים, מתקנים ומשטח החלקה. עד 6 בינואר: ראשון–חמישי 10:00–22:00, שישי–שבת 10:00–23:00, 31 בדצמבר 10:00–19:00, 1 בינואר 12:00–23:00. כ־€10 לאדם, חינם עד גיל 3; כרטיס משפחתי לשני מבוגרים ושני ילדים מ־€36. מתקנים בתוספת תשלום. מטרו Kerameikos.', 'حديقة ميلادية في مصنع الغاز القديم في غازي، فيها سوق وورش للأطفال وألعاب وحلبة تزلج. حتى 6 يناير: الأحد–الخميس 10:00–22:00، الجمعة–السبت 10:00–23:00، 31 ديسمبر 10:00–19:00، 1 يناير 12:00–23:00. نحو ‎€10 للشخص، مجاناً حتى 3 سنوات؛ تذكرة عائلية لبالغين وطفلين من ‎€36. الألعاب بتكلفة إضافية. مترو Kerameikos.', 'Πάρκο στο παλιό Γκάζι με αγορά, εργαστήρια, παιχνίδια και παγοδρόμιο. Έως 6/1: Κυρ–Πέμ 10:00–22:00, Παρ–Σαβ 10:00–23:00, 31/12 10:00–19:00, 1/1 12:00–23:00. Περίπου €10, δωρεάν έως 3 ετών, οικογενειακό 2+2 από €36. Μετρό Κεραμεικός.'],
+  { id: 'xmas-factory', icon: 'gift', lat: 37.9780, lon: 23.7135, name: ['Christmas Factory, Technopolis', 'מפעל חג המולד, טכנופוליס', 'Christmas Factory، تكنوبوليس', 'Christmas Factory, Τεχνόπολη'],
+    info: ['Christmas park in the old gasworks at Gazi, with a market, children’s workshops, rides and an ice rink. Until 6 January: Mon–Thu and Sun 10:00–22:00, Fri–Sat 10:00–23:00, 31 December 10:00–19:00, 1 January 12:00–23:00. About €10 each, free up to age 3; family ticket for 2 adults and 2 children from €36. Rides cost extra. Metro Kerameikos.', 'פארק חג מולד במפעל הגז הישן בגאזי, עם שוק, סדנאות לילדים, מתקנים ומשטח החלקה. עד 6 בינואר: ראשון–חמישי 10:00–22:00, שישי–שבת 10:00–23:00, 31 בדצמבר 10:00–19:00, 1 בינואר 12:00–23:00. כ־€10 לאדם, חינם עד גיל 3; כרטיס משפחתי לשני מבוגרים ושני ילדים מ־€36. מתקנים בתוספת תשלום. מטרו קרמיקוס.', 'حديقة ميلادية في مصنع الغاز القديم في غازي، فيها سوق وورش للأطفال وألعاب وحلبة تزلج. حتى 6 يناير: الأحد–الخميس 10:00–22:00، الجمعة–السبت 10:00–23:00، 31 ديسمبر 10:00–19:00، 1 يناير 12:00–23:00. نحو ‎€10 للشخص، مجاناً حتى 3 سنوات؛ تذكرة عائلية لبالغين وطفلين من ‎€36. الألعاب بتكلفة إضافية. مترو Kerameikos.', 'Πάρκο στο παλιό Γκάζι με αγορά, εργαστήρια, παιχνίδια και παγοδρόμιο. Έως 6/1: Κυρ–Πέμ 10:00–22:00, Παρ–Σαβ 10:00–23:00, 31/12 10:00–19:00, 1/1 12:00–23:00. Περίπου €10, δωρεάν έως 3 ετών, οικογενειακό 2+2 από €36. Μετρό Κεραμεικός.'],
     src: 'https://thesquarehotel.gr/athens-christmas-markets-2026/' },
   { id: 'kypseli', icon: 'store', lat: 38.0011, lon: 23.7382, name: ['Open Market, Kypseli', 'השוק הפתוח בקיפסלי', 'السوق المفتوح في كيبسيلي', 'The Open Market, Κυψέλη'],
-    info: ['Only until 30 December, 10:00–21:00, free. Small makers and gifts in the old municipal market at 42 Fokionos Negri, a car-free street with cafés.', 'רק עד 30 בדצמבר, 10:00–21:00, חינם. יוצרים קטנים ומתנות בשוק העירוני הישן, Fokionos Negri 42, מדרחוב עם בתי קפה.', 'حتى 30 ديسمبر فقط، 10:00–21:00، مجاناً. حرفيون وهدايا في السوق البلدي القديم، Fokionos Negri 42، شارع مشاة فيه مقاهٍ.', 'Μόνο έως 30/12, 10:00–21:00, δωρεάν. Δημοτική Αγορά, Φωκίωνος Νέγρη 42.'], url: 'https://www.thisisathens.org/events/christmas-in-athens-kypseli-municipal-market-2026', src: 'https://www.travel.gr/en/experiences-ee/christmas-in-athens-2026-festive-villages-light-shows-and-holiday-celebrations/' },
-  { id: 'airport', icon: 'plane', lat: 37.9364, lon: 23.9445, name: ['Athens Airport (ATH)', 'שדה התעופה אתונה (ATH)', 'مطار أثينا (ATH)', 'Αεροδρόμιο Αθηνών (ATH)'],
+    info: ['Only until 30 December, 10:00–21:00, free. Small makers and gifts in the old municipal market at 42 Fokionos Negri, a car-free street with cafés.', 'רק עד 30 בדצמבר, 10:00–21:00, חינם. יוצרים קטנים ומתנות בשוק העירוני הישן, פוקיונוס נגרי 42, מדרחוב עם בתי קפה.', 'حتى 30 ديسمبر فقط، 10:00–21:00، مجاناً. حرفيون وهدايا في السوق البلدي القديم، Fokionos Negri 42، شارع مشاة فيه مقاهٍ.', 'Μόνο έως 30/12, 10:00–21:00, δωρεάν. Δημοτική Αγορά, Φωκίωνος Νέγρη 42.'], url: 'https://www.thisisathens.org/events/christmas-in-athens-kypseli-municipal-market-2026', src: 'https://www.travel.gr/en/experiences-ee/christmas-in-athens-2026-festive-villages-light-shows-and-holiday-celebrations/' },
+  { id: 'airport', icon: 'plane', lat: 37.9364, lon: 23.9445, name: ['Athens Airport (ATH)', 'שדה התעופה אתונה', 'مطار أثينا (ATH)', 'Αεροδρόμιο Αθηνών (ATH)'],
     info: ['Metro line 3, bus X95 and the taxi rank are outside arrivals. Fares are on the Transport page.', 'מטרו קו 3, אוטובוס X95 ותחנת מוניות מחוץ לאולם הנכנסים. המחירים בעמוד התחבורה.', 'مترو الخط 3 وحافلة X95 وموقف التاكسي خارج صالة الوصول. الأسعار في صفحة المواصلات.', 'Μετρό γραμμή 3, λεωφορείο X95 και ταξί έξω από τις αφίξεις. Τιμές στη σελίδα Μετακίνηση.'], url: 'https://www.aia.gr/en' },
 ];
 
@@ -83,7 +83,7 @@ export const PLAN = [
   A(d4, '12:15', 'footprints', ['Stroll through Monastiraki and Plaka', 'שיטוט במונסטיראקי ובפלאקה', 'نزهة في موناستيراكي وبلاكا', 'Βόλτα σε Μοναστηράκι και Πλάκα'], 'monastiraki'),
   A(d4, '13:30', 'utensils', lunch),
   A(d4, '15:00', 'bed', rest),
-  A(d4, '17:00', 'gift', ['Christmas Factory: workshops, rides, market', 'Christmas Factory: סדנאות, מתקנים ושוק', 'Christmas Factory: ورش وألعاب وسوق', 'Christmas Factory: εργαστήρια, παιχνίδια, αγορά'], 'xmas-factory', ['Listed as open 12:00–23:00 on 1 January. Buy tickets online first.', 'לפי הפרסום פתוח ב־1 בינואר 12:00–23:00. קנו כרטיסים מראש באינטרנט.', 'مفتوح في 1 يناير 12:00–23:00 حسب المنشور. اشتروا التذاكر عبر الإنترنت أولاً.', 'Ανοιχτό 1/1 12:00–23:00. Αγοράστε εισιτήρια online.']),
+  A(d4, '17:00', 'gift', ['Christmas Factory: workshops, rides, market', 'מפעל חג המולד: סדנאות, מתקנים ושוק', 'Christmas Factory: ورش وألعاب وسوق', 'Christmas Factory: εργαστήρια, παιχνίδια, αγορά'], 'xmas-factory', ['Listed as open 12:00–23:00 on 1 January. Buy tickets online first.', 'לפי הפרסום פתוח ב־1 בינואר 12:00–23:00. קנו כרטיסים מראש באינטרנט.', 'مفتوح في 1 يناير 12:00–23:00 حسب المنشور. اشتروا التذاكر عبر الإنترنت أولاً.', 'Ανοιχτό 1/1 12:00–23:00. Αγοράστε εισιτήρια online.']),
   A(d4, '19:30', 'utensils', din),
   A(d5, '08:30', 'coffee', bf),
   A(d5, '09:30', 'car-taxi-front', ['Taxi or van to the zoo', 'מונית או ואן לגן החיות', 'تاكسي أو فان إلى حديقة الحيوان', 'Ταξί ή βαν για το πάρκο'], '', ['Agree the price and a pick-up time for the return.', 'סכמו מראש על המחיר ועל שעת איסוף לחזור.', 'اتفقوا مسبقاً على السعر وموعد العودة.', 'Συμφωνήστε τιμή και ώρα επιστροφής.']),
@@ -96,8 +96,8 @@ export const PLAN = [
   A(d6, '09:45', 'mountain', ['Lycabettus cable car and view', 'רכבל ותצפית בליקביטוס', 'تلفريك وإطلالة ليكابيتوس', 'Τελεφερίκ και θέα στον Λυκαβηττό'], 'lycabettus'),
   A(d6, '11:45', 'sailboat', ['Flisvos Marina: boats and playground', 'מרינה פליסבוס: סירות וגן שעשועים', 'مارينا فليسفوس: قوارب وملعب أطفال', 'Μαρίνα Φλοίσβου: σκάφη και παιδική χαρά'], 'flisvos'),
   A(d6, '13:00', 'utensils', ['Lunch by the sea', 'צהריים מול הים', 'غداء على البحر', 'Φαγητό δίπλα στη θάλασσα'], 'flisvos'),
-  A(d6, '14:30', 'snowflake', ['SNFCC: Makers’ Market and ice rink', 'SNFCC: שוק היוצרים ומשטח החלקה', 'SNFCC: سوق الحرفيين وحلبة التزلج', 'ΚΠΙΣΝ: Makers’ Market και παγοδρόμιο'], 'snfcc', ['Skating is free, from age 5. Younger children can enjoy the market, playground and fountains.', 'החלקה חינם, מגיל 5. לקטנים יותר: השוק, גן השעשועים והמזרקות.', 'التزلج مجاني من عمر 5 سنوات. وللأصغر: السوق والملعب والنوافير.', 'Δωρεάν πατινάζ από 5 ετών. Για τα μικρότερα: αγορά, παιδική χαρά, σιντριβάνια.']),
-  A(d6, '17:00', 'sparkles', ['SNFCC: the park lights up, live piano', 'SNFCC: האורות נדלקים, פסנתר חי', 'SNFCC: إضاءة الحديقة وعزف بيانو', 'ΚΠΙΣΝ: ανάβουν τα φώτα, ζωντανό πιάνο'], 'snfcc'),
+  A(d6, '14:30', 'snowflake', ['SNFCC: Makers’ Market and ice rink', 'מרכז ניארכוס: שוק היוצרים ומשטח החלקה', 'SNFCC: سوق الحرفيين وحلبة التزلج', 'ΚΠΙΣΝ: Makers’ Market και παγοδρόμιο'], 'snfcc', ['Skating is free, from age 5. Younger children can enjoy the market, playground and fountains.', 'החלקה חינם, מגיל 5. לקטנים יותר: השוק, גן השעשועים והמזרקות.', 'التزلج مجاني من عمر 5 سنوات. وللأصغر: السوق والملعب والنوافير.', 'Δωρεάν πατινάζ από 5 ετών. Για τα μικρότερα: αγορά, παιδική χαρά, σιντριβάνια.']),
+  A(d6, '17:00', 'sparkles', ['SNFCC: the park lights up, live piano', 'מרכז ניארכוס: האורות נדלקים, פסנתר חי', 'SNFCC: إضاءة الحديقة وعزف بيانو', 'ΚΠΙΣΝ: ανάβουν τα φώτα, ζωντανό πιάνο'], 'snfcc'),
   A(d6, '18:00', 'utensils', ['Early dinner', 'ארוחת ערב מוקדמת', 'عشاء مبكر', 'Νωρίς για δείπνο']),
   A(d6, '19:30', 'luggage', ['Pack, check in online, children to bed by 20:30', 'אריזה, צ׳ק־אין מקוון, הילדים במיטה עד 20:30', 'حزم الأمتعة، تسجيل الدخول للرحلة، نوم الأطفال قبل 20:30', 'Βαλίτσες, online check-in, παιδιά για ύπνο έως 20:30']),
   A(d7, '', 'luggage', ['Check out and go to the airport', 'צ׳ק־אאוט ונסיעה לשדה התעופה', 'مغادرة الفندق والذهاب إلى المطار', 'Αναχώρηση για το αεροδρόμιο'], 'airport'),
@@ -107,8 +107,8 @@ export const PLAN = [
 export const MARKETS = [
   { icon: 'ferris-wheel', place: 'xmas-village', best: d2 }, { icon: 'gift', place: 'xmas-factory', best: d4 },
   { icon: 'store', place: 'kypseli', best: d2 },
-  { icon: 'snowflake', place: 'snfcc', best: d6, name: ['Makers’ Market, SNFCC', 'שוק היוצרים, SNFCC', 'سوق الحرفيين، SNFCC', 'Makers’ Market, ΚΠΙΣΝ'], text: ['22 Greek makers in the park, 11:00–22:00 daily until 7 January; 31 December only until 16:00. Free. Next to the ice rink and lights, by the sea in Kallithea.', '22 יוצרים יוונים בפארק, 11:00–22:00 מדי יום עד 7 בינואר; ב־31 בדצמבר רק עד 16:00. חינם. ליד משטח ההחלקה והאורות, קרוב לים בקליתאה.', '22 حرفياً يونانياً في الحديقة، 11:00–22:00 يومياً حتى 7 يناير؛ في 31 ديسمبر حتى 16:00 فقط. مجاناً. بجوار حلبة التزلج والأضواء، قرب البحر في كاليثيا.', '22 δημιουργοί, 11:00–22:00 έως 7/1· 31/12 έως 16:00. Δωρεάν, δίπλα στο παγοδρόμιο.'], src: 'https://www.snfcc.org/en/events/' },
-  { icon: 'trees', photo: 'xmas-park', lat: 38.0407, lon: 23.7211, name: ['Xmas West Park, Ilion', 'Xmas West Park, איליון', 'Xmas West Park، إيليون', 'Xmas West Park, Ίλιον'], text: ['Free Christmas park until 7 January, about 6 km north of the centre in Antonis Tritsis Park. Weekdays 17:00–22:30; weekends, holidays and 31 December 10:00–22:30. A spare idea, not in the plan.', 'פארק חג מולד חינם עד 7 בינואר, כ־6 ק״מ צפונית למרכז, בפארק Antonis Tritsis. ימי חול 17:00–22:30; סופי שבוע, חגים ו־31 בדצמבר 10:00–22:30. רעיון חלופי, לא בתוכנית.', 'حديقة ميلادية مجانية حتى 7 يناير، نحو 6 كم شمال الوسط في حديقة Antonis Tritsis. أيام الأسبوع 17:00–22:30؛ عطلة الأسبوع والأعياد و31 ديسمبر 10:00–22:30. فكرة بديلة وليست ضمن البرنامج.', 'Δωρεάν πάρκο έως 7/1 στο Πάρκο Τρίτση. Καθημερινές 17:00–22:30, Σ/Κ, αργίες και 31/12 10:00–22:30.'], src: 'https://www.travel.gr/en/experiences-ee/christmas-in-athens-2026-festive-villages-light-shows-and-holiday-celebrations/' },
+  { icon: 'snowflake', place: 'snfcc', best: d6, name: ['Makers’ Market, SNFCC', 'שוק היוצרים, מרכז ניארכוס', 'سوق الحرفيين، SNFCC', 'Makers’ Market, ΚΠΙΣΝ'], text: ['22 Greek makers in the park, 11:00–22:00 daily until 7 January; 31 December only until 16:00. Free. Next to the ice rink and lights, by the sea in Kallithea.', '22 יוצרים יוונים בפארק, 11:00–22:00 מדי יום עד 7 בינואר; ב־31 בדצמבר רק עד 16:00. חינם. ליד משטח ההחלקה והאורות, קרוב לים בקליתאה.', '22 حرفياً يونانياً في الحديقة، 11:00–22:00 يومياً حتى 7 يناير؛ في 31 ديسمبر حتى 16:00 فقط. مجاناً. بجوار حلبة التزلج والأضواء، قرب البحر في كاليثيا.', '22 δημιουργοί, 11:00–22:00 έως 7/1· 31/12 έως 16:00. Δωρεάν, δίπλα στο παγοδρόμιο.'], src: 'https://www.snfcc.org/en/events/' },
+  { icon: 'trees', photo: 'xmas-park', lat: 38.0407, lon: 23.7211, name: ['Xmas West Park, Ilion', 'פארק חג המולד המערבי, איליון', 'Xmas West Park، إيليون', 'Xmas West Park, Ίλιον'], text: ['Free Christmas park until 7 January, about 6 km north of the centre in Antonis Tritsis Park. Weekdays 17:00–22:30; weekends, holidays and 31 December 10:00–22:30. A spare idea, not in the plan.', 'פארק חג מולד חינם עד 7 בינואר, כ־6 ק״מ צפונית למרכז, בפארק אנטוניס טריציס. ימי חול 17:00–22:30; סופי שבוע, חגים ו־31 בדצמבר 10:00–22:30. רעיון חלופי, לא בתוכנית.', 'حديقة ميلادية مجانية حتى 7 يناير، نحو 6 كم شمال الوسط في حديقة Antonis Tritsis. أيام الأسبوع 17:00–22:30؛ عطلة الأسبوع والأعياد و31 ديسمبر 10:00–22:30. فكرة بديلة وليست ضمن البرنامج.', 'Δωρεάν πάρκο έως 7/1 στο Πάρκο Τρίτση. Καθημερινές 17:00–22:30, Σ/Κ, αργίες και 31/12 10:00–22:30.'], src: 'https://www.travel.gr/en/experiences-ee/christmas-in-athens-2026-festive-villages-light-shows-and-holiday-celebrations/' },
 ];
 
 export const TRANSPORT = [
@@ -121,53 +121,53 @@ export const TRANSPORT = [
 
 export const FESTIVE = [
   { icon: 'party-popper', photo: 'xmas-square', place: 'syntagma', name: ['31 Dec: New Year at Syntagma', '31 בדצמבר: השנה החדשה בסינטגמה', '31 ديسمبر: رأس السنة في سينتاغما', '31/12: Πρωτοχρονιά στο Σύνταγμα'], text: ['Free. The city orchestra opens at 22:00, then Helena Paparizou, Christos Mastoras, Panos Mouzourakis and Paola. Quiet fireworks are reported for midnight. It gets very crowded.', 'חינם. תזמורת העיר פותחת ב־22:00, ואחריה הלנה פפריזו, כריסטוס מסטוראס, פאנוס מוזוראקיס ופאולה. לפי הפרסומים יהיו בחצות זיקוקים שקטים. צפוי צפוף מאוד.', 'مجاناً. تفتتح أوركسترا المدينة عند 22:00، ثم هيلينا باباريزو وخريستوس ماستوراس وبانوس موزوراكيس وباولا. ويُذكر أن ألعاباً نارية هادئة ستُطلق عند منتصف الليل. ازدحام شديد متوقع.', 'Δωρεάν. Φιλαρμονική στις 22:00, μετά Παπαρίζου, Μάστορας, Μουζουράκης, Πάολα. Αναφέρονται αθόρυβα πυροτεχνήματα. Πολύς κόσμος.'], src: 'https://www.travel.gr/en/experiences-ee/christmas-in-athens-2026-festive-villages-light-shows-and-holiday-celebrations/' },
-  { icon: 'snowflake', place: 'snfcc', name: ['31 Dec: SNFCC party and ice rink', '31 בדצמבר: מסיבה ומשטח החלקה ב־SNFCC', '31 ديسمبر: حفل وحلبة تزلج في SNFCC', '31/12: Γιορτή στο ΚΠΙΣΝ'], text: ['Free music from 22:30 and midnight fireworks. The rink is listed as open until 02:00 that night. Children can go earlier; the lights come on at 17:00.', 'מוזיקה חינם מ־22:30 וזיקוקים בחצות. לפי הפרסום המשטח פתוח באותו לילה עד 02:00. אפשר להגיע עם ילדים מוקדם יותר; האורות נדלקים ב־17:00.', 'موسيقى مجانية من 22:30 وألعاب نارية عند منتصف الليل. الحلبة مفتوحة تلك الليلة حتى 02:00 حسب المنشور. يمكن الحضور مع الأطفال أبكر؛ تُضاء الأنوار عند 17:00.', 'Δωρεάν μουσική από 22:30 και πυροτεχνήματα. Παγοδρόμιο έως 02:00. Τα φώτα ανάβουν στις 17:00.'], src: 'https://www.snfcc.org/en/event/new-year-s-eve-party/' },
+  { icon: 'snowflake', place: 'snfcc', name: ['31 Dec: SNFCC party and ice rink', '31 בדצמבר: מסיבה ומשטח החלקה במרכז ניארכוס', '31 ديسمبر: حفل وحلبة تزلج في SNFCC', '31/12: Γιορτή στο ΚΠΙΣΝ'], text: ['Free music from 22:30 and midnight fireworks. The rink is listed as open until 02:00 that night. Children can go earlier; the lights come on at 17:00.', 'מוזיקה חינם מ־22:30 וזיקוקים בחצות. לפי הפרסום המשטח פתוח באותו לילה עד 02:00. אפשר להגיע עם ילדים מוקדם יותר; האורות נדלקים ב־17:00.', 'موسيقى مجانية من 22:30 وألعاب نارية عند منتصف الليل. الحلبة مفتوحة تلك الليلة حتى 02:00 حسب المنشور. يمكن الحضور مع الأطفال أبكر؛ تُضاء الأنوار عند 17:00.', 'Δωρεάν μουσική από 22:30 και πυροτεχνήματα. Παγοδρόμιο έως 02:00. Τα φώτα ανάβουν στις 17:00.'], src: 'https://www.snfcc.org/en/event/new-year-s-eve-party/' },
   { icon: 'calendar-x', place: '', name: ['1–2 Jan: what’s closed', '1–2 בינואר: מה סגור', '1–2 يناير: ما المغلق', '1–2/1: τι είναι κλειστό'], text: ['1 January: state museums, the stadium and shops are closed. 2 January: sights reopen, but the traders’ association advises shops to stay closed. Cafés, the seafront and the Christmas parks stay good options.', '1 בינואר: מוזיאוני המדינה, האצטדיון והחנויות סגורים. 2 בינואר: האתרים נפתחים, אך איגוד הסוחרים ממליץ לחנויות להישאר סגורות. בתי קפה, החוף ופארקי חג המולד הם אפשרויות טובות.', '1 يناير: المتاحف الحكومية والملعب والمتاجر مغلقة. 2 يناير: تفتح المعالم، لكن اتحاد التجار ينصح بإبقاء المتاجر مغلقة. المقاهي والواجهة البحرية وحدائق الميلاد خيارات جيدة.', '1/1: κρατικά μουσεία, Στάδιο και μαγαζιά κλειστά. 2/1: οι χώροι ανοίγουν, αλλά προτείνεται τα μαγαζιά να μείνουν κλειστά.'], src: 'https://inbox.gr/eortastiko-orario-pos-leitoyrgoyn-ta-katastimata-mechri-tin-protochronia/' },
-  { icon: 'info', place: '', name: ['Not running for you', 'לא פועלים בתאריכים שלכם', 'غير متاحة في تواريخكم', 'Δεν λειτουργούν τότε'], text: ['Kotzia Square had a market last year, but no 2026 dates were found. The Meet Market ended on 20 December.', 'בכיכר קוציה היה שוק בשנה שעברה, אך לא נמצאו תאריכים ל־2026. The Meet Market הסתיים ב־20 בדצמבר.', 'كان في ساحة كوتزيا سوق العام الماضي، لكن لم يُعثر على تواريخ لعام 2026. وانتهى The Meet Market في 20 ديسمبر.', 'Στην πλατεία Κοτζιά υπήρχε αγορά πέρσι, αλλά δεν βρέθηκαν ημερομηνίες για φέτος. Το Meet Market τελείωσε 20/12.'], src: 'https://greekcitytimes.com/2026/12/04/athens-christmas-markets-2026/' },
+  { icon: 'info', place: '', name: ['Not running for you', 'לא פועלים בתאריכים שלכם', 'غير متاحة في تواريخكم', 'Δεν λειτουργούν τότε'], text: ['Kotzia Square had a market last year, but no 2026 dates were found. The Meet Market ended on 20 December.', 'בכיכר קוציה היה שוק בשנה שעברה, אך לא נמצאו תאריכים ל־2026. ”מיט מרקט” הסתיים ב־20 בדצמבר.', 'كان في ساحة كوتزيا سوق العام الماضي، لكن لم يُعثر على تواريخ لعام 2026. وانتهى The Meet Market في 20 ديسمبر.', 'Στην πλατεία Κοτζιά υπήρχε αγορά πέρσι, αλλά δεν βρέθηκαν ημερομηνίες για φέτος. Το Meet Market τελείωσε 20/12.'], src: 'https://greekcitytimes.com/2026/12/04/athens-christmas-markets-2026/' },
 ];
 
 // Greek | say it | English | Hebrew | Arabic
-export const PHRASES = `Γεια σας|YA sas|Hello|שלום|مرحباً
-Ευχαριστώ|ef-ha-ri-STO|Thank you|תודה|شكراً
-Παρακαλώ|pa-ra-ka-LO|Please / you’re welcome|בבקשה|من فضلك / عفواً
-Ναι|ne|Yes|כן|نعم
-Όχι|O-hi|No|לא|لا
-Συγγνώμη|sig-NO-mi|Sorry / excuse me|סליחה|عذراً
-Καλημέρα|ka-li-ME-ra|Good morning|בוקר טוב|صباح الخير
-Καλησπέρα|ka-lis-PE-ra|Good evening|ערב טוב|مساء الخير
-Καλή χρονιά!|ka-LI hro-NIA|Happy New Year!|שנה טובה!|سنة سعيدة!
-Μιλάτε αγγλικά;|mi-LA-te an-gli-KA|Do you speak English?|האם אתם מדברים אנגלית?|هل تتحدثون الإنجليزية؟
-Δεν καταλαβαίνω|then ka-ta-la-VE-no|I don’t understand|אני לא מבין/ה|لا أفهم
-Πόσο κάνει;|PO-so KA-ni|How much is it?|כמה זה עולה?|كم السعر؟
-Τον λογαριασμό, παρακαλώ|ton lo-ga-rias-MO, pa-ra-ka-LO|The bill, please|את החשבון, בבקשה|الحساب من فضلك
-Ένα τραπέζι για έξι|E-na tra-PE-zi ya E-xi|A table for six|שולחן לשישה|طاولة لستة أشخاص
-Νερό|ne-RO|Water|מים|ماء
-Χωρίς χοιρινό|ho-RIS hi-ri-NO|Without pork|בלי חזיר|بدون لحم خنزير
-Χωρίς κρέας|ho-RIS KRE-as|Without meat|בלי בשר|بدون لحم
-Έχω αλλεργία σε…|E-ho a-ler-YI-a se|I’m allergic to…|יש לי אלרגיה ל…|لدي حساسية من…
-Πού είναι η τουαλέτα;|pu I-ne i tua-LE-ta|Where is the toilet?|איפה השירותים?|أين الحمام؟
-Πού είναι το μετρό;|pu I-ne to me-TRO|Where is the metro?|איפה המטרו?|أين المترو؟
-Στο αεροδρόμιο, παρακαλώ|sto a-e-ro-THRO-mio, pa-ra-ka-LO|To the airport, please|לשדה התעופה, בבקשה|إلى المطار من فضلك
-Σε αυτή τη διεύθυνση, παρακαλώ|se af-TI ti thi-EF-thin-si, pa-ra-ka-LO|To this address, please|לכתובת הזאת, בבקשה|إلى هذا العنوان من فضلك
-Βοήθεια!|vo-I-thi-a|Help!|הצילו!|النجدة!
-Χρειάζομαι γιατρό|hri-A-zo-me ya-TRO|I need a doctor|אני צריך/ה רופא|أحتاج إلى طبيب
-Χάθηκε το παιδί μου|HA-thi-ke to pe-THI mu|My child is lost|הילד/ה שלי הלך/ה לאיבוד|ضاع طفلي
-Πού είναι το φαρμακείο;|pu I-ne to far-ma-KI-o|Where is the pharmacy?|איפה בית המרקחת?|أين الصيدلية؟`.split('\n').map(l => l.split('|'));
+export const PHRASES = `Γεια σας|YA sas|Hello|שלום|مرحباً|יא סאס
+Ευχαριστώ|ef-ha-ri-STO|Thank you|תודה|شكراً|אפחריסטו
+Παρακαλώ|pa-ra-ka-LO|Please / you’re welcome|בבקשה|من فضلك / عفواً|פארקאלו
+Ναι|ne|Yes|כן|نعم|נה
+Όχι|O-hi|No|לא|لا|אוחי
+Συγγνώμη|sig-NO-mi|Sorry / excuse me|סליחה|عذراً|סיגנומי
+Καλημέρα|ka-li-ME-ra|Good morning|בוקר טוב|صباح الخير|קלימרה
+Καλησπέρα|ka-lis-PE-ra|Good evening|ערב טוב|مساء الخير|קליספרה
+Καλή χρονιά!|ka-LI hro-NIA|Happy New Year!|שנה טובה!|سنة سعيدة!|קלי חרוניה
+Μιλάτε αγγλικά;|mi-LA-te an-gli-KA|Do you speak English?|האם אתם מדברים אנגלית?|هل تتحدثون الإنجليزية؟|מילאטה אנגליקה?
+Δεν καταλαβαίνω|then ka-ta-la-VE-no|I don’t understand|אני לא מבין/ה|لا أفهم|דן קטלבנו
+Πόσο κάνει;|PO-so KA-ni|How much is it?|כמה זה עולה?|كم السعر؟|פוסו קאני?
+Τον λογαριασμό, παρακαλώ|ton lo-ga-rias-MO, pa-ra-ka-LO|The bill, please|את החשבון, בבקשה|الحساب من فضلك|טון לוגריאזמו, פארקאלו
+Ένα τραπέζι για έξι|E-na tra-PE-zi ya E-xi|A table for six|שולחן לשישה|طاولة لستة أشخاص|אנה טרפזי יה אקסי
+Νερό|ne-RO|Water|מים|ماء|נרו
+Χωρίς χοιρινό|ho-RIS hi-ri-NO|Without pork|בלי חזיר|بدون لحم خنزير|חוריס חירינו
+Χωρίς κρέας|ho-RIS KRE-as|Without meat|בלי בשר|بدون لحم|חוריס קראס
+Έχω αλλεργία σε…|E-ho a-ler-YI-a se|I’m allergic to…|יש לי אלרגיה ל…|لدي حساسية من…|אחו אלריה סה…
+Πού είναι η τουαλέτα;|pu I-ne i tua-LE-ta|Where is the toilet?|איפה השירותים?|أين الحمام؟|פו אינה אי טואלטה?
+Πού είναι το μετρό;|pu I-ne to me-TRO|Where is the metro?|איפה המטרו?|أين المترو؟|פו אינה טו מטרו?
+Στο αεροδρόμιο, παρακαλώ|sto a-e-ro-THRO-mio, pa-ra-ka-LO|To the airport, please|לשדה התעופה, בבקשה|إلى المطار من فضلك|סטו אארודרומיו, פארקאלו
+Σε αυτή τη διεύθυνση, παρακαλώ|se af-TI ti thi-EF-thin-si, pa-ra-ka-LO|To this address, please|לכתובת הזאת, בבקשה|إلى هذا العنوان من فضلك|סה אפטי טי דיאפתינסי, פארקאלו
+Βοήθεια!|vo-I-thi-a|Help!|הצילו!|النجدة!|וואיתיה!
+Χρειάζομαι γιατρό|hri-A-zo-me ya-TRO|I need a doctor|אני צריך/ה רופא|أحتاج إلى طبيب|חריאזומה יאטרו
+Χάθηκε το παιδί μου|HA-thi-ke to pe-THI mu|My child is lost|הילד/ה שלי הלך/ה לאיבוד|ضاع طفلي|חתיקה טו פדי מו
+Πού είναι το φαρμακείο;|pu I-ne to far-ma-KI-o|Where is the pharmacy?|איפה בית המרקחת?|أين الصيدلية؟|פו אינה טו פרמקיו?`.split('\n').map(l => l.split('|'));
 
 export const CHECK = [
   ['Passports for everyone', 'דרכונים לכולם', 'جوازات سفر للجميع', 'Διαβατήρια'], ['Boarding passes saved in Documents', 'כרטיסי עלייה למטוס שמורים במסמכים', 'بطاقات الصعود محفوظة في المستندات', 'Κάρτες επιβίβασης στα Έγγραφα'],
   ['Travel insurance details', 'פרטי ביטוח נסיעות', 'تفاصيل تأمين السفر', 'Ταξιδιωτική ασφάλεια'], ['Hotel address saved in the app', 'כתובת המלון שמורה באפליקציה', 'عنوان الفندق محفوظ في التطبيق', 'Διεύθυνση ξενοδοχείου στην εφαρμογή'],
   ['Offline map downloaded', 'המפה הורדה לשימוש ללא אינטרנט', 'تنزيل الخريطة بدون إنترنت', 'Λήψη χάρτη'],
   ['Medicines in hand luggage', 'תרופות בתיק היד', 'الأدوية في حقيبة اليد', 'Φάρμακα στη χειραποσκευή'], ['Phone chargers and a power bank', 'מטענים וסוללה ניידת', 'شواحن وبطارية متنقلة', 'Φορτιστές και power bank'],
-  ['Warm coats and an umbrella', 'מעילים חמים ומטרייה', 'معاطف دافئة ومظلة', 'Παλτά και ομπρέλα'], ['Shoes with good grip', 'נעליים לא מחליקות', 'أحذية مانعة للانزلاق', 'Αντιολισθητικά παπούτσια'], ['Roaming or eSIM set up', 'חבילת גלישה או eSIM', 'التجوال أو eSIM', 'Roaming ή eSIM'],
+  ['Warm coats and an umbrella', 'מעילים חמים ומטרייה', 'معاطف دافئة ومظلة', 'Παλτά και ομπρέλα'], ['Shoes with good grip', 'נעליים לא מחליקות', 'أحذية مانعة للانزلاق', 'Αντιολισθητικά παπούτσια'], ['Roaming or eSIM set up', 'חבילת גלישה או כרטיס סים דיגיטלי', 'التجوال أو eSIM', 'Roaming ή eSIM'],
 ];
 
 /** To-do list per day. */
 export const TODO = [
-  [d1, ['12:00: reserve the free SNFCC ice rink for Sunday. Booking opens on Tuesdays at noon.', '12:00: להזמין מקום חינם במשטח ההחלקה ב־SNFCC ליום ראשון. ההזמנות נפתחות בימי שלישי ב־12:00.', '12:00: حجز حلبة SNFCC المجانية ليوم الأحد. يفتح الحجز أيام الثلاثاء عند 12:00.', '12:00: κράτηση για το παγοδρόμιο ΚΠΙΣΝ την Κυριακή. Ανοίγει κάθε Τρίτη στις 12:00.']],
+  [d1, ['12:00: reserve the free SNFCC ice rink for Sunday. Booking opens on Tuesdays at noon.', '12:00: להזמין מקום חינם במשטח ההחלקה במרכז ניארכוס ליום ראשון. ההזמנות נפתחות בימי שלישי ב־12:00.', '12:00: حجز حلبة SNFCC المجانية ليوم الأحد. يفتح الحجز أيام الثلاثاء عند 12:00.', '12:00: κράτηση για το παγοδρόμιο ΚΠΙΣΝ την Κυριακή. Ανοίγει κάθε Τρίτη στις 12:00.']],
   [d1, ['Ask the hotel for breakfast boxes for 4 January', 'לבקש מהמלון ארוחות בוקר ארוזות ל־4 בינואר', 'طلب فطور معلب من الفندق ليوم 4 يناير', 'Πρωινό σε πακέτο για 4/1']],
   [d2, ['Book the New Year’s Eve dinner', 'להזמין מקום לארוחת ערב השנה החדשה', 'حجز عشاء ليلة رأس السنة', 'Κράτηση για το δείπνο της παραμονής']],
-  [d2, ['Buy Christmas Factory tickets for 1 January', 'לקנות כרטיסים ל־Christmas Factory ל־1 בינואר', 'شراء تذاكر Christmas Factory ليوم 1 يناير', 'Εισιτήρια Christmas Factory για 1/1']],
+  [d2, ['Buy Christmas Factory tickets for 1 January', 'לקנות כרטיסים למפעל חג המולד ל־1 בינואר', 'شراء تذاكر Christmas Factory ليوم 1 يناير', 'Εισιτήρια Christmas Factory για 1/1']],
   [d3, ['Buy water, snacks and milk before 18:00', 'לקנות מים, חטיפים וחלב לפני 18:00', 'شراء ماء ووجبات خفيفة وحليب قبل 18:00', 'Νερό, σνακ και γάλα πριν τις 18:00']],
   [d3, ['Save a meeting point and put a phone number in each child’s pocket', 'לשמור נקודת מפגש ולשים מספר טלפון בכיס של כל ילד', 'حفظ نقطة لقاء ووضع رقم هاتف في جيب كل طفل', 'Σημείο συνάντησης και τηλέφωνο στην τσέπη κάθε παιδιού']],
   [d3, ['Charge phones and pack warm hats', 'לטעון טלפונים ולקחת כובעים חמים', 'شحن الهواتف وأخذ قبعات دافئة', 'Φόρτιση κινητών, ζεστά σκουφιά']],
@@ -187,7 +187,7 @@ export const uid = () => Date.now().toString(36) + (n++).toString(36) + Math.ran
 export function defaults() {
   const nm = (en, he, ar, el) => [en, he, ar, el];
   return {
-    app: 'athens-live', v: 1, rev: 1, lang: '', me: '',
+    app: 'athens-live', v: 1, rev: 2, lang: '', me: '',
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
@@ -206,6 +206,11 @@ export function update(o, from) {
     o.check = o.check.filter(c => !/^(Acropolis tickets booked|Take the children’s passports for free Acropolis entry)$/.test(en(c)));
     o.favs = o.favs.filter(f => f !== 'acropolis');
   }
-  o.rev = 1;
+  if (from < 2) {
+    // Hebrew everywhere: the app's language, and the names that were still in English inside saved plans.
+    const he = s => s.replace(/([בלומ])־(?=Christmas Factory|SNFCC)/g, '$1').replaceAll('Christmas Factory', 'מפעל חג המולד').replaceAll('SNFCC', 'מרכז ניארכוס').replace('או eSIM', 'או כרטיס סים דיגיטלי'), fix = x => Array.isArray(x) && x[1] ? x.map((v, i) => i === 1 ? he(v) : v) : x;
+    o.plan = o.plan.map(a => ({ ...a, title: fix(a.title), note: fix(a.note) })); o.check = o.check.map(c => ({ ...c, title: fix(c.title) })); o.lang = 'he';
+  }
+  o.rev = 2;
   return o;
 }

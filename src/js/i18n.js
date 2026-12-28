@@ -20,10 +20,11 @@ light|Bright|בהיר|فاتح|Φωτεινό
 night|Night|לילה|ليلي|Νυχτερινό
 auto|Same as phone|כמו בטלפון|مثل الهاتف|Όπως το κινητό
 credits|Photo credits|קרדיטים לתמונות|حقوق الصور|Φωτογραφίες
-creditsNote|All photos come from Wikimedia Commons under open licences. We resized them.|כל התמונות מ־Wikimedia Commons ברישיונות פתוחים. שינינו את גודלן.|جميع الصور من Wikimedia Commons برخص مفتوحة. غيّرنا أحجامها.|Όλες οι φωτογραφίες είναι από το Wikimedia Commons με ανοιχτές άδειες. Αλλάξαμε το μέγεθος.
+creditsNote|All photos come from Wikimedia Commons under open licences. We resized them.|כל התמונות מוויקישיתוף ברישיונות פתוחים. שינינו את גודלן.|جميع الصور من Wikimedia Commons برخص مفتوحة. غيّرنا أحجامها.|Όλες οι φωτογραφίες είναι από το Wikimedia Commons με ανοιχτές άδειες. Αλλάξαμε το μέγεθος.
 illusP|Festive photo, not this place|תמונת אווירה, לא מהמקום עצמו|صورة أجواء، ليست للمكان نفسه|Ενδεικτική φωτογραφία
 progress|{a} of {b} done|{a} מתוך {b} בוצעו|تم {a} من {b}|Έγιναν {a} από {b}
 allDone|All done. Enjoy the evening!|הכול בוצע. תיהנו מהערב!|اكتمل كل شيء. استمتعوا بالمساء!|Όλα έγιναν. Καλό βράδυ!
+gmaps|Google Maps|גוגל מפות|خرائط Google|Google Maps
 moreInfo|More details|פרטים נוספים|تفاصيل أكثر|Περισσότερα
 tagline|Christmas & New Year in Athens|חג המולד והשנה החדשה באתונה|الميلاد ورأس السنة في أثينا|Χριστούγεννα & Πρωτοχρονιά στην Αθήνα
 flights|Flights|טיסות|الرحلات الجوية|Πτήσεις
@@ -72,7 +73,7 @@ none|None|ללא|بدون|Κανένα
 done|Done|בוצע|تم|Έγινε
 showMap|Show on map|הצגה במפה|عرض على الخريطة|Στον χάρτη
 walk|Walk there|הליכה לשם|المشي إلى هناك|Με τα πόδια
-drive|Drive or transit in Google Maps|נסיעה דרך Google Maps|بالسيارة أو المواصلات عبر خرائط Google|Αυτοκίνητο ή ΜΜΜ στο Google Maps
+drive|Drive or transit in Google Maps|נסיעה דרך גוגל מפות|بالسيارة أو المواصلات عبر خرائط Google|Αυτοκίνητο ή ΜΜΜ στο Google Maps
 website|Website|אתר|الموقع|Ιστοσελίδα
 call|Call|התקשרות|اتصال|Κλήση
 outbound|Outbound|הלוך|الذهاب|Αναχώρηση
@@ -165,12 +166,12 @@ appReady|App ready to use offline|האפליקציה מוכנה לשימוש ל�
 appNotReady|App still saving for offline use|האפליקציה עדיין נשמרת לשימוש ללא אינטרנט|لا يزال التطبيق يُحفظ للاستخدام بدون إنترنت|Αποθήκευση σε εξέλιξη
 storageUsed|Storage used|שטח בשימוש|المساحة المستخدمة|Χρήση χώρου
 gpsOff|Location is blocked. Allow it in your phone’s settings.|הגישה למיקום חסומה. אפשרו אותה בהגדרות הטלפון.|الموقع محظور. اسمحوا به في إعدادات الهاتف.|Η τοποθεσία είναι αποκλεισμένη. Επιτρέψτε την στις ρυθμίσεις.
-gpsWait|Looking for GPS…|מחפש GPS…|جارٍ البحث عن GPS…|Αναζήτηση GPS…
-gpsFail|No GPS fix. Try outdoors.|אין קליטת GPS. נסו בחוץ.|لا توجد إشارة GPS. جربوا في الخارج.|Χωρίς σήμα GPS. Δοκιμάστε έξω.
+gpsWait|Looking for GPS…|מחפש את המיקום…|جارٍ البحث عن GPS…|Αναζήτηση GPS…
+gpsFail|No GPS fix. Try outdoors.|אין קליטת לוויינים. נסו בחוץ.|لا توجد إشارة GPS. جربوا في الخارج.|Χωρίς σήμα GPS. Δοκιμάστε έξω.
 accuracy|Accurate to {m}|דיוק של {m}|الدقة {m}|Ακρίβεια {m}
 outside|You’re outside the area of the offline map|אתם מחוץ לאזור המפה|أنتم خارج منطقة الخريطة|Εκτός περιοχής χάρτη
 noRoute|No walking route found|לא נמצא מסלול הליכה|لم يتم العثور على مسار للمشي|Δεν βρέθηκε διαδρομή
-walkOnly|Walking only. For cars and transit, use Google Maps.|להליכה בלבד. לנסיעה השתמשו ב־Google Maps.|للمشي فقط. للسيارة والمواصلات استخدموا خرائط Google.|Μόνο πεζή. Για όχημα ή ΜΜΜ, Google Maps.
+walkOnly|Walking only. For cars and transit, use Google Maps.|להליכה בלבד. לנסיעה השתמשו בגוגל מפות.|للمشي فقط. للسيارة والمواصلات استخدموا خرائط Google.|Μόνο πεζή. Για όχημα ή ΜΜΜ, Google Maps.
 avoidSteps|Avoid steps|הימנעות ממדרגות|تجنب الدرج|Χωρίς σκάλες
 start|Start|התחלה|ابدأ|Έναρξη
 stop|Stop|סיום|إيقاف|Τέλος
@@ -191,12 +192,12 @@ addMeeting|Save as meeting point|שמירה כנקודת מפגש|حفظ كنق�
 meeting|Meeting points|נקודות מפגש|نقاط اللقاء|Σημεία συνάντησης
 noMeeting|No meeting points yet. Hold your finger on the map to save one.|אין נקודות מפגש. לחצו לחיצה ארוכה על המפה כדי לשמור.|لا توجد نقاط لقاء. اضغطوا مطولاً على الخريطة للحفظ.|Κρατήστε πατημένο τον χάρτη για να αποθηκεύσετε.
 shareLoc|Send my location|שליחת המיקום שלי|إرسال موقعي|Αποστολή θέσης
-shareQR|Show as QR|הצגה כ־QR|عرض كرمز QR|Εμφάνιση QR
+shareQR|Show as QR|הצגה כברקוד|عرض كرمز QR|Εμφάνιση QR
 receive|Add a location you received|הוספת מיקום שקיבלתם|إضافة موقع استلمتموه|Προσθήκη θέσης που λάβατε
-scan|Scan QR|סריקת QR|مسح QR|Σάρωση QR
+scan|Scan QR|סריקת ברקוד|مسح QR|Σάρωση QR
 paste|Paste the message|הדבקת ההודעה|لصق الرسالة|Επικόλληση μηνύματος
 badLoc|No location found in that text|לא נמצא מיקום בטקסט|لم يُعثر على موقع في النص|Δεν βρέθηκε τοποθεσία
-familyNote|This shows the last location someone sent. It doesn’t follow anyone. For live tracking, use Live Location in WhatsApp.|מוצג המיקום האחרון שנשלח. האפליקציה לא עוקבת אחרי אף אחד. למעקב חי השתמשו במיקום חי ב־WhatsApp.|يظهر هنا آخر موقع أرسله الشخص. التطبيق لا يتتبع أحداً. للتتبع المباشر استخدموا الموقع المباشر في واتساب.|Εμφανίζεται η τελευταία θέση που στάλθηκε, όχι ζωντανή. Για ζωντανή θέση, χρησιμοποιήστε το WhatsApp.
+familyNote|This shows the last location someone sent. It doesn’t follow anyone. For live tracking, use Live Location in WhatsApp.|מוצג המיקום האחרון שנשלח. האפליקציה לא עוקבת אחרי אף אחד. למעקב חי השתמשו במיקום חי בוואטסאפ.|يظهر هنا آخر موقع أرسله الشخص. التطبيق لا يتتبع أحداً. للتتبع المباشر استخدموا الموقع المباشر في واتساب.|Εμφανίζεται η τελευταία θέση που στάλθηκε, όχι ζωντανή. Για ζωντανή θέση, χρησιμοποιήστε το WhatsApp.
 noLoc|No location received|לא התקבל מיקום|لم يُستلم موقع|Καμία θέση
 ago|{t} ago|לפני {t}|قبل {t}|πριν {t}
 old|may be out of date|ייתכן שאינו מעודכן|قد يكون قديماً|ίσως παλιό
@@ -214,7 +215,7 @@ fire|Fire|כיבוי אש|إطفاء|Πυροσβεστική
 touristPolice|Tourist police|משטרת תיירות|شرطة السياحة|Τουριστική αστυνομία
 poison|Poison centre|מרכז הרעלות|مركز السموم|Κέντρο δηλητηριάσεων
 embassy|Israeli embassy|שגרירות ישראל|السفارة الإسرائيلية|Πρεσβεία Ισραήλ
-embassyAfter|Embassy, out of hours (WhatsApp)|השגרירות, מחוץ לשעות הפעילות (WhatsApp)|السفارة خارج الدوام (واتساب)|Πρεσβεία εκτός ωραρίου (WhatsApp)
+embassyAfter|Embassy, out of hours (WhatsApp)|השגרירות, מחוץ לשעות הפעילות (וואטסאפ)|السفارة خارج الدوام (واتساب)|Πρεσβεία εκτός ωραρίου (WhatsApp)
 yourPosition|Your position, to read out|המיקום שלכם, להקראה|موقعكم لقراءته|Η θέση σας
 contacts|My emergency contacts|אנשי קשר לחירום|جهات اتصال الطوارئ|Επαφές ανάγκης
 listen|Listen|השמעה|استماع|Ακρόαση
@@ -227,7 +228,7 @@ import|Import trip file|ייבוא קובץ טיול|استيراد ملف ال�
 password|Password (optional)|סיסמה (לא חובה)|كلمة مرور (اختياري)|Κωδικός (προαιρετικός)
 passwordNeeded|This file has a password|הקובץ מוגן בסיסמה|هذا الملف محمي بكلمة مرور|Το αρχείο έχει κωδικό
 wrongPassword|Wrong password or damaged file|סיסמה שגויה או קובץ פגום|كلمة مرور خاطئة أو ملف تالف|Λάθος κωδικός ή αρχείο
-badFile|This isn’t an Athens Live trip file|זה אינו קובץ טיול של Athens Live|هذا ليس ملف رحلة Athens Live|Δεν είναι αρχείο Athens Live
+badFile|This isn’t an Athens Live trip file|זה אינו קובץ טיול של אתונה לייב|هذا ليس ملف رحلة Athens Live|Δεν είναι αρχείο Athens Live
 withDocs|Include documents|לכלול מסמכים|تضمين المستندات|Με έγγραφα
 imported|Trip imported|הטיול יובא|تم استيراد الرحلة|Το ταξίδι εισήχθη
 replaceQ|Replace the trip on this phone with this file?|להחליף את הטיול בטלפון הזה בקובץ?|هل تريد استبدال الرحلة على هذا الهاتف بهذا الملف؟|Αντικατάσταση του ταξιδιού;
@@ -235,9 +236,9 @@ calendar|Add the plan to my calendar|הוספת התוכנית ליומן|إضا
 calendarNote|Your calendar can remind you 30 minutes before, even when this app is closed.|היומן יכול להזכיר 30 דקות מראש, גם כשהאפליקציה סגורה.|يمكن للتقويم تذكيركم قبل 30 دقيقة حتى عند إغلاق التطبيق.|Υπενθύμιση 30 λεπτά πριν, ακόμη και με κλειστή εφαρμογή.
 reset|Reset everything|איפוס הכול|إعادة ضبط الكل|Επαναφορά
 resetQ|Erase the trip and all documents from this phone?|למחוק את הטיול ואת כל המסמכים מהטלפון?|هل تريد مسح الرحلة وجميع المستندات من هذا الهاتف؟|Διαγραφή ταξιδιού και εγγράφων;
-installT|Put Athens Live on your Home Screen|הוסיפו את Athens Live למסך הבית|أضيفوا Athens Live إلى الشاشة الرئيسية|Προσθήκη στην αρχική οθόνη
-installIOS|In Safari, tap Share, then “Add to Home Screen”. Then open it from there and import your trip file.|ב־Safari הקישו על שיתוף ואז ”הוסף למסך הבית”. פתחו משם וייבאו את קובץ הטיול.|في Safari انقروا مشاركة ثم «إضافة إلى الشاشة الرئيسية». افتحوه من هناك واستوردوا ملف الرحلة.|Στο Safari: Κοινή χρήση → «Προσθήκη στην οθόνη Αφετηρίας». Ανοίξτε το από εκεί.
-installAndroid|In Chrome, open the ⋮ menu and tap “Install app” or “Add to Home screen”.|ב־Chrome פתחו את התפריט ⋮ והקישו ”התקנת האפליקציה”.|في Chrome افتحوا قائمة ⋮ واختاروا «تثبيت التطبيق».|Στο Chrome: μενού ⋮ → «Εγκατάσταση εφαρμογής».
+installT|Put Athens Live on your Home Screen|הוסיפו את אתונה לייב למסך הבית|أضيفوا Athens Live إلى الشاشة الرئيسية|Προσθήκη στην αρχική οθόνη
+installIOS|In Safari, tap Share, then “Add to Home Screen”. Then open it from there and import your trip file.|בספארי הקישו על שיתוף ואז ”הוסף למסך הבית”. פתחו משם וייבאו את קובץ הטיול.|في Safari انقروا مشاركة ثم «إضافة إلى الشاشة الرئيسية». افتحوه من هناك واستوردوا ملف الرحلة.|Στο Safari: Κοινή χρήση → «Προσθήκη στην οθόνη Αφετηρίας». Ανοίξτε το από εκεί.
+installAndroid|In Chrome, open the ⋮ menu and tap “Install app” or “Add to Home screen”.|בכרום פתחו את התפריט ⋮ והקישו ”התקנת האפליקציה”.|في Chrome افتحوا قائمة ⋮ واختاروا «تثبيت التطبيق».|Στο Chrome: μενού ⋮ → «Εγκατάσταση εφαρμογής».
 install|Install|התקנה|تثبيت|Εγκατάσταση
 later|Not now|לא עכשיו|ليس الآن|Όχι τώρα
 newVersion|A new version is ready|גרסה חדשה מוכנה|إصدار جديد جاهز|Νέα έκδοση
@@ -263,14 +264,14 @@ export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el
 const order = ['en', 'he', 'ar', 'el'];
 export const STR = {};
 for (const l of RAW.trim().split('\n')) { const [k, ...v] = l.split('|'); STR[k] = v; }
-let cur = 0;
-export let lang = 'en';
+let cur = 1;
+export let lang = 'he';
 export function setLang(l) {
   lang = order.includes(l) ? l : 'en'; cur = order.indexOf(lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr';
 }
-export const guessLang = () => { const n = (navigator.language || 'en').slice(0, 2); return n === 'iw' ? 'he' : order.includes(n) ? n : 'en'; };
+export const guessLang = () => 'he'; // the family's language; others are in Settings
 export function t(k, v) {
   let s = STR[k]?.[cur] ?? STR[k]?.[0] ?? k;
   if (v) for (const x in v) s = s.replaceAll(`{${x}}`, v[x]);

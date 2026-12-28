@@ -1,3 +1,4 @@
+import { heb } from './hebrew.js';
 import * as ml from 'maplibre-gl';
 import { PMTiles, Protocol } from 'pmtiles';
 import { gunzipSync } from 'fflate';
@@ -51,9 +52,12 @@ export async function loadPois() { if (!pois.length && pack) pois = JSON.parse(n
 const Z = (...s) => ['interpolate', ['exponential', 1.6], ['zoom'], ...s];
 const DAY = { bg: '#F3F1EC', green: '#CFE6C8', water: '#A9D6EC', path: '#A58F78', steps: '#D9793F', service: '#FFFFFF', street: '#FFFFFF', ped: '#F3DEDF', r3: '#FFF2C9', r2: '#FFD98C', r1: '#F6B95B', rail: '#8296A8', b0: '#E4DDD3', b1: '#D8CFC3', b2: '#C5BAAC', bo: .9, route: '#0077B6', me: '#0077B6', road: '#4A5560', place: '#1B2A36', halo: '#FFFFFF', light: '#ffffff' };
 const NIGHT = { bg: '#101d2d', green: '#16362f', water: '#0a3350', path: '#6d86a0', steps: '#e08a5b', service: '#2a3e55', street: '#3a526d', ped: '#54627f', r3: '#4f6c8c', r2: '#8f8055', r1: '#b9985a', rail: '#7fa3c7', b0: '#22384f', b1: '#2d4763', b2: '#46658a', bo: .82, route: '#00C8F5', me: '#00C8F5', road: '#c9d6e4', place: '#F3F5F8', halo: '#0b1624', light: '#ffe6bd' };
-function style(lang, day) {
+const pairs = names => { const seen = new Set(), o = []; for (const n of names) if (n && !seen.has(n)) { seen.add(n); o.push(n, heb(n)); } return o; };
+const label = o => ['match', ['get', 'en'], ...o, ['get', 'name']];
+const hebrewNames = async () => pairs((await loadPois()).filter(p => p[2] === 'street' || p[2] === 'area').map(p => p[1]));
+function style(lang, day, he) {
   const C = day ? DAY : NIGHT;
-  const nm = lang === 'el' ? ['get', 'name'] : ['case', ['!=', ['get', 'en'], ''], ['get', 'en'], ['get', 'name']], src = 'a', B = ['literal', ['Rubik', 'Inter', 'sans-serif']];
+  const nm = lang === 'el' ? ['get', 'name'] : he?.length ? label(he) : ['case', ['!=', ['get', 'en'], ''], ['get', 'en'], ['get', 'name']], src = 'a', B = ['literal', ['Rubik', 'Inter', 'sans-serif']];
   const road = (id, c, color, w, min, extra = {}) => ({ id, type: 'line', source: src, 'source-layer': 'roads', minzoom: min, filter: ['in', ['get', 'c'], ['literal', c]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': w, 'line-opacity': ['case', ['==', ['get', 'tn'], 1], .4, 1], ...extra } });
   return { version: 8, sources: { [src]: { type: 'vector', url: 'pmtiles://athens', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } },
     light: { color: C.light, intensity: .35, position: [1.3, 210, 40] },
@@ -79,7 +83,7 @@ export async function show(el, lang, day, { onTap, onHold, onMove }) {
   if (map) { map.resize(); return map; }
   const proto = new Protocol(); proto.add(new PMTiles(new BlobSource(await get('files', 'athens.pmtiles'))));
   try { ml.removeProtocol('pmtiles'); } catch { } ml.addProtocol('pmtiles', proto.tile); ml.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
-  const st = style(lang, day); for (const s of ['route', 'acc']) st.sources[s] = { type: 'geojson', data: empty };
+  const st = style(lang, day, lang === 'he' ? await hebrewNames() : null); for (const s of ['route', 'acc']) st.sources[s] = { type: 'geojson', data: empty };
   const [w, s, e, n] = pack.bbox;
   map = new ml.Map({ container: el, style: st, center: [23.7300, 37.9745], zoom: 14.6, maxZoom: 19, minZoom: 9.5, maxPitch: 65, maxBounds: [[w - .1, s - .1], [e + .1, n + .1]], attributionControl: { compact: false }, fadeDuration: 0 });
   let t, hold = false;
@@ -87,7 +91,10 @@ export async function show(el, lang, day, { onTap, onHold, onMove }) {
   map.on('touchstart', start); map.on('mousedown', start); for (const x of ['touchend', 'touchmove', 'mouseup', 'mousemove', 'dragstart', 'zoomstart']) map.on(x, stop);
   map.on('click', ev => { if (!hold) onTap({ lat: ev.lngLat.lat, lon: ev.lngLat.lng }); });
   map.on('dragstart', () => onMove());
-  await new Promise(ok => { map.once('load', ok); setTimeout(ok, 6000); }); return map;
+  await new Promise(ok => { map.once('load', ok); setTimeout(ok, 6000); });
+  // Side streets missing from the search list get their Hebrew names once the walking network is in memory.
+  if (lang === 'he') { const m = map; loadGraph().then(g => { if (g && map === m) m.setLayoutProperty('rl', 'text-field', label(pairs(g.names.map(n => n.split('|')[0])))); }).catch(() => {}); }
+  return map;
 }
 export function markers(list, click) {
   marks.forEach(m => m.remove()); marks = []; if (!map) return;

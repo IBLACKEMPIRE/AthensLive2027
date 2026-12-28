@@ -35,7 +35,7 @@ test('trip data checks', () => { assert.throws(() => migrate({})); assert.throws
 test('every text has four languages, every plan item is valid', () => {
   for (const k in STR) assert.equal(STR[k].filter(Boolean).length, 4, k);
   const four = x => assert.ok(Array.isArray(x) && x.length === 4 && x.every(Boolean), JSON.stringify(x).slice(0, 80));
-  for (const p of PLACES) { four(p.name); four(p.info); } for (const p of [...TRANSPORT, ...FESTIVE]) { four(p.name); four(p.text); } CHECK.forEach(four); TODO.forEach(x => { assert.ok(DATES.includes(x[0])); four(x[1]); }); for (const m of MARKETS) { assert.ok(PLACES.some(p => p.id === m.place) || (m.lat && m.name)); if (m.name) four(m.name); if (m.text) four(m.text); } for (const d of DATES) { const T = PLAN.filter(a => a.date === d && a.time).map(a => a.time); assert.deepEqual(T, [...T].sort(), d); assert.equal(new Set(T).size, T.length); } PHRASES.forEach(p => assert.equal(p.length, 5));
+  for (const p of PLACES) { four(p.name); four(p.info); } for (const p of [...TRANSPORT, ...FESTIVE]) { four(p.name); four(p.text); } CHECK.forEach(four); TODO.forEach(x => { assert.ok(DATES.includes(x[0])); four(x[1]); }); for (const m of MARKETS) { assert.ok(PLACES.some(p => p.id === m.place) || (m.lat && m.name)); if (m.name) four(m.name); if (m.text) four(m.text); } for (const d of DATES) { const T = PLAN.filter(a => a.date === d && a.time).map(a => a.time); assert.deepEqual(T, [...T].sort(), d); assert.equal(new Set(T).size, T.length); } PHRASES.forEach(p => assert.equal(p.length, 6));
   const ids = new Set(PLACES.map(p => p.id)); for (const a of PLAN) { four(a.title); if (a.note) four(a.note); assert.ok(!a.place || ids.has(a.place)); assert.ok(DATES.includes(a.date)); }
 });
 test('a saved trip loses the Acropolis morning once, and keeps everything else', () => {
@@ -43,4 +43,9 @@ test('a saved trip loses the Acropolis morning once, and keeps everything else',
     plan: [A('a', '08:00', 'Breakfast'), A('b', '08:50', 'Metro to the Acropolis'), A('c', '09:30', 'Acropolis', 'acropolis'), A('d', '11:30', 'Acropolis Museum', 'acropolis-museum'), A('e', '17:00', 'Christmas Village'), { ...A('f', '10:00', 'x'), title: 'My own' }] };
   const o = migrate(x), day = o.plan.map(a => Array.isArray(a.title) ? a.title[0] : a.title); assert.ok(!day.some(t => /Acropolis/.test(t))); assert.ok(day.includes('My own') && day.includes('Christmas Village')); assert.equal(day.filter(t => t === 'Breakfast').length, 1); assert.ok(o.plan.some(a => a.place === 'kypseli'));
   assert.deepEqual(o.favs, ['zoo']); assert.deepEqual(o.check.map(c => c.id), ['k']); assert.equal(migrate(o).plan.length, o.plan.length);
+});
+test('Hebrew place names, and saved trips switch to Hebrew once', async () => {
+  const { heb } = await import('../src/js/hebrew.js'); assert.equal(heb('Ermou'), 'ארמו'); assert.equal(heb('Omonoia Square'), 'כיכר אומוניה'); assert.ok(!/[A-Za-z]/.test(heb('Agiou Konstantinou')));
+  const o = migrate({ app: 'athens-live', v: 1, rev: 1, lang: 'en', plan: [{ id: '1', date: '2027-01-03', title: ['SNFCC: x', 'ב־SNFCC', 'x', 'x'] }] }); assert.equal(o.lang, 'he'); assert.equal(o.plan[0].title[1], 'במרכז ניארכוס'); assert.equal(migrate({ ...o, lang: 'el' }).lang, 'el');
+  assert.equal(search([['Ερμού', 'Ermou', 'street', 37.97, 23.73, '', '']], 'ארמו').length, 1);
 });

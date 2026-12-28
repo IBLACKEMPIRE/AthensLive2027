@@ -33,7 +33,7 @@ export function migrate(x) {
   o.locs = Object.fromEntries(Object.entries(o.locs || {}).filter(([k, l]) => ids.has(k) && isFinite(l?.lat) && isFinite(l?.lon)));
   return update(o, x.rev || 0);
 }
-export async function load() { const s = await get('kv', 'state'); if (s) { S = migrate(s); if (!s.rev) await put('kv', 'state', structuredClone(S)); } return S; }
+export async function load() { const s = await get('kv', 'state'); if (s) { S = migrate(s); if (s.rev !== S.rev) await put('kv', 'state', structuredClone(S)); } return S; }
 let q = Promise.resolve();
 export const save = () => (q = q.catch(() => {}).then(() => put('kv', 'state', structuredClone(S))));
 export async function replace(x) { S = migrate(x); await save(); }
