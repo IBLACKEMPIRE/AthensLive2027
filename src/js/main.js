@@ -16,7 +16,7 @@ const aPhoto = a => PH.has(a.place) ? a.place : ({ utensils: 'food', coffee: a.t
 const applyTheme = () => { const n = S.theme === 'night' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = n ? 'night' : 'light'; };
 const place = id => PLACES.find(p => p.id === id), member = id => S.members.find(m => m.id === id);
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let wxBusy = false, route = ['home'], day = null, mapmod = null, pos = null, posErr = '', heading = null, nav = null, cat = '', pick = null, installEvt = null, dl = null, poi = null, mapErr = '', shellReady = false;
+let route = ['home'], wxBusy = false, day = null, mapmod = null, pos = null, posErr = '', heading = null, nav = null, cat = '', pick = null, installEvt = null, dl = null, poi = null, mapErr = '', shellReady = false;
 
 // ---- dates. Plan times are wall-clock times in Athens.
 const nowParts = () => { const f = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TRIP.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value])); return { d: `${f.year}-${f.month}-${f.day}`, t: `${f.hour}:${f.minute}` }; };
