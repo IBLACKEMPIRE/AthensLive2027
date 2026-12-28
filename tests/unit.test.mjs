@@ -49,3 +49,7 @@ test('Hebrew place names, and saved trips switch to Hebrew once', async () => {
   const o = migrate({ app: 'athens-live', v: 1, rev: 1, lang: 'en', plan: [{ id: '1', date: '2027-01-03', title: ['SNFCC: x', 'ב־SNFCC', 'x', 'x'] }] }); assert.equal(o.lang, 'he'); assert.equal(o.plan[0].title[1], 'במרכז ניארכוס'); assert.equal(migrate({ ...o, lang: 'el' }).lang, 'el');
   assert.equal(search([['Ερμού', 'Ermou', 'street', 37.97, 23.73, '', '']], 'ארמו').length, 1);
 });
+test('every place in the plan has a description, and a video unless it is the airport', async () => {
+  const { ABOUT } = await import('../src/js/about.js'); for (const p of PLACES) { const b = ABOUT[p.id]; assert.ok(b, p.id); for (const x of [b.a, b.k]) assert.ok(x.length === 4 && x.every(Boolean), p.id); if (b.v) assert.match(b.v[0], /^[\w-]{11}$/); }
+  for (const a of PLAN) if (a.place && a.place !== 'airport') assert.ok(ABOUT[a.place].v, a.place);
+});

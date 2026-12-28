@@ -25,6 +25,15 @@ illusP|Festive photo, not this place|תמונת אווירה, לא מהמקום 
 progress|{a} of {b} done|{a} מתוך {b} בוצעו|تم {a} من {b}|Έγιναν {a} από {b}
 allDone|All done. Enjoy the evening!|הכול בוצע. תיהנו מהערב!|اكتمل كل شيء. استمتعوا بالمساء!|Όλα έγιναν. Καλό βράδυ!
 gmaps|Google Maps|גוגל מפות|خرائط Google|Google Maps
+video|Video|סרטון|فيديو|Βίντεο
+playVideo|Play video|הפעלת הסרטון|تشغيل الفيديو|Αναπαραγωγή
+videoBy|Video: {c}, on YouTube. Needs internet.|סרטון: {c}, ביוטיוב. דורש אינטרנט.|فيديو: {c} على يوتيوب. يحتاج إلى إنترنت.|Βίντεο: {c}, στο YouTube. Θέλει ίντερνετ.
+openYT|Open in YouTube|פתיחה ביוטיוב|فتح في يوتيوب|Άνοιγμα στο YouTube
+needNet|The video needs internet. The text works offline.|הסרטון דורש אינטרנט. הטקסט זמין גם בלי חיבור.|يحتاج الفيديو إلى إنترنت. النص متاح دون اتصال.|Το βίντεο θέλει ίντερνετ. Το κείμενο όχι.
+aboutPlace|About the place|על המקום|عن المكان|Για το μέρος
+kidsTip|With the children|טיפ לילדים|مع الأطفال|Με τα παιδιά
+practical|Hours and prices|שעות, מחירים ומידע שימושי|الأوقات والأسعار|Ώρες και τιμές
+videoInfo|Video and info|סרטון ומידע|فيديو ومعلومات|Βίντεο και πληροφορίες
 moreInfo|More details|פרטים נוספים|تفاصيل أكثر|Περισσότερα
 tagline|Christmas & New Year in Athens|חג המולד והשנה החדשה באתונה|الميلاد ورأس السنة في أثينا|Χριστούγεννα & Πρωτοχρονιά στην Αθήνα
 flights|Flights|טיסות|الرحلات الجوية|Πτήσεις
