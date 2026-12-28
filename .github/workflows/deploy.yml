@@ -23,16 +23,27 @@ jobs:
       - id: cache
         uses: actions/cache/restore@v4
         with: { path: mapout, key: "map-${{ hashFiles('tools/build_map.py', 'tools/requirements.txt') }}" }
+      - id: osm
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with: { path: athens.osm.pbf, key: osm-athens-1 }
       - name: Build the Athens map pack from OpenStreetMap
         if: steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
         run: |
           mkdir -p mapout && set -o pipefail
           { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
-            curl -fL --retry 4 -sS -o greece.osm.pbf https://download.geofabrik.de/europe/greece-latest.osm.pbf
-            osmium extract -b 23.55,37.75,24.08,38.14 --strategy smart -o athens.osm.pbf greece.osm.pbf
+            if [ ! -s athens.osm.pbf ]; then
+              curl -fL --retry 8 --retry-delay 20 --retry-all-errors -sS -o greece.osm.pbf https://download.geofabrik.de/europe/greece-latest.osm.pbf
+              osmium extract -b 23.55,37.75,24.08,38.14 --strategy smart -o athens.osm.pbf greece.osm.pbf
+            fi
             python tools/build_map.py athens.osm.pbf mapout; } 2>&1 | tail -c 4000 | tee map-log.txt
-      - if: steps.cache.outputs.cache-hit != 'true' && hashFiles('mapout/manifest.json') != ''
+      - name: If the map build failed, keep the map that is already online
+        id: old
+        if: hashFiles('mapout/manifest.json') == ''
+        run: |
+          git clone -q --depth 1 -b gh-pages "https://github.com/${{ github.repository }}.git" old && [ -f old/map/manifest.json ] && rm -rf mapout && cp -r old/map mapout && echo "kept=1" >> "$GITHUB_OUTPUT" || true
+      - if: steps.cache.outputs.cache-hit != 'true' && steps.old.outputs.kept != '1' && hashFiles('mapout/manifest.json') != ''
         uses: actions/cache/save@v4
         with: { path: mapout, key: "${{ steps.cache.outputs.cache-primary-key }}" }
       - run: node build.mjs mapout && { [ -f map-log.txt ] && cp map-log.txt dist/map-log.txt || true; }
