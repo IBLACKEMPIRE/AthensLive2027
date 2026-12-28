@@ -1,4 +1,4 @@
-import { defaults } from './seed.js';
+import { defaults, update } from './seed.js';
 let dbp;
 const open = () => dbp ??= new Promise((ok, no) => {
   const r = indexedDB.open('athens-live', 1);
@@ -31,9 +31,9 @@ export function migrate(x) {
   const ids = new Set(o.members.map(m => m.id));
   o.expenses = o.expenses.filter(e => e && e.amount > 0).map(e => ({ ...e, who: (e.who || []).filter(i => ids.has(i)), by: ids.has(e.by) ? e.by : o.members[0]?.id }));
   o.locs = Object.fromEntries(Object.entries(o.locs || {}).filter(([k, l]) => ids.has(k) && isFinite(l?.lat) && isFinite(l?.lon)));
-  return o;
+  return update(o, x.rev || 0);
 }
-export async function load() { const s = await get('kv', 'state'); if (s) S = migrate(s); return S; }
+export async function load() { const s = await get('kv', 'state'); if (s) { S = migrate(s); if (!s.rev) await put('kv', 'state', structuredClone(S)); } return S; }
 let q = Promise.resolve();
 export const save = () => (q = q.catch(() => {}).then(() => put('kv', 'state', structuredClone(S))));
 export async function replace(x) { S = migrate(x); await save(); }
