@@ -7,6 +7,8 @@ const box = new Map(); export const relay = box;
 async function fake(q, r) {
   const u = new URL(q.url, 'http://x'), [, , topic, sse] = u.pathname.split('/'), t = box.get(topic) || box.set(topic, { log: [], subs: new Set() }).get(topic);
   if (q.method === 'POST') { let b = ''; for await (const c of q) b += c; if (b.length > 4096) { r.writeHead(413); return r.end(); } const m = { id: String(t.log.length), time: Math.floor(Date.now() / 1000), event: 'message', message: b }; t.log.push(m); for (const x of t.subs) x.write(`data: ${JSON.stringify(m)}\n\n`); r.writeHead(200); return r.end('{}'); }
+  if (sse === 'json') { const s = u.searchParams.get('since'); r.writeHead(200); return r.end(t.log.filter(m => s === 'all' || m.time >= +s).map(m => JSON.stringify(m)).join('\n') + '\n'); }
+  if (sse && box.noStream) { r.writeHead(502); return r.end(); }
   if (sse) { r.writeHead(200, { 'content-type': 'text/event-stream' }); r.write('event: open\ndata: {}\n\n'); const s = u.searchParams.get('since'); for (const m of t.log) if (s === 'all' || m.time >= +s) r.write(`data: ${JSON.stringify(m)}\n\n`); t.subs.add(r); q.on('close', () => t.subs.delete(r)); }
 }
 export const serve = (dir, port, base = '/AthensLive2027') => new Promise(ok => { const s = http.createServer(async (q, r) => {

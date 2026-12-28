@@ -48,12 +48,20 @@ export async function join(key, { full = false, origin } = {}) {
   if (!isKey(key)) throw new Error('badKey'); if (F?.key === key) { if (origin) await connect(); return; }
   F = fresh(key); if (origin) F.base = flat(migrate(origin)); F.joining = full; await keep(); await connect(); if (origin) await changed(true);
 }
-export async function leave() { es?.close(); es = null; F = null; box = null; clearTimeout(timer); await db.del('kv', 'fam'); set('off'); }
+export async function leave() { clearTimeout(pollT); es?.close(); es = null; F = null; box = null; clearTimeout(timer); await db.del('kv', 'fam'); set('off'); }
+let line = Promise.resolve(), pollT = null; const queue = m => { const f = F; line = line.then(() => F === f && got(m)).catch(x => console.warn('group', x.message)); return line; };
+const ready = () => { set('on'); flush(); if (F.joining || Date.now() - F.hi > 36e6) if (!(Date.now() - F.hi < 15000)) hello(); };
+/** Live stream where the network allows it, plus a plain check now and then for networks (some hotels) that block streams. */
 async function connect() {
-  box = await open(F.key); es?.close(); parts.clear(); if (!navigator.onLine) return set('wait');
-  const since = F.last ? Math.floor(F.last / 1000) - 120 : 'all', e = es = new EventSource(`${relay()}/${box.topic}/sse?since=${since}`);
-  e.onopen = () => { if (es !== e) return; set('on'); flush(); if (F.joining || Date.now() - F.hi > 36e6) hello(); }; e.onerror = () => es === e && set('wait');
-  let q = Promise.resolve(); e.onmessage = m => { q = q.then(() => es === e && got(JSON.parse(m.data))).catch(x => console.warn('group', x.message)); };
+  const f = F; box = await open(f.key); if (F !== f) return; es?.close(); es = null; clearTimeout(pollT); parts.clear(); if (!navigator.onLine) return set('wait');
+  poll(f); const e = es = new EventSource(`${relay()}/${box.topic}/sse?since=${since()}`); e.onopen = () => es === e && ready(); e.onmessage = m => es === e && queue(JSON.parse(m.data));
+}
+const since = () => F.last ? Math.floor(F.last / 1000) - 120 : 'all';
+async function poll(f) {
+  if (F !== f || document.hidden || !navigator.onLine) return; clearTimeout(pollT);
+  try { const c = new AbortController(), x = setTimeout(() => c.abort(), 15000), r = await fetch(`${relay()}/${box.topic}/json?poll=1&since=${since()}`, { signal: c.signal, cache: 'no-store' }), b = r.ok ? await r.text() : ''; clearTimeout(x); if (!r.ok) throw new Error('relay ' + r.status); if (F !== f) return; for (const l of b.split('\n')) if (l.trim()) queue(JSON.parse(l)); await line; if (F === f) ready(); }
+  catch { if (F === f && es?.readyState !== 1) set('wait'); }
+  if (F === f) pollT = setTimeout(() => poll(f), es?.readyState === 1 ? 120000 : 20000);
 }
 async function hello() { F.hi = Date.now(); const id = rnd(9); F.hid = id; await post({ k: 'hi', id, full: !!F.joining }); }
 async function got(m) {
