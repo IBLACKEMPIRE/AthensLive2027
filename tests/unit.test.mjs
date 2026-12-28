@@ -60,3 +60,11 @@ test('weather: hourly and six-hourly steps become days', async () => {
   const m = merge({ days: [{ d: '2027-01-03', hi: 17, lo: 8, c: 1, mm: 0, r: 5 }] }, w); assert.equal(m.days[0].lo, 8); assert.equal(m.days[0].hi, 17);
   assert.throws(() => fromOpenMeteo({ error: true, reason: 'Daily API request limit exceeded.' }));
 });
+test('a day becomes stops and hops', async () => {
+  const { dayStops, dayLegs, gmapsDay } = await import('../src/js/tour.js'); const at = { a: { id: 'a', lat: 37.9755, lon: 23.7348 }, b: { id: 'b', lat: 37.9766, lon: 23.73 }, far: { id: 'far', lat: 37.9364, lon: 23.9445 } }, place = id => at[id], hotel = { lat: 37.985, lon: 23.727 };
+  const s = dayStops([{ time: '09:00', icon: 'coffee' }, { time: '10:00', icon: 'x', place: 'a' }, { time: '11:00', icon: 'x', place: 'a' }, { time: '14:00', icon: 'bed' }, { time: '16:30', icon: 'car-taxi-front' }, { time: '17:00', icon: 'x', place: 'b' }], hotel, place);
+  assert.deepEqual(s.map(x => x.hotel ? 'H' : x.id + x.n), ['H', 'a1', 'H', 'b2', 'H']); assert.equal(s[1].items.length, 2); assert.equal(s[1].time, '10:00'); assert.equal(s.at(-1).end, true);
+  assert.deepEqual(dayLegs(s, null).map(l => l.ride), [false, false, true, false]);
+  const out = dayStops([{ time: '05:00', icon: 'bed' }, { time: '05:45', icon: 'car-taxi-front', place: 'far' }, { time: '06:50', icon: 'luggage', place: 'far' }], hotel, place, { departure: true }); assert.deepEqual(out.map(x => x.time), ['05:00', '06:50']); assert.equal(dayLegs(out, null)[0].ride, true);
+  assert.match(gmapsDay(s), /origin=37\.98500,23\.72700&destination=37\.98500,23\.72700&waypoints=/); assert.equal(dayStops([], {}, place).length, 0);
+});

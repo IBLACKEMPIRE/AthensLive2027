@@ -29,6 +29,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Flights, hotel, emergency contacts, checklist, favourites | Works offline |
 | PDF and photo viewer | Works offline |
 | Place pages: what it is, a tip for children, hours | Works offline |
+| A map of each day: numbered stops, walking routes, distances | Offline after the map download. Rides are drawn as straight dashed lines |
 | Place videos | Streamed from YouTube on tap; needs internet |
 | Appearance | Bright holiday look, night look, or same as phone |
 | Budget in EUR and ILS, shared costs, who owes what | Works offline. The rate is typed in or fetched on request |
@@ -73,7 +74,7 @@ Real map pack: `python tools/build_map.py athens.osm.pbf mapout`, then `npm run 
 
 ### Test report, 28 December 2026
 
-16 data and routing tests and 20 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
+17 data and routing tests and 21 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
 
 The real map pack (33 MB, 174,981 junctions, 34,743 places) is checked on every publish. The result, including walking routes between the listed places, is in `/map-check.txt` on the site and in the workflow summary; a problem there does not stop publishing. The browser tests use a synthetic street grid.
 

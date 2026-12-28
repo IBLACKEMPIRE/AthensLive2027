@@ -1,6 +1,7 @@
 import { t, L, lang, setLang, guessLang, locale, LANGS } from './i18n.js';
 import * as db from './store.js'; import { S } from './store.js';
 import { forecast } from './weather.js';
+import { dayStops, dayLegs, gmapsDay, COLORS } from './tour.js';
 import { ABOUT } from './about.js';
 import { heb, hebHours } from './hebrew.js';
 import { PLACES, MARKETS, TRANSPORT, FESTIVE, PHRASES, DATES, TRIP, uid, colour, defaults, DAYS, MOOD } from './seed.js';
@@ -16,7 +17,7 @@ const aPhoto = a => PH.has(a.place) ? a.place : ({ utensils: 'food', coffee: a.t
 const applyTheme = () => { const n = S.theme === 'night' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = n ? 'night' : 'light'; };
 const place = id => PLACES.find(p => p.id === id), member = id => S.members.find(m => m.id === id);
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-let route = ['home'], wxBusy = false, day = null, mapmod = null, pos = null, posErr = '', heading = null, nav = null, cat = '', pick = null, installEvt = null, dl = null, poi = null, mapErr = '', shellReady = false;
+let route = ['home'], tour = null, wxBusy = false, day = null, mapmod = null, pos = null, posErr = '', heading = null, nav = null, cat = '', pick = null, installEvt = null, dl = null, poi = null, mapErr = '', shellReady = false;
 
 // ---- dates. Plan times are wall-clock times in Athens.
 const nowParts = () => { const f = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TRIP.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value])); return { d: `${f.year}-${f.month}-${f.day}`, t: `${f.hour}:${f.minute}` }; };
@@ -81,7 +82,7 @@ const V = {
     const n = nowParts(); day = DATES.includes(d) ? d : day || (DATES.includes(n.d) ? n.d : DATES[0]); const l = dayPlan(day);
     return `<header class="top"><h1>${t('trip')}</h1><button class="ib" data-a="ics" aria-label="${t('calendar')}">${ic('calendar-plus')}</button><button class="ib gold" data-a="edit" aria-label="${t('add')}">${ic('plus')}</button></header>
     <div class="days" role="tablist">${DATES.map(x => `<a role="tab" aria-selected="${x === day}" href="#/trip/${x}" class="${x === day ? 'on' : ''}"><small>${dfmt(x, { weekday: 'short' })}</small><b>${dfmt(x, { day: 'numeric' })}</b><small>${dfmt(x, { month: 'short' })}</small></a>`).join('')}</div>
-    <div class="db">${pic(DAYS[day][0])}<div><small>${t('tripDay', { n: DATES.indexOf(day) + 1 })} · ${full(day)}</small><h2>${h(L(DAYS[day][1]))}</h2>${l.length ? `<p><i><b style="width:${l.filter(a => a.done).length / l.length * 100}%"></b></i>${t('progress', { a: l.filter(a => a.done).length, b: l.length })}</p>` : ''}</div></div><section class="card list tl">${l.length ? l.map(item).join('') : empty('calendar-x', t('nothing'))}</section><section class="card list"><div class="row"><h2>${ic('list-checks')}${t('todo')}</h2><button class="ib gold" data-a="chk" data-day="${day}" aria-label="${t('add')}: ${t('todo')}">${ic('plus')}</button></div>${S.check.filter(c => c.date === day).map(ckItem).join('')}</section><button class="btn wide ghost" data-a="edit">${ic('plus')}${t('add')}</button>`;
+    <div class="db">${pic(DAYS[day][0])}<div><small>${t('tripDay', { n: DATES.indexOf(day) + 1 })} · ${full(day)}</small><h2>${h(L(DAYS[day][1]))}</h2>${l.length ? `<p><i><b style="width:${l.filter(a => a.done).length / l.length * 100}%"></b></i>${t('progress', { a: l.filter(a => a.done).length, b: l.length })}</p>` : ''}</div></div>${dayCard(day)}<section class="card list tl">${l.length ? l.map(item).join('') : empty('calendar-x', t('nothing'))}</section><section class="card list"><div class="row"><h2>${ic('list-checks')}${t('todo')}</h2><button class="ib gold" data-a="chk" data-day="${day}" aria-label="${t('add')}: ${t('todo')}">${ic('plus')}</button></div>${S.check.filter(c => c.date === day).map(ckItem).join('')}</section><button class="btn wide ghost" data-a="edit">${ic('plus')}${t('add')}</button>`;
   },
   flights() {
     return head(t('flights'), '', 'airport') + S.flights.map(f => { const lead = f.dep && new Date(zoned(f.dep, tzOf(f.from)) - 108e5);
@@ -152,6 +153,22 @@ const freshWx = () => { if (navigator.onLine && (!S.weather || Date.now() - S.we
 const wxi = c => c === 0 ? 'sun' : c <= 2 ? 'cloud-sun' : c <= 3 ? 'cloud' : c <= 48 ? 'cloud-fog' : c >= 95 ? 'cloud-lightning' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snowflake' : 'cloud-rain';
 const item = a => { const p = aPhoto(a); return `<div class="it ${a.done ? 'done' : ''}"><time>${a.time ? ltr(a.time) : '·'}</time>${p ? (ABOUT[a.place]?.v ? `<span class="tv">${thumb(p)}${ic('play')}</span>` : thumb(p)) : dot(a.icon)}<button class="lb" data-a="open" data-id="${a.id}"><b>${h(L(a.title))}</b>${a.note ? `<small>${h(L(a.note))}</small>` : ''}</button><button class="tick" role="checkbox" aria-checked="${!!a.done}" aria-label="${t('done')}: ${h(L(a.title))}" data-a="done" data-id="${a.id}">${ic('check')}</button></div>`; };
 const EMBED = true, ytUrl = v => `https://www.youtube.com/watch?v=${v}`, ytLink = (v, txt) => `<a class="play" href="${ytUrl(v)}" target="_blank" rel="noopener">${ic('play')}<span>${txt}</span></a>`;
+const stopsOf = d => dayStops(dayPlan(d), S.hotel, place, { arrival: d === TRIP.start, departure: d === TRIP.end });
+const stopName = s => s.hotel ? (s.end ? t('backTo') : S.hotel.name || t('hotel')) : L(place(s.id).name), stopColor = (s, i) => s.hotel ? '#35C997' : COLORS[Math.max(0, i - 1) % COLORS.length];
+const tourPins = stops => { const seen = []; return stops.map((s, i) => ({ s, i })).filter(({ s }) => { const o = seen.find(x => dist(x, s) < 60); if (o) return false; seen.push(s); return true; }).map(({ s, i }) => ({ lat: s.lat, lon: s.lon, id: s.id, label: stopName(s), html: s.hotel ? ic('bed') : `<span>${stops.filter(x => x.n && dist(x, s) < 60).map(x => x.n).join('·')}</span>`, color: stopColor(s, i), cls: 'num' })); };
+const legText = l => l.ride ? `${ic('car-taxi-front')}<span>${t('byRide')} · ${t('airLine', { d: far(l.dist) })}</span>` : `${ic('footprints')}<span>${l.exact ? '' : '≈ '}${mins(l.mins)} · ${far(l.dist)}${l.mins > 28 ? ` · ${t('orRide')}` : ''}</span>`;
+const stopList = (stops, legs) => `<ol class="stops">${stops.map((s, i) => `${i ? `<li class="leg" style="--c:${legs[i - 1].color}">${legText(legs[i - 1])}</li>` : ''}<li class="stop"><i style="--c:${stopColor(s, i)}">${s.hotel ? ic('bed') : s.n}</i><span><b>${h(stopName(s))}</b>${s.items.length && !s.hotel ? `<small>${h(L(s.items[0].title))}</small>` : ''}</span>${s.time ? `<time>${ltr(s.time)}</time>` : ''}</li>`).join('')}</ol>`;
+const walkSum = legs => { const w = legs.filter(l => !l.ride), d = w.reduce((a, l) => a + l.dist, 0); return w.length ? t('walkSum', { d: far(d), m: w.reduce((a, l) => a + l.mins, 0) }) : ''; };
+const dayCard = d => { const s = stopsOf(d); return s.length < 2 ? '' : `<section class="card dm"><h2>${ic('map')}${t('dayMap')}</h2><div id="dmap" class="dmap" data-a="tour" data-day="${d}"></div><div id="dlist">${dayInfo(s, dayLegs(s, null))}</div><div class="btns"><button class="btn" data-a="tour" data-day="${d}">${ic('map')}${t('bigMap')}</button>${ext(gmapsDay(s), t('gmaps'), 'navigation')}</div></section>`; };
+const dayInfo = (s, legs) => `<p class="dim">${walkSum(legs)}</p><details${$('#dlist details')?.open ? ' open' : ''}><summary>${t('dayStops')}</summary>${stopList(s, legs)}${legs.some(l => l.ride) ? `<p class="note">${t('dashNote')}</p>` : ''}</details>`;
+/** Fills in the map and the real walking times after the day page is on screen. */
+async function fillDay() {
+  const host = $('#dmap'), d = day; if (!host) return; mapmod ||= await M(); const pack = mapmod.pack || await mapmod.openPack(); if (!host.isConnected) return;
+  if (!pack) { host.removeAttribute('data-a'); host.innerHTML = `<div class="dneed">${ic('map')}<p>${t('dayMapNeed')}</p><a class="btn" href="#/offline">${ic('download')}${t('getMap')}</a></div>`; return; }
+  const s = stopsOf(d), g = await mapmod.loadGraph(), legs = dayLegs(s, g, S.avoidSteps); if (!host.isConnected) return;
+  $('#dlist').innerHTML = dayInfo(s, legs); const theme = document.documentElement.dataset.theme;
+  try { await mapmod.dayMap(host, JSON.stringify([d, lang, theme, S.avoidSteps, s.map(x => [x.lat, x.lon, x.n])]), lang, theme !== 'night', legs, tourPins(s)); } catch (e) { console.error(e); host.remove(); }
+}
 const film = (p, photo) => { const v = ABOUT[p?.id]?.v; return photo || v ? `<figure class="sf ${v ? 'vid' : ''}">${photo ? pic(photo) : ''}${v ? !EMBED ? ytLink(v[0], `${t('openYT')} · ${ltr(v[2])}`) : `<button type="button" class="play" data-a="film" data-v="${v[0]}" aria-label="${t('playVideo')}">${ic('play')}<span>${t('video')} · ${ltr(v[2])}</span></button>` : MOOD.includes(photo) ? `<figcaption>${t('illusP')}</figcaption>` : ''}</figure>${v ? `<p class="note yt">${t('videoBy', { c: `<bdi>${h(v[1])}</bdi>` })} <a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">${t('openYT')}</a></p>` : ''}` : ''; };
 const facts = p => { const b = ABOUT[p.id]; return `${b ? `<h3>${ic('landmark')}${t('aboutPlace')}</h3><p>${h(L(b.a))}</p><div class="tip"><b>${ic('sparkles')}${t('kidsTip')}</b><p>${h(L(b.k))}</p></div>` : ''}<h3>${ic('clock')}${t('practical')}</h3><p>${h(L(p.info))}</p><p class="note">${t('checked')}</p>`; };
 const goBtns = p => `<button type="button" class="btn" data-a="walk" data-lat="${p.lat}" data-lon="${p.lon}" data-n="${h(L(p.name))}">${ic('footprints')}${t('walk')}</button>${ext(gmaps(p), t('drive'), 'car-taxi-front')}${p.url ? ext(p.url, t('website')) : ''}`;
@@ -170,8 +187,8 @@ let rid = 0;
 async function render() {
   const my = ++rid, [v, arg] = route, isMap = v === 'map', sc = scrollY; $('#mapv').hidden = !isMap; app.hidden = isMap;
   document.querySelectorAll('#tabs a').forEach(a => { const on = a.dataset.v === v || (a.dataset.v === 'more' && !['home', 'trip', 'map', 'family'].includes(v)); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); $('span', a).textContent = t(a.dataset.v); });
-  if (isMap) return showMap();
-  const html = await (V[v] || V.home)(arg); if (my !== rid) return; app.innerHTML = html; app.className = 'v-' + v; if (render.last === route.join()) scrollTo(0, sc); else { scrollTo(0, 0); render.last = route.join(); } $('.days .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  if (isMap) { mapmod?.dropMini(); return showMap(); }
+  const html = await (V[v] || V.home)(arg); if (my !== rid) return; app.innerHTML = html; app.className = 'v-' + v; if (render.last === route.join()) scrollTo(0, sc); else { scrollTo(0, 0); render.last = route.join(); } $('.days .on')?.scrollIntoView({ inline: 'center', block: 'nearest' }); if (v === 'trip') fillDay(); else mapmod?.dropMini();
 }
 async function onHash() {
   const x = location.hash;
@@ -196,7 +213,7 @@ async function compass() {
 function onPos(first) {
   if (route[0] === 'emergency' && (first || posErr)) render();
   if (route[0] !== 'map' || !mapmod?.map) return; const inA = pos && mapmod.inside(pos); mapmod.me(inA ? pos : null, heading);
-  if (first && inA && !nav && !pick && !poi) mapmod.fly(pos, 16); if (nav?.on && inA) step(); else status();
+  if (first && inA && !nav && !pick && !poi && !tour) mapmod.fly(pos, 16); if (nav?.on && inA) step(); else status();
 }
 
 // ---- map screen
@@ -210,12 +227,14 @@ async function showMap() {
       <div class="mc"><button class="ib" data-a="north" aria-label="${t('north')}">${ic('compass')}</button><button class="ib" data-a="d3" aria-label="${t('threeD')}">${ic('box')}</button><button class="ib" data-a="zin" aria-label="${t('zoomIn')}">${ic('plus')}</button><button class="ib" data-a="zout" aria-label="${t('zoomOut')}">${ic('minus')}</button><button class="ib cy" data-a="me" aria-label="${t('recenter')}">${ic('locate-fixed')}</button></div><div id="mp" class="mp" aria-live="polite"></div>`;
     let q; $('#mq').addEventListener('input', () => { clearTimeout(q); q = setTimeout(find, 160); }); chips();
     try { await mapmod.show($('#mcan'), lang, document.documentElement.dataset.theme !== 'night', { onTap: tapMap, onHold: p => meet(null, p), onMove: () => { if (nav) nav.follow = false; } }); } catch (e) { console.error(e); mv.innerHTML = `<div class="mempty">${empty('map', t(/WebGL/i.test(e.message) ? 'noGL' : 'error'))}</div>`; return; }
+    if (tour) mapmod.drawTour(tour.legs, true);
   } else mapmod.map?.resize();
   if (cat && !poi && !nav && !pick) find(); else { pins(); panel(); } if (watch == null) gps(); else onPos();
 }
 const chips = () => { $('#chips').innerHTML = ['food', 'cafe', 'transit', 'pharmacy', 'market', 'playground', 'toilets', 'money', 'hospital', 'sight', 'shop'].map(c => `<button data-a="cat" data-k="${c}" aria-pressed="${cat === c}" class="${cat === c ? 'on' : ''}">${t('c2_' + c)}</button>`).join(''); };
 const PI = { food: 'utensils', cafe: 'coffee', transit: 'train-front', pharmacy: 'pill', market: 'shopping-basket', playground: 'blocks', toilets: 'toilet', money: 'banknote', hospital: 'hospital', sight: 'landmark', shop: 'store', police: 'shield', taxi: 'car-taxi-front', hotel: 'hotel', park: 'trees' };
 function pins(extra = []) {
+  if (tour && !extra.length) { mapmod.markers(tourPins(tour.stops), x => select({ lat: x.lat, lon: x.lon, name: x.label, sub: x.id ? L(place(x.id).info) : '' })); return; }
   const l = PLACES.map(p => ({ ...p, label: L(p.name), html: ic(p.icon) }));
   if (S.hotel.lat) l.push({ lat: S.hotel.lat, lon: S.hotel.lon, label: S.hotel.name || t('hotel'), html: ic('bed'), color: '#35C997' });
   for (const m of S.meeting) l.push({ ...m, label: m.name, html: ic('flag'), color: '#35C997' });
@@ -248,6 +267,7 @@ function panel() {
   } else if (nav) {
     const r = nav.r; e.innerHTML = `<div class="pc"><div class="row"><h2>${h(nav.name)}</h2><button class="ib" data-a="clear" aria-label="${t('close')}">${ic('x')}</button></div>${r ? `<p class="big2">${mins(r.mins)} · ${far(r.dist)}${r.stairs ? ` · <span class="orange">${t('steps')}</span>` : ''}</p>${nav.sim ? `<p class="warn">${t('fromSyntagma')}</p>` : ''}<label class="ck"><input type="checkbox" data-c="steps" ${S.avoidSteps ? 'checked' : ''}><span>${t('avoidSteps')}</span></label><details><summary>${t('directions')}</summary><ol class="steps">${r.steps.map(s => `<li>${ic(TI[s.turn])}<span>${say(s)}</span><small>${far(s.len)}</small></li>`).join('')}<li>${ic('flag')}<span>${h(nav.name)}</span></li></ol></details>` : `<p class="warn">${t('noRoute')}</p>`}<div class="btns">${r && !nav.sim ? `<button class="btn cyb" data-a="start">${ic('navigation')}${t('start')}</button>` : ''}${ext(gmaps(nav.to), t('drive'), 'car-taxi-front')}</div><small class="dim">${t('walkOnly')}</small></div>`;
   } else if (poi) e.innerHTML = `<div class="pc"><div class="row"><h2>${h(poi.name)}</h2><button class="ib" data-a="clear" aria-label="${t('close')}">${ic('x')}</button></div>${poi.sub ? `<p class="dim clamp">${h(poi.sub)}</p>` : ''}<div class="btns"><button class="btn cyb" data-a="walk" data-lat="${poi.lat}" data-lon="${poi.lon}" data-n="${h(poi.name)}">${ic('footprints')}${t('walk')}</button>${ext(gmaps(poi), t('gmaps'), 'navigation')}<button class="btn ghost" data-a="meethere">${ic('flag')}${t('addMeeting')}</button></div></div>`;
+  else if (tour) e.innerHTML = `<div class="pc tp"><div class="row"><h2>${dfmt(tour.day, { weekday: 'long', day: 'numeric', month: 'short' })}</h2><button class="ib" data-a="untour" aria-label="${t('close')}">${ic('x')}</button></div><p class="dim">${walkSum(tour.legs)}</p>${stopList(tour.stops, tour.legs)}</div>`;
   else e.innerHTML = `<div class="pill" id="gst">${gpsText()}</div>`;
 }
 async function walk(to, name) {
@@ -343,6 +363,11 @@ const A = {
   meet: d => meet(d.id), async see({ lat, lon }) { go('map'); await new Promise(r => setTimeout(r, 30)); await showMap(); if (mapmod.map) mapmod.fly({ lat: +lat, lon: +lon }, 16.5); },
   meethere() { meet(null, poi); }, walk: d => { document.querySelectorAll('dialog').forEach(x => x.close()); return walk({ lat: +d.lat, lon: +d.lon }, d.n); },
   cat({ k }) { cat = cat === k ? '' : k; $('#mq').value = ''; nav = null; mapmod.drawRoute(null); chips(); find(); }, res({ i }) { const p = find.r[i]; document.activeElement?.blur(); select({ lat: p[3], lon: p[4], name: pname(p), sub: sub(p) }); },
+  async tour({ day: d }) {
+    mapmod ||= await M(); if (!(mapmod.pack || await mapmod.openPack())) return go('offline'); const stops = stopsOf(d), legs = dayLegs(stops, await mapmod.loadGraph(), S.avoidSteps); poi = nav = null; cat = ''; tour = { day: d, stops, legs };
+    go('map'); await new Promise(r => setTimeout(r, 30)); await showMap(); if (!mapmod.map) return; $('#mq').value = ''; chips(); mapmod.drawRoute(null); pins(); panel(); mapmod.drawTour(legs, true);
+  },
+  untour() { tour = null; mapmod.drawTour(null); pins(); panel(); },
   clear() { poi = nav = null; mapmod.drawRoute(null); if ($('#mq').value || cat) find(); else { pins(); panel(); } },
   north() { mapmod.map.easeTo({ bearing: 0, pitch: 0 }); }, d3() { const m = mapmod.map; m.easeTo(m.getPitch() > 20 ? { pitch: 0 } : { pitch: 58, zoom: Math.max(15.6, m.getZoom()) }); }, zin() { mapmod.map.zoomIn(); }, zout() { mapmod.map.zoomOut(); },
   me() { compass(); if (nav) nav.follow = true; if (watch == null) gps(); if (pos && mapmod.inside(pos)) mapmod.fly(pos, 16.5); else toast(pos ? t('outside') : posErr || t('gpsWait')); },

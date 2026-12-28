@@ -34,6 +34,18 @@ aboutPlace|About the place|על המקום|عن المكان|Για το μέρ�
 kidsTip|With the children|טיפ לילדים|مع الأطفال|Με τα παιδιά
 practical|Hours and prices|שעות, מחירים ומידע שימושי|الأوقات والأسعار|Ώρες και τιμές
 videoInfo|Video and info|סרטון ומידע|فيديو ومعلومات|Βίντεο και πληροφορίες
+dayMap|Today’s route|המסלול של היום|مسار اليوم|Η διαδρομή της ημέρας
+dayStops|Stops, times and distances|תחנות, שעות ומרחקים|المحطات والأوقات والمسافات|Στάσεις, ώρες και αποστάσεις
+orRide|long walk, consider the metro or a taxi|הליכה ארוכה, אפשר במטרו או במונית|مشي طويل، يمكن بالمترو أو التاكسي|μεγάλη διαδρομή, ίσως μετρό ή ταξί
+bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
+dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
+getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη
+byRide|Taxi or metro|מונית או מטרו|تاكسي أو مترو|Ταξί ή μετρό
+airLine|{d} in a straight line|{d} בקו אוויר|{d} بخط مستقيم|{d} σε ευθεία
+walkSum|Walking in total: {d}, about {m} min|סך ההליכה: {d}, כ־{m} דק׳|إجمالي المشي: {d}، نحو {m} دقيقة|Σύνολο με τα πόδια: {d}, περίπου {m} λ.
+startAt|Start: {s}|התחלה: {s}|البداية: {s}|Αρχή: {s}
+backTo|Back to the hotel|חזרה למלון|العودة إلى الفندق|Πίσω στο ξενοδοχείο
+dashNote|Dashed line: a ride, not the exact road.|קו מקווקו: נסיעה, לא הדרך המדויקת.|الخط المتقطع: ركوب، وليس الطريق الدقيق.|Διακεκομμένη: μετακίνηση με όχημα, όχι η ακριβής διαδρομή.
 moreInfo|More details|פרטים נוספים|تفاصيل أكثر|Περισσότερα
 tagline|Christmas & New Year in Athens|חג המולד והשנה החדשה באתונה|الميلاد ورأس السنة في أثينا|Χριστούγεννα & Πρωτοχρονιά στην Αθήνα
 flights|Flights|טיסות|الرحلات الجوية|Πτήσεις
