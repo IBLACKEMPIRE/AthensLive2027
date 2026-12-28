@@ -17,6 +17,8 @@ An offline-first web app for a family trip to Athens, 29 December 2026 to 4 Janu
 
 Settings > Pages > Source: GitHub Actions, then push to `main` or run the workflow by hand. GitHub Pages is free for public repositories. The workflow downloads the Greece extract from Geofabrik, builds the Athens map pack and publishes everything. The map build is cached until `tools/build_map.py` changes.
 
+To host it elsewhere, download `athens-live-site` from the latest workflow run, unzip it and upload the folder to any HTTPS static host.
+
 If the map step fails, the app is still published without a map, and `/map-log.txt` on the site shows why. `/map-check.txt` shows route and place checks on the real pack.
 
 ## What works
@@ -68,7 +70,7 @@ Real map pack: `python tools/build_map.py athens.osm.pbf mapout`, then `npm run 
 
 12 data and routing tests and 17 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
 
-The real map pack (33 MB, 174,981 junctions, 34,743 places) is checked on every publish: each listed place must be reachable on foot. The browser tests use a synthetic street grid.
+The real map pack (33 MB, 174,981 junctions, 34,743 places) is checked on every publish. The result, including walking routes between the listed places, is in `/map-check.txt` on the site and in the workflow summary; a problem there does not stop publishing. The browser tests use a synthetic street grid.
 
 **Not tested:** a physical iPhone or Android phone, Safari, real GPS while walking, screen readers, low battery and full storage.
 
