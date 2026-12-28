@@ -49,34 +49,37 @@ export async function loadGraph() { if (!graph && pack) { const u = await unzip(
 export async function loadPois() { if (!pois.length && pack) pois = JSON.parse(new TextDecoder().decode(await unzip('pois.json.gz'))); return pois; }
 
 const Z = (...s) => ['interpolate', ['exponential', 1.6], ['zoom'], ...s];
-function style(lang) {
-  const nm = lang === 'el' ? ['get', 'name'] : ['case', ['!=', ['get', 'en'], ''], ['get', 'en'], ['get', 'name']], src = 'a', B = ['literal', ['Inter', 'sans-serif']];
+const DAY = { bg: '#F3F1EC', green: '#CFE6C8', water: '#A9D6EC', path: '#A58F78', steps: '#D9793F', service: '#FFFFFF', street: '#FFFFFF', ped: '#F3DEDF', r3: '#FFF2C9', r2: '#FFD98C', r1: '#F6B95B', rail: '#8296A8', b0: '#E4DDD3', b1: '#D8CFC3', b2: '#C5BAAC', bo: .9, route: '#0077B6', me: '#0077B6', road: '#4A5560', place: '#1B2A36', halo: '#FFFFFF', light: '#ffffff' };
+const NIGHT = { bg: '#101d2d', green: '#16362f', water: '#0a3350', path: '#6d86a0', steps: '#e08a5b', service: '#2a3e55', street: '#3a526d', ped: '#54627f', r3: '#4f6c8c', r2: '#8f8055', r1: '#b9985a', rail: '#7fa3c7', b0: '#22384f', b1: '#2d4763', b2: '#46658a', bo: .82, route: '#00C8F5', me: '#00C8F5', road: '#c9d6e4', place: '#F3F5F8', halo: '#0b1624', light: '#ffe6bd' };
+function style(lang, day) {
+  const C = day ? DAY : NIGHT;
+  const nm = lang === 'el' ? ['get', 'name'] : ['case', ['!=', ['get', 'en'], ''], ['get', 'en'], ['get', 'name']], src = 'a', B = ['literal', ['Rubik', 'Inter', 'sans-serif']];
   const road = (id, c, color, w, min, extra = {}) => ({ id, type: 'line', source: src, 'source-layer': 'roads', minzoom: min, filter: ['in', ['get', 'c'], ['literal', c]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': w, 'line-opacity': ['case', ['==', ['get', 'tn'], 1], .4, 1], ...extra } });
   return { version: 8, sources: { [src]: { type: 'vector', url: 'pmtiles://athens', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } },
-    light: { color: '#ffe6bd', intensity: .35, position: [1.3, 210, 40] },
+    light: { color: C.light, intensity: .35, position: [1.3, 210, 40] },
     layers: [
-      { id: 'bg', type: 'background', paint: { 'background-color': '#101d2d' } },
-      { id: 'green', type: 'fill', source: src, 'source-layer': 'green', paint: { 'fill-color': '#16362f' } },
-      { id: 'water', type: 'fill', source: src, 'source-layer': 'water', paint: { 'fill-color': '#0a3350' } },
-      road('path', [8], '#6d86a0', Z(14, .6, 18, 3), 14, { 'line-dasharray': [2, 1.6] }),
-      road('steps', [9], '#e08a5b', Z(14, 1, 18, 5), 14, { 'line-dasharray': [.6, .5] }),
-      road('service', [6], '#2a3e55', Z(14, .6, 18, 7), 14), road('street', [5], '#3a526d', Z(12, .4, 15, 2.6, 18, 15), 12), road('ped', [7], '#54627f', Z(13, .8, 18, 12), 13),
-      road('r3', [3, 4], '#4f6c8c', Z(10, .5, 14, 3, 18, 20), 9), road('r2', [2], '#8f8055', Z(8, .6, 14, 4, 18, 24), 8), road('r1', [1], '#b9985a', Z(8, .8, 14, 5, 18, 26), 6),
-      { id: 'rail', type: 'line', source: src, 'source-layer': 'rail', paint: { 'line-color': '#7fa3c7', 'line-width': Z(10, .5, 16, 2), 'line-dasharray': [4, 2], 'line-opacity': .7 } },
-      { id: 'bld', type: 'fill-extrusion', source: src, 'source-layer': 'buildings', minzoom: 14, paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 0, '#22384f', 15, '#2d4763', 40, '#46658a'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': .82 } },
-      { id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#00C8F5', 'line-width': Z(12, 4, 18, 10) } },
-      { id: 'acc', type: 'fill', source: 'acc', paint: { 'fill-color': '#00C8F5', 'fill-opacity': .14, 'fill-outline-color': '#00C8F5' } },
-      { id: 'rl', type: 'symbol', source: src, 'source-layer': 'roads', minzoom: 14, filter: ['all', ['!=', ['get', 'name'], ''], ['<', ['get', 'c'], 9]], layout: { 'symbol-placement': 'line', 'text-field': nm, 'text-font': B, 'text-size': Z(14, 11, 18, 15) }, paint: { 'text-color': '#c9d6e4', 'text-halo-color': '#0b1624', 'text-halo-width': 1.6 } },
-      { id: 'pl', type: 'symbol', source: src, 'source-layer': 'places', filter: ['<=', ['get', 'rank'], ['+', ['zoom'], 1]], layout: { 'text-field': nm, 'text-font': B, 'text-size': 13, 'text-max-width': 7 }, paint: { 'text-color': '#F3F5F8', 'text-halo-color': '#0b1624', 'text-halo-width': 1.8 } },
+      { id: 'bg', type: 'background', paint: { 'background-color': C.bg } },
+      { id: 'green', type: 'fill', source: src, 'source-layer': 'green', paint: { 'fill-color': C.green } },
+      { id: 'water', type: 'fill', source: src, 'source-layer': 'water', paint: { 'fill-color': C.water } },
+      road('path', [8], C.path, Z(14, .6, 18, 3), 14, { 'line-dasharray': [2, 1.6] }),
+      road('steps', [9], C.steps, Z(14, 1, 18, 5), 14, { 'line-dasharray': [.6, .5] }),
+      road('service', [6], C.service, Z(14, .6, 18, 7), 14), road('street', [5], C.street, Z(12, .4, 15, 2.6, 18, 15), 12), road('ped', [7], C.ped, Z(13, .8, 18, 12), 13),
+      road('r3', [3, 4], C.r3, Z(10, .5, 14, 3, 18, 20), 9), road('r2', [2], C.r2, Z(8, .6, 14, 4, 18, 24), 8), road('r1', [1], C.r1, Z(8, .8, 14, 5, 18, 26), 6),
+      { id: 'rail', type: 'line', source: src, 'source-layer': 'rail', paint: { 'line-color': C.rail, 'line-width': Z(10, .5, 16, 2), 'line-dasharray': [4, 2], 'line-opacity': .7 } },
+      { id: 'bld', type: 'fill-extrusion', source: src, 'source-layer': 'buildings', minzoom: 14, paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 0, C.b0, 15, C.b1, 40, C.b2], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': C.bo } },
+      { id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.route, 'line-width': Z(12, 4, 18, 10) } },
+      { id: 'acc', type: 'fill', source: 'acc', paint: { 'fill-color': C.me, 'fill-opacity': .14, 'fill-outline-color': C.me } },
+      { id: 'rl', type: 'symbol', source: src, 'source-layer': 'roads', minzoom: 14, filter: ['all', ['!=', ['get', 'name'], ''], ['<', ['get', 'c'], 9]], layout: { 'symbol-placement': 'line', 'text-field': nm, 'text-font': B, 'text-size': Z(14, 11, 18, 15) }, paint: { 'text-color': C.road, 'text-halo-color': C.halo, 'text-halo-width': 1.6 } },
+      { id: 'pl', type: 'symbol', source: src, 'source-layer': 'places', filter: ['<=', ['get', 'rank'], ['+', ['zoom'], 1]], layout: { 'text-field': nm, 'text-font': B, 'text-size': 13, 'text-max-width': 7 }, paint: { 'text-color': C.place, 'text-halo-color': C.halo, 'text-halo-width': 1.8 } },
     ] };
 }
 const empty = { type: 'FeatureCollection', features: [] };
 export let map = null; let marks = [], meM = null;
-export async function show(el, lang, { onTap, onHold, onMove }) {
+export async function show(el, lang, day, { onTap, onHold, onMove }) {
   if (map) { map.resize(); return map; }
   const proto = new Protocol(); proto.add(new PMTiles(new BlobSource(await get('files', 'athens.pmtiles'))));
   try { ml.removeProtocol('pmtiles'); } catch { } ml.addProtocol('pmtiles', proto.tile); ml.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
-  const st = style(lang); for (const s of ['route', 'acc']) st.sources[s] = { type: 'geojson', data: empty };
+  const st = style(lang, day); for (const s of ['route', 'acc']) st.sources[s] = { type: 'geojson', data: empty };
   const [w, s, e, n] = pack.bbox;
   map = new ml.Map({ container: el, style: st, center: [23.7300, 37.9745], zoom: 14.6, maxZoom: 19, minZoom: 9.5, maxPitch: 65, maxBounds: [[w - .1, s - .1], [e + .1, n + .1]], attributionControl: { compact: false }, fadeDuration: 0 });
   let t, hold = false;

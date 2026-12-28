@@ -3,9 +3,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/heebo": "6.0.0",
     "@fontsource-variable/inter": "6.0.1",
-    "@fontsource-variable/noto-sans-arabic": "6.0.0",
+    "@fontsource-variable/rubik": "6.0.0",
     "@fontsource/cinzel": "6.0.0",
     "fflate": "0.8.4",
     "jsqr": "1.4.0",

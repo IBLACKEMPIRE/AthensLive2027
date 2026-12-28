@@ -28,6 +28,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Seven-day plan: add, edit, tick off, delete | Works offline |
 | Flights, hotel, emergency contacts, checklist, favourites | Works offline |
 | PDF and photo viewer | Works offline |
+| Appearance | Bright holiday look, night look, or same as phone |
 | Budget in EUR and ILS, shared costs, who owes what | Works offline. The rate is typed in or fetched on request |
 | Map with 3D buildings, search, categories, GPS position | Offline after one download |
 | Walking routes, turn-by-turn, rerouting, avoiding steps | Offline, on real OpenStreetMap paths, while the app is open |
@@ -45,7 +46,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 - Native Android APK and iOS app. The first needs the Android SDK; the second needs a Mac, Xcode and Apple signing.
 - Background or live location tracking, Bluetooth or local Wi-Fi sync, separation alerts and battery sharing. Web apps can't do these. WhatsApp Live Location covers live tracking.
 - Offline driving and transit directions. The app links to Google Maps for those.
-- Satellite imagery, terrain, and photographs or video. The home picture is an original drawing.
+- Satellite imagery, terrain, and video. The photographs are openly licensed and credited in the app (More > Settings > Photo credits) and in `assets/photos.json`. Some festive pictures are not of the place they sit beside, and are labelled so.
 - Separate encryption of files on the phone. They are protected by the phone's own lock.
 - Automatic reading of booking PDFs. Details are typed in.
 

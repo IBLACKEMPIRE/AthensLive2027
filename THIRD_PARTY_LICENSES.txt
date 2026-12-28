@@ -3,102 +3,32 @@ Athens Live: third-party software and data
 Map data: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
 Weather: Open-Meteo (CC BY 4.0). Exchange rate: European Central Bank via frankfurter.dev.
 
-======================================================================
-@fontsource-variable/heebo 6.0.0 (OFL-1.1)
-
-Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
+Photos (resized, converted to WebP), Wikimedia Commons:
+- Acropolis Of Athens Greece 04.jpg, Spirosparas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Acropolis_Of_Athens_Greece_04.jpg
+- Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg, A.Savin, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg
+- Acropolis Museum in Athens with Acropolis View.jpg, Pinterpandai.com, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Acropolis_Museum_in_Athens_with_Acropolis_View.jpg
+- Restaurants on Mnisikleous Street in Athens, 20240601 0917 0009.jpg, Jakub Hałun, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Restaurants_on_Mnisikleous_Street_in_Athens,_20240601_0917_0009.jpg
+- Athens Christmas Tree.jpg, G30rgey ( talk ) ( Uploads ), Public domain, https://commons.wikimedia.org/wiki/File:Athens_Christmas_Tree.jpg
+- Ermou Street in the evening. In the distance the Byzantine Church of Panagia Kapnikarea.jpg, George E. Koronaios, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ermou_Street_in_the_evening._In_the_distance_the_Byzantine_Church_of_Panagia_Kapnikarea.jpg
+- Monastiraki Square and Acropolis in Athens (44149181684).jpg, dronepicr, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Monastiraki_Square_and_Acropolis_in_Athens_(44149181684).jpg
+- Little Kook Toy Store on January 5, 2022.jpg, George E. Koronaios, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Little_Kook_Toy_Store_on_January_5,_2022.jpg
+- Εθνικός κήπος-Αθήνα.jpg, JoannaNt95, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%BA%CE%AE%CF%80%CE%BF%CF%82-%CE%91%CE%B8%CE%AE%CE%BD%CE%B1.jpg
+- Panathenaic Stadium, Athens, 20240601 1007 0050.jpg, Jakub Hałun, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium,_Athens,_20240601_1007_0050.jpg
+- Promenade in Flisvos Marina, Athens - Greece - panoramio.jpg, G Da, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Promenade_in_Flisvos_Marina,_Athens_-_Greece_-_panoramio.jpg
+- Lemur catta -Attica Zoological Park, Spata, Greece-8a.jpg, evievaki1234, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Lemur_catta_-Attica_Zoological_Park,_Spata,_Greece-8a.jpg
+- View of Athens with the Lycabettus Hil from Areopagus, 20240531 2008 9925.jpg, Jakub Hałun, CC BY 4.0, https://commons.wikimedia.org/wiki/File:View_of_Athens_with_the_Lycabettus_Hil_from_Areopagus,_20240531_2008_9925.jpg
+- Stavros Niarchos Foundation Cultural Center - 52037196085.jpg, Strange Traveler, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Stavros_Niarchos_Foundation_Cultural_Center_-_52037196085.jpg
+- The Christmas Factory Guard (240690281).jpeg, Georgios Liakopoulos, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:The_Christmas_Factory_Guard_(240690281).jpeg
+- Christmas decorations, Astir Palace Hotel, Vouliagmeni, Athens, Greece, Christmas 2009.jpg, Vouliagmeni, Public domain, https://commons.wikimedia.org/wiki/File:Christmas_decorations,_Astir_Palace_Hotel,_Vouliagmeni,_Athens,_Greece,_Christmas_2009.jpg
+- Agora.jpg, Dimorsitanos, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Agora.jpg
+- Christmas light in form of a star.jpg, Vouliagmeni, Public domain, https://commons.wikimedia.org/wiki/File:Christmas_light_in_form_of_a_star.jpg
+- Christmas decorations in Metropoleos (Cathedral) Square.jpg, George E. Koronaios, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Christmas_decorations_in_Metropoleos_(Cathedral)_Square.jpg
+- Athens International Airport Night View.jpg, Mojitive at English Wikipedia, Public domain, https://commons.wikimedia.org/wiki/File:Athens_International_Airport_Night_View.jpg
+- Athens Metro Syntagma G2.jpg, slayer, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Athens_Metro_Syntagma_G2.jpg
+- Moussaka and Greek Salad at a taverna in Greece.jpg, Vouliagmeni, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Moussaka_and_Greek_Salad_at_a_taverna_in_Greece.jpg
+- Melomakarona (Greek Xmas Sweets).jpg, Alexander Baxevanis, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Melomakarona_(Greek_Xmas_Sweets).jpg
+- Hot Chocolate - Finch 2026-03-21.jpg, Andy Li, CC0, https://commons.wikimedia.org/wiki/File:Hot_Chocolate_-_Finch_2026-03-21.jpg
+- Πλατεία Ομονοίας (Omonia Square).jpg, Unknown, CC BY 4.0, https://commons.wikimedia.org/wiki/File:%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%9F%CE%BC%CE%BF%CE%BD%CE%BF%CE%AF%CE%B1%CF%82_(Omonia_Square).jpg
 
 ======================================================================
 @fontsource-variable/inter 6.0.1 (OFL-1.1)
@@ -198,9 +128,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ======================================================================
-@fontsource-variable/noto-sans-arabic 6.0.0 (OFL-1.1)
+@fontsource-variable/rubik 6.0.0 (OFL-1.1)
 
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -5,6 +5,26 @@ trip|Trip|הטיול|الرحلة|Ταξίδι
 map|Map|מפה|الخريطة|Χάρτης
 family|Family|משפחה|العائلة|Οικογένεια
 more|More|עוד|المزيد|Περισσότερα
+gm|Good morning|בוקר טוב|صباح الخير|Καλή σας μέρα
+ga|Good afternoon|אחר צהריים טובים|مساء الخير|Καλό απόγευμα
+ge|Good evening|ערב טוב|مساء الخير|Καλό βράδυ
+gx|Happy holidays|חג שמח|أعياد سعيدة|Χρόνια πολλά
+gy|Happy New Year|שנה טובה|سنة سعيدة|Ευτυχισμένο το νέο έτος
+upNext|Up next|הבא בתור|التالي|Επόμενο
+firstUp|First up|מתחילים עם|البداية|Πρώτο
+week|Your holiday week|שבוע החופשה שלכם|أسبوع عطلتكم|Η γιορτινή εβδομάδα σας
+seeAll|See all|הצגת הכול|عرض الكل|Όλα
+essentials|Everything you need|כל מה שצריך|كل ما تحتاجونه|Όλα όσα χρειάζεστε
+look|Appearance|מראה|المظهر|Εμφάνιση
+light|Bright|בהיר|فاتح|Φωτεινό
+night|Night|לילה|ليلي|Νυχτερινό
+auto|Same as phone|כמו בטלפון|مثل الهاتف|Όπως το κινητό
+credits|Photo credits|קרדיטים לתמונות|حقوق الصور|Φωτογραφίες
+creditsNote|All photos come from Wikimedia Commons under open licences. We resized them.|כל התמונות מ־Wikimedia Commons ברישיונות פתוחים. שינינו את גודלן.|جميع الصور من Wikimedia Commons برخص مفتوحة. غيّرنا أحجامها.|Όλες οι φωτογραφίες είναι από το Wikimedia Commons με ανοιχτές άδειες. Αλλάξαμε το μέγεθος.
+illusP|Festive photo, not this place|תמונת אווירה, לא מהמקום עצמו|صورة أجواء، ليست للمكان نفسه|Ενδεικτική φωτογραφία
+progress|{a} of {b} done|{a} מתוך {b} בוצעו|تم {a} من {b}|Έγιναν {a} από {b}
+allDone|All done. Enjoy the evening!|הכול בוצע. תיהנו מהערב!|اكتمل كل شيء. استمتعوا بالمساء!|Όλα έγιναν. Καλό βράδυ!
+moreInfo|More details|פרטים נוספים|تفاصيل أكثر|Περισσότερα
 tagline|Christmas & New Year in Athens|חג המולד והשנה החדשה באתונה|الميلاد ورأس السنة في أثينا|Χριστούγεννα & Πρωτοχρονιά στην Αθήνα
 flights|Flights|טיסות|الرحلات الجوية|Πτήσεις
 hotel|Hotel|מלון|الفندق|Ξενοδοχείο
@@ -238,7 +258,6 @@ back|Back|חזרה|رجوع|Πίσω
 noGL|This phone’s browser can’t draw the map. Update it, or turn off Lockdown Mode for this site.|הדפדפן בטלפון לא מצליח להציג את המפה. עדכנו אותו או כבו את מצב הנעילה עבור האתר.|لا يستطيع متصفح هذا الهاتف عرض الخريطة. حدّثوه أو أوقفوا وضع المنع لهذا الموقع.|Ο περιηγητής δεν μπορεί να σχεδιάσει τον χάρτη. Ενημερώστε τον.
 error|Something went wrong. Try again.|משהו השתבש. נסו שוב.|حدث خطأ. حاولوا مجدداً.|Κάτι πήγε στραβά. Δοκιμάστε ξανά.
 required|Fill this in|יש למלא|يرجى التعبئة|Συμπληρώστε το
-illus|Illustration, not a photo or a map|איור, לא צילום ולא מפה|رسم توضيحي، ليس صورة ولا خريطة|Εικονογράφηση
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
