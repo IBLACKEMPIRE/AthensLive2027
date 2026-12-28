@@ -1,7 +1,7 @@
 Athens Live: third-party software and data
 
 Map data: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
-Weather: Open-Meteo (CC BY 4.0). Exchange rate: European Central Bank via frankfurter.dev.
+Weather: MET Norway (CC BY 4.0), Open-Meteo (CC BY 4.0). Exchange rate: European Central Bank via frankfurter.dev.
 
 Photos (resized, converted to WebP), Wikimedia Commons:
 - Acropolis Of Athens Greece 04.jpg, Spirosparas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Acropolis_Of_Athens_Greece_04.jpg

@@ -29,7 +29,7 @@ video|Video|סרטון|فيديو|Βίντεο
 playVideo|Play video|הפעלת הסרטון|تشغيل الفيديو|Αναπαραγωγή
 videoBy|Video: {c}, on YouTube. Needs internet.|סרטון: {c}, ביוטיוב. דורש אינטרנט.|فيديو: {c} على يوتيوب. يحتاج إلى إنترنت.|Βίντεο: {c}, στο YouTube. Θέλει ίντερνετ.
 openYT|Open in YouTube|פתיחה ביוטיוב|فتح في يوتيوب|Άνοιγμα στο YouTube
-needNet|The video needs internet. The text works offline.|הסרטון דורש אינטרנט. הטקסט זמין גם בלי חיבור.|يحتاج الفيديو إلى إنترنت. النص متاح دون اتصال.|Το βίντεο θέλει ίντερνετ. Το κείμενο όχι.
+vidNet|The video needs internet. The text works offline.|הסרטון דורש אינטרנט. הטקסט זמין גם בלי חיבור.|يحتاج الفيديو إلى إنترنت. النص متاح دون اتصال.|Το βίντεο θέλει ίντερνετ. Το κείμενο όχι.
 aboutPlace|About the place|על המקום|عن المكان|Για το μέρος
 kidsTip|With the children|טיפ לילדים|مع الأطفال|Με τα παιδιά
 practical|Hours and prices|שעות, מחירים ומידע שימושי|الأوقات والأسعار|Ώρες και τιμές
@@ -139,6 +139,11 @@ offlineNow|You’re offline|אין חיבור לאינטרנט|أنتم غير �
 needNet|This needs an internet connection|נדרש חיבור לאינטרנט|يتطلب هذا اتصالاً بالإنترنت|Απαιτείται σύνδεση
 refresh|Refresh|רענון|تحديث|Ανανέωση
 noWeather|No forecast saved yet|אין תחזית שמורה|لا توجد توقعات محفوظة|Δεν υπάρχει πρόγνωση
+noRain|No rain expected|לא צפוי גשם|لا مطر متوقع|Χωρίς βροχή
+wxFail|The forecast service isn’t answering. Try again in a few minutes.|שירות התחזית לא עונה. נסו שוב בעוד כמה דקות.|خدمة التوقعات لا تستجيب. حاولوا بعد دقائق.|Η υπηρεσία καιρού δεν απαντά. Δοκιμάστε σε λίγο.
+wxOk|Forecast updated|התחזית עודכנה|تم تحديث التوقعات|Η πρόγνωση ενημερώθηκε
+wxLoad|Getting the forecast…|מוריד את התחזית…|جارٍ تنزيل التوقعات…|Λήψη πρόγνωσης…
+metNo|Norwegian Meteorological Institute|המכון המטאורולוגי הנורווגי|المعهد النرويجي للأرصاد الجوية|Νορβηγικό Μετεωρολογικό Ινστιτούτο
 rain|Rain|גשם|مطر|Βροχή
 searchMap|Search streets and places|חיפוש רחובות ומקומות|ابحث عن شوارع وأماكن|Αναζήτηση
 noResults|No results|אין תוצאות|لا نتائج|Κανένα αποτέλεσμα

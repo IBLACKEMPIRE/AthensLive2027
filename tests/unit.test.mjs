@@ -53,3 +53,10 @@ test('every place in the plan has a description, and a video unless it is the ai
   const { ABOUT } = await import('../src/js/about.js'); for (const p of PLACES) { const b = ABOUT[p.id]; assert.ok(b, p.id); for (const x of [b.a, b.k]) assert.ok(x.length === 4 && x.every(Boolean), p.id); if (b.v) assert.match(b.v[0], /^[\w-]{11}$/); }
   for (const a of PLAN) if (a.place && a.place !== 'airport') assert.ok(ABOUT[a.place].v, a.place);
 });
+test('weather: hourly and six-hourly steps become days', async () => {
+  const { fromMet, fromOpenMeteo, merge } = await import('../src/js/weather.js'); const at = (time, T, one, six) => ({ time, data: { instant: { details: { air_temperature: T } }, ...(one ? { next_1_hours: { summary: { symbol_code: one[0] }, details: { precipitation_amount: one[1] } } } : {}), ...(six ? { next_6_hours: { summary: { symbol_code: six[0] }, details: { precipitation_amount: six[1], ...(six[2] ? { air_temperature_max: six[2] } : {}) } } } : {}) } });
+  const w = fromMet({ properties: { timeseries: [at('2027-01-03T10:00:00Z', 13, ['fair_day', .2], ['rain', 9]), at('2027-01-03T11:00:00Z', 14, ['fair_day', .1], ['rain', 9]), at('2027-01-03T12:00:00Z', 14.7, null, ['lightrainshowers_day', 1.1, 15.5]), at('2027-01-03T22:00:00Z', 12, null, ['heavyrain', 15]), at('2027-01-04T06:00:00Z', 11, null, ['rain', 4]), at('2027-01-04T12:00:00Z', 12.4, null, ['rain', 5])] } });
+  assert.deepEqual(w.days.map(x => [x.d, x.mm, x.hi, x.lo, x.c]), [['2027-01-03', 1.4, 15.5, 13, 61], ['2027-01-04', 24, 12.4, 11, 65]]); assert.equal(w.days[0].part, true);
+  const m = merge({ days: [{ d: '2027-01-03', hi: 17, lo: 8, c: 1, mm: 0, r: 5 }] }, w); assert.equal(m.days[0].lo, 8); assert.equal(m.days[0].hi, 17);
+  assert.throws(() => fromOpenMeteo({ error: true, reason: 'Daily API request limit exceeded.' }));
+});
