@@ -82,3 +82,8 @@ test('airport ride: totals, trains and the saved plan', async () => {
   assert.deepEqual(trains('15:45'), ['15:46', '16:22', '16:58']); assert.equal(trains('06:00')[0], '06:10'); assert.deepEqual(trains('23:30'), ['23:34']);
   const o = update({ plan: [{ id: 'x', date: '2026-12-29', time: '16:10', icon: 'car-taxi-front', title: ['Transfer to the hotel'], done: true }], check: [], favs: [] }, 2); assert.equal(o.plan[0].go, 'airport'); assert.equal(o.plan[0].time, '16:10'); assert.equal(o.plan[0].done, true); assert.equal(o.rev, 3);
 });
+test('walking rows: when to leave, and none after a taxi', async () => {
+  const { dayStops, dayLegs, hops } = await import('../src/js/tour.js'), at = { a: { id: 'a', lat: 37.9755, lon: 23.7348 }, b: { id: 'b', lat: 37.9766, lon: 23.73 } }, hotel = { lat: 37.985, lon: 23.727 };
+  const l = [{ id: '1', time: '10:00', icon: 'x', place: 'a' }, { id: '2', time: '12:00', icon: 'car-taxi-front' }, { id: '3', time: '12:30', icon: 'x', place: 'b' }, { id: '4', time: '19:30', icon: 'luggage' }], s = dayStops(l, hotel, i => at[i]), m = hops(l, s, dayLegs(s, null));
+  assert.deepEqual(Object.keys(m).sort(), ['1', '4']); const [h, x] = m['1'].leave.split(':').map(Number), w = 600 - h * 60 - x; assert.ok(w >= m['1'].mins + 5 && w < m['1'].mins + 10); assert.equal(m['4'].to.hotel, true);
+});

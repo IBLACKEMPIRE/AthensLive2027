@@ -87,6 +87,17 @@ vanSite|Van from €82|ואן החל מ־82 אירו|فان من ‎€82|Βαν
 watchOut|Watch your bags|לשמור על התיקים|انتبهوا للحقائب|Προσοχή στις τσάντες
 timetable|Official timetable|לוח זמנים רשמי|الجدول الرسمي|Επίσημο ωράριο
 kidsFare|Children aged 6 and over count as a full ticket here, because the reduced fare needs a personal card.|ילדים מגיל 6 מחושבים כאן כרגיל, כי להנחה צריך כרטיס אישי.|الأطفال من 6 سنوات محسوبون بالسعر الكامل لأن التخفيض يتطلب بطاقة شخصية.|Παιδιά από 6 ετών υπολογίζονται με πλήρες εισιτήριο.
+leaveAt|leave at {t}|לצאת ב־{t}|الخروج {t}|αναχώρηση {t}
+walkNote|Walking times are at a relaxed family pace. The leaving time includes 5 spare minutes. Tap a walk for directions.|זמני ההליכה הם בקצב משפחתי רגוע. שעת היציאה כוללת 5 דקות ספייר. הקישו על הליכה לניווט.|أوقات المشي بوتيرة عائلية هادئة، ووقت الخروج يشمل 5 دقائق إضافية. اضغطوا للاتجاهات.|Χαλαρός οικογενειακός ρυθμός. Η ώρα αναχώρησης έχει 5 λεπτά περιθώριο. Πατήστε για οδηγίες.
+backHotel|Back to the hotel|חזרה למלון|العودة إلى الفندق|Επιστροφή στο ξενοδοχείο
+passes|Boarding passes and documents|כרטיסי עלייה ומסמכים|بطاقات الصعود والمستندات|Κάρτες επιβίβασης και έγγραφα
+passesS|{n} files, open without internet|{n} קבצים, נפתחים בלי אינטרנט|{n} ملفات تفتح بلا إنترنت|{n} αρχεία, χωρίς σύνδεση
+addDocsQ|This file has {n} documents|בקובץ יש {n} מסמכים|في الملف {n} مستندات|Το αρχείο έχει {n} έγγραφα
+addDocsT|You already have a trip on this phone. Add only the documents, or replace the whole trip?|כבר יש טיול בטלפון הזה. להוסיף רק את המסמכים, או להחליף את כל הטיול?|توجد رحلة على هذا الهاتف. إضافة المستندات فقط أم استبدال الرحلة كلها؟|Υπάρχει ήδη ταξίδι. Προσθήκη μόνο εγγράφων ή αντικατάσταση όλων;
+onlyDocs|Only add documents|רק להוסיף מסמכים|إضافة المستندات فقط|Μόνο έγγραφα
+replaceAll|Replace everything|להחליף הכול|استبدال الكل|Αντικατάσταση όλων
+docsAdded|Documents added|המסמכים נוספו|تمت إضافة المستندات|Τα έγγραφα προστέθηκαν
+tapZoom|Tap the page to enlarge it, for example to scan the barcode|הקישו על הדף כדי להגדיל, למשל לסריקת הברקוד|اضغطوا على الصفحة للتكبير، مثلاً لمسح الباركود|Πατήστε τη σελίδα για μεγέθυνση, π.χ. για τον κωδικό
 bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
 dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
 getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη

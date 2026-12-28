@@ -12,7 +12,7 @@ export function dayStops(list, hotel, place, { arrival, departure } = {}) {
   };
   if (home && !arrival) add(home);
   for (const a of list) {
-    const p = place(a.place), here = p ? { lat: p.lat, lon: p.lon, id: p.id } : home && a.icon === 'bed' ? home : null;
+    const p = place(a.place), here = p ? { lat: p.lat, lon: p.lon, id: p.id } : home && (a.icon === 'bed' || (a.icon === 'luggage' && !arrival && !departure)) ? home : null;
     if (/^car-taxi/.test(a.icon)) { taxi = true; if (here) add(here); continue; }
     if (here) add(here, a);
   }
@@ -28,3 +28,15 @@ export function dayLegs(stops, graph, avoidSteps) {
   });
 }
 export const gmapsDay = stops => { const q = s => `${s.lat.toFixed(5)},${s.lon.toFixed(5)}`, mid = stops.slice(1, -1).slice(0, 9); return `https://www.google.com/maps/dir/?api=1&origin=${q(stops[0])}&destination=${q(stops.at(-1))}${mid.length ? '&waypoints=' + mid.map(q).join('%7C') : ''}`; };
+const MOVE = /^(car-taxi|train-front|bus$)/, clock = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+/** How to reach each item of the plan from the stop before it: item id (or 'end') -> leg, target and when to leave. Leaving time keeps 5 spare minutes and is rounded down to 5. */
+export function hops(list, stops, legs) {
+  const out = {};
+  legs.forEach((l, i) => {
+    const to = stops[i + 1], a = to.items[0], k = a ? list.findIndex(x => x.id === a.id) : list.length;
+    if (!a && !to.end) return; if (l.ride && list.slice(stops[i].items.length ? list.findIndex(x => x.id === stops[i].items.at(-1).id) + 1 : 0, k + 1).some(x => MOVE.test(x.icon))) return;
+    const [h, m] = (a?.time || '').split(':').map(Number), at = h * 60 + m - (l.mins || 0) - 5;
+    out[a ? a.id : 'end'] = { ...l, to, leave: a?.time && l.mins && at > 0 ? clock(Math.floor(at / 5) * 5) : '' };
+  });
+  return out;
+}
