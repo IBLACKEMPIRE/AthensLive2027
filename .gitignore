@@ -1,0 +1,7 @@
+node_modules/
+dist/
+mapout/
+*.osm
+*.pbf
+map-log.txt
+athens-trip*.json

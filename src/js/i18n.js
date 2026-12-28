@@ -1,0 +1,256 @@
+// One line per string: key|English|עברית|العربية|Ελληνικά
+const RAW = `
+home|Home|בית|الرئيسية|Αρχική
+trip|Trip|הטיול|الرحلة|Ταξίδι
+map|Map|מפה|الخريطة|Χάρτης
+family|Family|משפחה|العائلة|Οικογένεια
+more|More|עוד|المزيد|Περισσότερα
+tagline|Christmas & New Year in Athens|חג המולד והשנה החדשה באתונה|الميلاد ورأس السنة في أثينا|Χριστούγεννα & Πρωτοχρονιά στην Αθήνα
+flights|Flights|טיסות|الرحلات الجوية|Πτήσεις
+hotel|Hotel|מלון|الفندق|Ξενοδοχείο
+documents|Documents|מסמכים|المستندات|Έγγραφα
+budget|Budget|תקציב|الميزانية|Έξοδα
+places|Places|מקומות|الأماكن|Μέρη
+transport|Transport|תחבורה|المواصلات|Μετακίνηση
+festive|Holidays|חגים|الأعياد|Γιορτές
+phrasebook|Greek phrases|ביטויים ביוונית|عبارات يونانية|Φράσεις
+emergency|Emergency|חירום|الطوارئ|Έκτακτη ανάγκη
+weather|Weather|מזג אוויר|الطقس|Καιρός
+checklist|Checklist|רשימת ציוד|قائمة التجهيز|Λίστα
+offline|Offline map|מפה לא מקוונת|خريطة بدون إنترنت|Χάρτης εκτός σύνδεσης
+settings|Settings|הגדרות|الإعدادات|Ρυθμίσεις
+days|days|ימים|أيام|ημέρες
+hours|hours|שעות|ساعات|ώρες
+minutes|min|דק׳|دقيقة|λεπτά
+countdown|Until the trip|עד הטיול|حتى الرحلة|Μέχρι το ταξίδι
+nextFlight|Until take-off|עד ההמראה|حتى الإقلاع|Μέχρι την απογείωση
+tripDay|Day {n} of 7|יום {n} מתוך 7|اليوم {n} من 7|Ημέρα {n} από 7
+tripOver|The trip has ended|הטיול הסתיים|انتهت الرحلة|Το ταξίδι τελείωσε
+today|Today|היום|اليوم|Σήμερα
+next|Next|הבא בתור|التالي|Επόμενο
+plan|Plan|תוכנית|البرنامج|Πρόγραμμα
+nothing|Nothing planned|אין תוכניות|لا يوجد برنامج|Τίποτα προγραμματισμένο
+notSet|Not set|לא הוגדר|غير محدد|Δεν ορίστηκε
+add|Add|הוספה|إضافة|Προσθήκη
+edit|Edit|עריכה|تعديل|Επεξεργασία
+save|Save|שמירה|حفظ|Αποθήκευση
+cancel|Cancel|ביטול|إلغاء|Ακύρωση
+delete|Delete|מחיקה|حذف|Διαγραφή
+confirmDelete|Delete this? This can’t be undone.|למחוק? אי אפשר לבטל.|هل تريد الحذف؟ لا يمكن التراجع.|Διαγραφή; Δεν αναιρείται.
+close|Close|סגירה|إغلاق|Κλείσιμο
+time|Time|שעה|الوقت|Ώρα
+date|Date|תאריך|التاريخ|Ημερομηνία
+title|Title|כותרת|العنوان|Τίτλος
+notes|Notes|הערות|ملاحظات|Σημειώσεις
+place|Place|מקום|المكان|Μέρος
+none|None|ללא|بدون|Κανένα
+done|Done|בוצע|تم|Έγινε
+showMap|Show on map|הצגה במפה|عرض على الخريطة|Στον χάρτη
+walk|Walk there|הליכה לשם|المشي إلى هناك|Με τα πόδια
+drive|Drive or transit in Google Maps|נסיעה דרך Google Maps|بالسيارة أو المواصلات عبر خرائط Google|Αυτοκίνητο ή ΜΜΜ στο Google Maps
+website|Website|אתר|الموقع|Ιστοσελίδα
+call|Call|התקשרות|اتصال|Κλήση
+outbound|Outbound|הלוך|الذهاب|Αναχώρηση
+inbound|Return|חזור|العودة|Επιστροφή
+flightNo|Flight number|מספר טיסה|رقم الرحلة|Αριθμός πτήσης
+from|From|מ־|من|Από
+to|To|אל|إلى|Προς
+departs|Departs|המראה|الإقلاع|Αναχώρηση
+arrives|Arrives|נחיתה|الوصول|Άφιξη
+bookingCode|Booking code|קוד הזמנה|رمز الحجز|Κωδικός κράτησης
+localTimes|All times are local. Check the airline app for changes.|כל השעות מקומיות. בדקו שינויים באפליקציית חברת התעופה.|جميع الأوقات محلية. تحقق من تطبيق شركة الطيران لأي تغيير.|Τοπικές ώρες. Ελέγξτε για αλλαγές στην εφαρμογή της εταιρείας.
+beAtAirport|Be at the airport by|להגיע לשדה התעופה עד|كونوا في المطار قبل|Στο αεροδρόμιο έως
+name|Name|שם|الاسم|Όνομα
+address|Address|כתובת|العنوان|Διεύθυνση
+phone|Phone|טלפון|الهاتف|Τηλέφωνο
+checkin|Check-in|צ׳ק־אין|تسجيل الوصول|Άφιξη στο ξενοδοχείο
+checkout|Check-out|צ׳ק־אאוט|المغادرة|Αναχώρηση από το ξενοδοχείο
+location|Location|מיקום|الموقع|Τοποθεσία
+useMyLocation|Use my current location|שימוש במיקום הנוכחי שלי|استخدام موقعي الحالي|Η τρέχουσα θέση μου
+pickOnMap|Pick on the map|בחירה במפה|اختيار على الخريطة|Επιλογή στον χάρτη
+tapMap|Tap the map to choose the point|הקישו על המפה כדי לבחור נקודה|انقر على الخريطة لاختيار النقطة|Πατήστε στον χάρτη
+locationSaved|Location saved|המיקום נשמר|تم حفظ الموقع|Η τοποθεσία αποθηκεύτηκε
+showDriver|Show to a driver|להצגה לנהג|لعرضه على السائق|Για τον οδηγό
+addDoc|Add a file or photo|הוספת קובץ או תמונה|إضافة ملف أو صورة|Προσθήκη αρχείου
+docsNote|Files stay on this phone and open without internet. They aren’t separately encrypted, so keep the phone locked.|הקבצים נשארים בטלפון ונפתחים ללא אינטרנט. הם לא מוצפנים בנפרד, לכן שמרו על נעילת הטלפון.|تبقى الملفات على هذا الهاتف وتفتح بدون إنترنت. ليست مشفرة بشكل منفصل، لذا أبقوا الهاتف مقفلاً.|Τα αρχεία μένουν στο τηλέφωνο. Δεν κρυπτογραφούνται ξεχωριστά, γι’ αυτό κρατήστε το κλειδωμένο.
+noDocs|No files yet. Add boarding passes, the hotel booking and insurance.|אין קבצים. הוסיפו כרטיסי עלייה למטוס, הזמנת מלון וביטוח.|لا توجد ملفات. أضيفوا بطاقات الصعود وحجز الفندق والتأمين.|Δεν υπάρχουν αρχεία. Προσθέστε κάρτες επιβίβασης, κράτηση και ασφάλεια.
+cantOpen|This file type can’t be shown here|לא ניתן להציג כאן קובץ מסוג זה|لا يمكن عرض هذا النوع هنا|Δεν προβάλλεται αυτός ο τύπος
+shareFile|Share or save a copy|שיתוף או שמירת עותק|مشاركة أو حفظ نسخة|Κοινή χρήση
+spent|Spent|הוצאות|المصروف|Έξοδα
+perPerson|Per person|לאדם|لكل شخص|Ανά άτομο
+paidBy|Paid by|שולם על ידי|دفعها|Πλήρωσε
+forWhom|Shared by|מתחלק בין|مشترك بين|Μοιράζεται σε
+amount|Amount|סכום|المبلغ|Ποσό
+currency|Currency|מטבע|العملة|Νόμισμα
+category|Category|קטגוריה|الفئة|Κατηγορία
+rate|1 EUR in ILS|אירו אחד בשקלים|قيمة اليورو بالشيكل|1 EUR σε ILS
+rateNone|Set a rate to convert between EUR and ILS|הגדירו שער להמרה בין אירו לשקל|حددوا سعر الصرف للتحويل بين اليورو والشيكل|Ορίστε ισοτιμία
+getRate|Get today’s rate|קבלת השער היומי|جلب سعر اليوم|Σημερινή ισοτιμία
+target|Budget (EUR)|תקציב (אירו)|الميزانية (يورو)|Προϋπολογισμός (EUR)
+left|Left|נותר|المتبقي|Υπόλοιπο
+over|Over budget|חריגה|تجاوز|Υπέρβαση
+balances|Who owes what|מי חייב למי|من يدين لمن|Ποιος χρωστάει
+owes|{a} owes {b}|{a} חייב/ת ל{b}|{a} مدين لـ {b}|{a} χρωστάει στον/στην {b}
+settled|Everyone is even|הכול מאוזן|الجميع متساوون|Όλα εξοφλημένα
+noExp|No expenses yet|אין הוצאות|لا توجد مصروفات|Δεν υπάρχουν έξοδα
+c_food|Food|אוכל|طعام|Φαγητό
+c_transport|Transport|תחבורה|مواصلات|Μετακίνηση
+c_tickets|Tickets|כרטיסים|تذاكر|Εισιτήρια
+c_hotel|Hotel|מלון|فندق|Ξενοδοχείο
+c_shopping|Shopping|קניות|تسوق|Αγορές
+c_other|Other|אחר|أخرى|Άλλο
+updated|Updated {t}|עודכן {t}|آخر تحديث {t}|Ενημέρωση {t}
+offlineNow|You’re offline|אין חיבור לאינטרנט|أنتم غير متصلين|Εκτός σύνδεσης
+needNet|This needs an internet connection|נדרש חיבור לאינטרנט|يتطلب هذا اتصالاً بالإنترنت|Απαιτείται σύνδεση
+refresh|Refresh|רענון|تحديث|Ανανέωση
+noWeather|No forecast saved yet|אין תחזית שמורה|لا توجد توقعات محفوظة|Δεν υπάρχει πρόγνωση
+rain|Rain|גשם|مطر|Βροχή
+searchMap|Search streets and places|חיפוש רחובות ומקומות|ابحث عن شوارع وأماكن|Αναζήτηση
+noResults|No results|אין תוצאות|لا نتائج|Κανένα αποτέλεσμα
+c2_food|Restaurants|מסעדות|مطاعم|Εστιατόρια
+c2_cafe|Cafés|בתי קפה|مقاهٍ|Καφέ
+c2_transit|Metro & tram|מטרו ורכבת קלה|مترو وترام|Μετρό & τραμ
+c2_pharmacy|Pharmacies|בתי מרקחת|صيدليات|Φαρμακεία
+c2_market|Groceries|מכולת|بقالة|Σούπερ μάρκετ
+c2_shop|Shops|חנויות|متاجر|Καταστήματα
+c2_playground|Playgrounds|גני שעשועים|ملاعب أطفال|Παιδικές χαρές
+c2_toilets|Toilets|שירותים|مراحيض|Τουαλέτες
+c2_money|Cash & banks|כספומטים ובנקים|صراف وبنوك|ΑΤΜ & τράπεζες
+c2_hospital|Hospitals|בתי חולים|مستشفيات|Νοσοκομεία
+c2_sight|Sights|אתרים|معالم|Αξιοθέατα
+c2_street|Street|רחוב|شارع|Οδός
+c2_park|Park|פארק|حديقة|Πάρκο
+c2_hotel|Hotel|מלון|فندق|Ξενοδοχείο
+c2_police|Police|משטרה|شرطة|Αστυνομία
+c2_taxi|Taxi rank|תחנת מוניות|موقف تاكسي|Πιάτσα ταξί
+c2_area|Area|אזור|منطقة|Περιοχή
+mapMissing|The offline map isn’t on this phone yet|המפה עדיין לא הורדה לטלפון|الخريطة غير محملة على هذا الهاتف بعد|Ο χάρτης δεν έχει ληφθεί
+mapUnavailable|The map pack isn’t available from this site yet. Try again later.|חבילת המפה עדיין לא זמינה באתר. נסו שוב מאוחר יותר.|حزمة الخريطة غير متاحة على الموقع بعد. حاولوا لاحقاً.|Το πακέτο χάρτη δεν είναι ακόμη διαθέσιμο. Δοκιμάστε αργότερα.
+download|Download|הורדה|تنزيل|Λήψη
+downloading|Downloading {p}%|מוריד {p}%|جارٍ التنزيل {p}%|Λήψη {p}%
+resume|Resume download|המשך הורדה|متابعة التنزيل|Συνέχεια λήψης
+downloadFailed|The download stopped. What’s already downloaded is kept.|ההורדה נעצרה. מה שהורד נשמר.|توقف التنزيل. ما تم تنزيله محفوظ.|Η λήψη διακόπηκε. Ό,τι κατέβηκε διατηρείται.
+checksumFailed|The downloaded map was damaged. Please download it again.|קובץ המפה פגום. הורידו אותו שוב.|ملف الخريطة تالف. يرجى تنزيله مجدداً.|Το αρχείο αλλοιώθηκε. Κατεβάστε το ξανά.
+noSpace|Not enough free space: {s} needed|אין מספיק מקום פנוי: נדרשים {s}|لا توجد مساحة كافية: مطلوب {s}|Δεν υπάρχει χώρος: απαιτούνται {s}
+mapReady|Map ready to use offline|המפה מוכנה לשימוש ללא אינטרנט|الخريطة جاهزة بدون إنترنت|Ο χάρτης είναι έτοιμος
+mapUpdate|A newer map is available|יש מפה חדשה יותר|تتوفر خريطة أحدث|Υπάρχει νεότερος χάρτης
+coverage|Covers central Athens, the coast, Piraeus, Spata and the airport|מכסה את מרכז אתונה, החוף, פיראוס, ספאטה ושדה התעופה|تغطي وسط أثينا والساحل وبيريوس وسباتا والمطار|Κέντρο, παραλία, Πειραιάς, Σπάτα, αεροδρόμιο
+deleteMap|Delete map|מחיקת המפה|حذف الخريطة|Διαγραφή χάρτη
+appReady|App ready to use offline|האפליקציה מוכנה לשימוש ללא אינטרנט|التطبيق جاهز بدون إنترنت|Η εφαρμογή είναι έτοιμη
+appNotReady|App still saving for offline use|האפליקציה עדיין נשמרת לשימוש ללא אינטרנט|لا يزال التطبيق يُحفظ للاستخدام بدون إنترنت|Αποθήκευση σε εξέλιξη
+storageUsed|Storage used|שטח בשימוש|المساحة المستخدمة|Χρήση χώρου
+gpsOff|Location is blocked. Allow it in your phone’s settings.|הגישה למיקום חסומה. אפשרו אותה בהגדרות הטלפון.|الموقع محظور. اسمحوا به في إعدادات الهاتف.|Η τοποθεσία είναι αποκλεισμένη. Επιτρέψτε την στις ρυθμίσεις.
+gpsWait|Looking for GPS…|מחפש GPS…|جارٍ البحث عن GPS…|Αναζήτηση GPS…
+gpsFail|No GPS fix. Try outdoors.|אין קליטת GPS. נסו בחוץ.|لا توجد إشارة GPS. جربوا في الخارج.|Χωρίς σήμα GPS. Δοκιμάστε έξω.
+accuracy|Accurate to {m}|דיוק של {m}|الدقة {m}|Ακρίβεια {m}
+outside|You’re outside the area of the offline map|אתם מחוץ לאזור המפה|أنتم خارج منطقة الخريطة|Εκτός περιοχής χάρτη
+noRoute|No walking route found|לא נמצא מסלול הליכה|لم يتم العثور على مسار للمشي|Δεν βρέθηκε διαδρομή
+walkOnly|Walking only. For cars and transit, use Google Maps.|להליכה בלבד. לנסיעה השתמשו ב־Google Maps.|للمشي فقط. للسيارة والمواصلات استخدموا خرائط Google.|Μόνο πεζή. Για όχημα ή ΜΜΜ, Google Maps.
+avoidSteps|Avoid steps|הימנעות ממדרגות|تجنب الدرج|Χωρίς σκάλες
+start|Start|התחלה|ابدأ|Έναρξη
+stop|Stop|סיום|إيقاف|Τέλος
+directions|Directions|הוראות הליכה|إرشادات المشي|Οδηγίες
+t_start|Head along {s}|התחילו ב{s}|انطلقوا على {s}|Ξεκινήστε στην {s}
+t_left|Turn left onto {s}|פנו שמאלה אל {s}|انعطفوا يساراً إلى {s}|Αριστερά στην {s}
+t_right|Turn right onto {s}|פנו ימינה אל {s}|انعطفوا يميناً إلى {s}|Δεξιά στην {s}
+t_straight|Continue onto {s}|המשיכו אל {s}|تابعوا إلى {s}|Συνεχίστε στην {s}
+t_back|Turn around onto {s}|הסתובבו אל {s}|استديروا إلى {s}|Αναστροφή στην {s}
+t_arrive|You’ve arrived|הגעתם|لقد وصلتم|Φτάσατε
+unnamed|the path|השביל|الممر|το μονοπάτι
+steps|includes steps|כולל מדרגות|يشمل درجاً|με σκάλες
+rerouting|New route found|נמצא מסלול חדש|تم إيجاد مسار جديد|Νέα διαδρομή
+voice|Voice|קול|الصوت|Φωνή
+from_me|From my location|מהמיקום שלי|من موقعي|Από τη θέση μου
+fromSyntagma|No GPS in Athens yet, so this route starts at Syntagma Square.|אין עדיין מיקום באתונה, לכן המסלול מתחיל בכיכר סינטגמה.|لا يوجد موقع داخل أثينا بعد، لذا يبدأ المسار من ساحة سينتاغما.|Χωρίς θέση στην Αθήνα, η διαδρομή ξεκινά από το Σύνταγμα.
+addMeeting|Save as meeting point|שמירה כנקודת מפגש|حفظ كنقطة لقاء|Σημείο συνάντησης
+meeting|Meeting points|נקודות מפגש|نقاط اللقاء|Σημεία συνάντησης
+noMeeting|No meeting points yet. Hold your finger on the map to save one.|אין נקודות מפגש. לחצו לחיצה ארוכה על המפה כדי לשמור.|لا توجد نقاط لقاء. اضغطوا مطولاً على الخريطة للحفظ.|Κρατήστε πατημένο τον χάρτη για να αποθηκεύσετε.
+shareLoc|Send my location|שליחת המיקום שלי|إرسال موقعي|Αποστολή θέσης
+shareQR|Show as QR|הצגה כ־QR|عرض كرمز QR|Εμφάνιση QR
+receive|Add a location you received|הוספת מיקום שקיבלתם|إضافة موقع استلمتموه|Προσθήκη θέσης που λάβατε
+scan|Scan QR|סריקת QR|مسح QR|Σάρωση QR
+paste|Paste the message|הדבקת ההודעה|لصق الرسالة|Επικόλληση μηνύματος
+badLoc|No location found in that text|לא נמצא מיקום בטקסט|لم يُعثر على موقع في النص|Δεν βρέθηκε τοποθεσία
+familyNote|This shows the last location someone sent. It doesn’t follow anyone. For live tracking, use Live Location in WhatsApp.|מוצג המיקום האחרון שנשלח. האפליקציה לא עוקבת אחרי אף אחד. למעקב חי השתמשו במיקום חי ב־WhatsApp.|يظهر هنا آخر موقع أرسله الشخص. التطبيق لا يتتبع أحداً. للتتبع المباشر استخدموا الموقع المباشر في واتساب.|Εμφανίζεται η τελευταία θέση που στάλθηκε, όχι ζωντανή. Για ζωντανή θέση, χρησιμοποιήστε το WhatsApp.
+noLoc|No location received|לא התקבל מיקום|لم يُستلم موقع|Καμία θέση
+ago|{t} ago|לפני {t}|قبل {t}|πριν {t}
+old|may be out of date|ייתכן שאינו מעודכן|قد يكون قديماً|ίσως παλιό
+me|This is me|זה אני|هذا أنا|Αυτός είμαι εγώ
+adult|Adult|מבוגר|بالغ|Ενήλικας
+child|Child|ילד/ה|طفل|Παιδί
+addMember|Add a person|הוספת אדם|إضافة شخص|Προσθήκη ατόμου
+hereMsg|My location|המיקום שלי|موقعي|Η θέση μου
+copied|Copied|הועתק|تم النسخ|Αντιγράφηκε
+call112|Call 112|חיוג ל־112|اتصل بـ 112|Κλήση 112
+sosNote|112 works across Greece, free, from any phone. This app can’t call or alert anyone by itself.|112 פועל בכל יוון, בחינם ומכל טלפון. האפליקציה לא מתקשרת ולא מתריעה בעצמה.|يعمل 112 في كل اليونان مجاناً ومن أي هاتف. لا يستطيع التطبيق الاتصال أو التنبيه بنفسه.|Το 112 λειτουργεί δωρεάν σε όλη την Ελλάδα. Η εφαρμογή δεν καλεί μόνη της.
+ambulance|Ambulance|אמבולנס|إسعاف|Ασθενοφόρο
+police|Police|משטרה|شرطة|Αστυνομία
+fire|Fire|כיבוי אש|إطفاء|Πυροσβεστική
+touristPolice|Tourist police|משטרת תיירות|شرطة السياحة|Τουριστική αστυνομία
+poison|Poison centre|מרכז הרעלות|مركز السموم|Κέντρο δηλητηριάσεων
+embassy|Israeli embassy|שגרירות ישראל|السفارة الإسرائيلية|Πρεσβεία Ισραήλ
+embassyAfter|Embassy, out of hours (WhatsApp)|השגרירות, מחוץ לשעות הפעילות (WhatsApp)|السفارة خارج الدوام (واتساب)|Πρεσβεία εκτός ωραρίου (WhatsApp)
+yourPosition|Your position, to read out|המיקום שלכם, להקראה|موقعكم لقراءته|Η θέση σας
+contacts|My emergency contacts|אנשי קשר לחירום|جهات اتصال الطوارئ|Επαφές ανάγκης
+listen|Listen|השמעה|استماع|Ακρόαση
+noVoice|This phone has no Greek voice installed|אין בטלפון קול ביוונית|لا يوجد صوت يوناني على الهاتف|Δεν υπάρχει ελληνική φωνή
+language|Language|שפה|اللغة|Γλώσσα
+backup|Trip file|קובץ הטיול|ملف الرحلة|Αρχείο ταξιδιού
+backupNote|Use a trip file to copy the plan to another phone or keep a backup. Importing replaces the trip on this phone.|קובץ הטיול מאפשר להעתיק את התוכנית לטלפון אחר או לגבות. ייבוא מחליף את הטיול בטלפון הזה.|استخدموا ملف الرحلة لنسخ البرنامج إلى هاتف آخر أو للنسخ الاحتياطي. الاستيراد يستبدل الرحلة على هذا الهاتف.|Αντιγράψτε το πρόγραμμα σε άλλο τηλέφωνο. Η εισαγωγή αντικαθιστά το ταξίδι εδώ.
+export|Create trip file|יצירת קובץ טיול|إنشاء ملف الرحلة|Δημιουργία αρχείου
+import|Import trip file|ייבוא קובץ טיול|استيراد ملف الرحلة|Εισαγωγή αρχείου
+password|Password (optional)|סיסמה (לא חובה)|كلمة مرور (اختياري)|Κωδικός (προαιρετικός)
+passwordNeeded|This file has a password|הקובץ מוגן בסיסמה|هذا الملف محمي بكلمة مرور|Το αρχείο έχει κωδικό
+wrongPassword|Wrong password or damaged file|סיסמה שגויה או קובץ פגום|كلمة مرور خاطئة أو ملف تالف|Λάθος κωδικός ή αρχείο
+badFile|This isn’t an Athens Live trip file|זה אינו קובץ טיול של Athens Live|هذا ليس ملف رحلة Athens Live|Δεν είναι αρχείο Athens Live
+withDocs|Include documents|לכלול מסמכים|تضمين المستندات|Με έγγραφα
+imported|Trip imported|הטיול יובא|تم استيراد الرحلة|Το ταξίδι εισήχθη
+replaceQ|Replace the trip on this phone with this file?|להחליף את הטיול בטלפון הזה בקובץ?|هل تريد استبدال الرحلة على هذا الهاتف بهذا الملف؟|Αντικατάσταση του ταξιδιού;
+calendar|Add the plan to my calendar|הוספת התוכנית ליומן|إضافة البرنامج إلى التقويم|Προσθήκη στο ημερολόγιο
+calendarNote|Your calendar can remind you 30 minutes before, even when this app is closed.|היומן יכול להזכיר 30 דקות מראש, גם כשהאפליקציה סגורה.|يمكن للتقويم تذكيركم قبل 30 دقيقة حتى عند إغلاق التطبيق.|Υπενθύμιση 30 λεπτά πριν, ακόμη και με κλειστή εφαρμογή.
+reset|Reset everything|איפוס הכול|إعادة ضبط الكل|Επαναφορά
+resetQ|Erase the trip and all documents from this phone?|למחוק את הטיול ואת כל המסמכים מהטלפון?|هل تريد مسح الرحلة وجميع المستندات من هذا الهاتف؟|Διαγραφή ταξιδιού και εγγράφων;
+installT|Put Athens Live on your Home Screen|הוסיפו את Athens Live למסך הבית|أضيفوا Athens Live إلى الشاشة الرئيسية|Προσθήκη στην αρχική οθόνη
+installIOS|In Safari, tap Share, then “Add to Home Screen”. Then open it from there and import your trip file.|ב־Safari הקישו על שיתוף ואז ”הוסף למסך הבית”. פתחו משם וייבאו את קובץ הטיול.|في Safari انقروا مشاركة ثم «إضافة إلى الشاشة الرئيسية». افتحوه من هناك واستوردوا ملف الرحلة.|Στο Safari: Κοινή χρήση → «Προσθήκη στην οθόνη Αφετηρίας». Ανοίξτε το από εκεί.
+installAndroid|In Chrome, open the ⋮ menu and tap “Install app” or “Add to Home screen”.|ב־Chrome פתחו את התפריט ⋮ והקישו ”התקנת האפליקציה”.|في Chrome افتحوا قائمة ⋮ واختاروا «تثبيت التطبيق».|Στο Chrome: μενού ⋮ → «Εγκατάσταση εφαρμογής».
+install|Install|התקנה|تثبيت|Εγκατάσταση
+later|Not now|לא עכשיו|ليس الآن|Όχι τώρα
+newVersion|A new version is ready|גרסה חדשה מוכנה|إصدار جديد جاهز|Νέα έκδοση
+reload|Reload|טעינה מחדש|إعادة التحميل|Επαναφόρτωση
+checked|Checked 28 Dec 2026. Confirm before you go.|נבדק ב־28.12.2026. ודאו לפני היציאה.|تم التحقق في 28/12/2026. تأكدوا قبل الذهاب.|Έλεγχος 28/12/2026. Επιβεβαιώστε.
+source|Source|מקור|المصدر|Πηγή
+favourite|Favourite|מועדף|المفضلة|Αγαπημένο
+addToPlan|Add to plan|הוספה לתוכנית|إضافة إلى البرنامج|Στο πρόγραμμα
+newItem|New item|פריט חדש|عنصر جديد|Νέο
+about|About|אודות|حول التطبيق|Σχετικά
+aboutText|Map data © OpenStreetMap contributors (ODbL). Heights of some buildings are estimates.|נתוני המפה © תורמי OpenStreetMap (ODbL). גובהי חלק מהבניינים משוערים.|بيانات الخريطة © مساهمو OpenStreetMap ‏(ODbL). ارتفاعات بعض المباني تقديرية.|Δεδομένα χάρτη © συνεισφέροντες OpenStreetMap (ODbL). Κάποια ύψη κτιρίων είναι εκτιμήσεις.
+zoomIn|Zoom in|הגדלה|تكبير|Μεγέθυνση
+zoomOut|Zoom out|הקטנה|تصغير|Σμίκρυνση
+recenter|My location|המיקום שלי|موقعي|Η θέση μου
+north|Point north|כיוון צפון|اتجاه الشمال|Βορράς
+threeD|3D view|תצוגת תלת־ממד|عرض ثلاثي الأبعاد|Τρισδιάστατα
+back|Back|חזרה|رجوع|Πίσω
+error|Something went wrong. Try again.|משהו השתבש. נסו שוב.|حدث خطأ. حاولوا مجدداً.|Κάτι πήγε στραβά. Δοκιμάστε ξανά.
+required|Fill this in|יש למלא|يرجى التعبئة|Συμπληρώστε το
+illus|Illustration, not a photo or a map|איור, לא צילום ולא מפה|رسم توضيحي، ليس صورة ولا خريطة|Εικονογράφηση
+`;
+export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
+const order = ['en', 'he', 'ar', 'el'];
+export const STR = {};
+for (const l of RAW.trim().split('\n')) { const [k, ...v] = l.split('|'); STR[k] = v; }
+let cur = 0;
+export let lang = 'en';
+export function setLang(l) {
+  lang = order.includes(l) ? l : 'en'; cur = order.indexOf(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' || lang === 'ar' ? 'rtl' : 'ltr';
+}
+export const guessLang = () => { const n = (navigator.language || 'en').slice(0, 2); return n === 'iw' ? 'he' : order.includes(n) ? n : 'en'; };
+export function t(k, v) {
+  let s = STR[k]?.[cur] ?? STR[k]?.[0] ?? k;
+  if (v) for (const x in v) s = s.replaceAll(`{${x}}`, v[x]);
+  return s;
+}
+/** Pick from a [en, he, ar, el] array, or return plain text unchanged. */
+export const L = x => Array.isArray(x) ? (x[cur] || x[0]) : (x ?? '');
+export const locale = () => ({ en: 'en-GB', he: 'he-IL', ar: 'ar-u-nu-latn', el: 'el-GR' })[lang];

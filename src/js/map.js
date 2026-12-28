@@ -1,0 +1,111 @@
+import * as ml from 'maplibre-gl';
+import { PMTiles, Protocol } from 'pmtiles';
+import { gunzipSync } from 'fflate';
+import { Graph } from './geo.js';
+import { get, put, del, keys } from './store.js';
+
+const CHUNK = 4 * 1024 * 1024, BASE = new URL('map/', document.baseURI).href;
+export let pack = null, graph = null, pois = [];
+
+class BlobSource { constructor(b) { this.b = b; } getKey() { return 'athens'; } async getBytes(o, l) { return { data: await this.b.slice(o, o + l).arrayBuffer() }; } }
+export const remoteManifest = async () => { const r = await fetch(BASE + 'manifest.json', { cache: 'no-store' }); if (!r.ok) throw new Error('mapUnavailable'); const m = await r.json(); if (!m.files) throw new Error('mapUnavailable'); return m; };
+export async function openPack() { pack = await get('files', 'manifest') || null; return pack; }
+export const partial = async () => (await keys('files')).some(k => String(k).startsWith('part/'));
+
+/** Downloads in 4 MB pieces. Pieces already on the phone are kept, so an interrupted download resumes. */
+export async function download(on) {
+  const m = await remoteManifest(), total = m.files.reduce((s, f) => s + f.size, 0);
+  const est = await navigator.storage?.estimate?.().catch(() => null);
+  if (est?.quota && est.quota - est.usage < total * 2.2) throw Object.assign(new Error('noSpace'), { size: total * 2.2 });
+  await navigator.storage?.persist?.().catch(() => {});
+  const have = new Set(await keys('files'));
+  for (const k of have) if (String(k).startsWith('part/') && !m.files.some(f => k.startsWith(`part/${f.sha256}/`))) await del('files', k);
+  let done = 0; const out = [];
+  for (const f of m.files) {
+    const n = Math.ceil(f.size / CHUNK), parts = [];
+    for (let i = 0; i < n; i++) {
+      const k = `part/${f.sha256}/${i}`, a = i * CHUNK, z = Math.min(f.size, a + CHUNK) - 1; let buf = have.has(k) ? await get('files', k) : null;
+      if (!buf) {
+        const r = await fetch(`${BASE}${f.name}?v=${m.version}`, { headers: { Range: `bytes=${a}-${z}` } }).catch(() => { throw new Error('downloadFailed'); });
+        if (!r.ok) throw new Error('downloadFailed');
+        buf = await r.arrayBuffer().catch(() => { throw new Error('downloadFailed'); });
+        if (r.status === 200 && buf.byteLength === f.size) buf = buf.slice(a, z + 1);
+        if (buf.byteLength !== z - a + 1) throw new Error('downloadFailed');
+        await put('files', k, buf);
+      }
+      parts.push(buf); done += buf.byteLength; on(Math.floor(done / total * 100));
+    }
+    const blob = new Blob(parts), h = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
+    if ([...h].map(x => x.toString(16).padStart(2, '0')).join('') !== f.sha256) { for (let i = 0; i < n; i++) await del('files', `part/${f.sha256}/${i}`); throw new Error('checksumFailed'); }
+    out.push([f.name, blob]);
+  }
+  for (const [n, b] of out) await put('files', n, b);
+  await put('files', 'manifest', m); for (const k of await keys('files')) if (String(k).startsWith('part/')) await del('files', k);
+  graph = null; pois = []; pack = m; if (map) { map.remove(); map = null; } return m;
+}
+export async function removePack() { for (const k of await keys('files')) await del('files', k); pack = graph = null; pois = []; map?.remove(); map = null; }
+const unzip = async n => gunzipSync(new Uint8Array(await (await get('files', n)).arrayBuffer()));
+export async function loadGraph() { if (!graph && pack) { const u = await unzip('graph.bin.gz'); graph = new Graph(u.buffer.slice(u.byteOffset, u.byteOffset + u.length)); } return graph; }
+export async function loadPois() { if (!pois.length && pack) pois = JSON.parse(new TextDecoder().decode(await unzip('pois.json.gz'))); return pois; }
+
+const Z = (...s) => ['interpolate', ['exponential', 1.6], ['zoom'], ...s];
+function style(lang) {
+  const nm = lang === 'el' ? ['get', 'name'] : ['case', ['!=', ['get', 'en'], ''], ['get', 'en'], ['get', 'name']], src = 'a', B = ['literal', ['Inter', 'sans-serif']];
+  const road = (id, c, color, w, min, extra = {}) => ({ id, type: 'line', source: src, 'source-layer': 'roads', minzoom: min, filter: ['in', ['get', 'c'], ['literal', c]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': w, 'line-opacity': ['case', ['==', ['get', 'tn'], 1], .4, 1], ...extra } });
+  return { version: 8, sources: { [src]: { type: 'vector', url: 'pmtiles://athens', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' } },
+    light: { color: '#ffe6bd', intensity: .35, position: [1.3, 210, 40] },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#101d2d' } },
+      { id: 'green', type: 'fill', source: src, 'source-layer': 'green', paint: { 'fill-color': '#16362f' } },
+      { id: 'water', type: 'fill', source: src, 'source-layer': 'water', paint: { 'fill-color': '#0a3350' } },
+      road('path', [8], '#6d86a0', Z(14, .6, 18, 3), 14, { 'line-dasharray': [2, 1.6] }),
+      road('steps', [9], '#e08a5b', Z(14, 1, 18, 5), 14, { 'line-dasharray': [.6, .5] }),
+      road('service', [6], '#2a3e55', Z(14, .6, 18, 7), 14), road('street', [5], '#3a526d', Z(12, .4, 15, 2.6, 18, 15), 12), road('ped', [7], '#54627f', Z(13, .8, 18, 12), 13),
+      road('r3', [3, 4], '#4f6c8c', Z(10, .5, 14, 3, 18, 20), 9), road('r2', [2], '#8f8055', Z(8, .6, 14, 4, 18, 24), 8), road('r1', [1], '#b9985a', Z(8, .8, 14, 5, 18, 26), 6),
+      { id: 'rail', type: 'line', source: src, 'source-layer': 'rail', paint: { 'line-color': '#7fa3c7', 'line-width': Z(10, .5, 16, 2), 'line-dasharray': [4, 2], 'line-opacity': .7 } },
+      { id: 'bld', type: 'fill-extrusion', source: src, 'source-layer': 'buildings', minzoom: 14, paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'h'], 0, '#22384f', 15, '#2d4763', 40, '#46658a'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': .82 } },
+      { id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#00C8F5', 'line-width': Z(12, 4, 18, 10) } },
+      { id: 'acc', type: 'fill', source: 'acc', paint: { 'fill-color': '#00C8F5', 'fill-opacity': .14, 'fill-outline-color': '#00C8F5' } },
+      { id: 'rl', type: 'symbol', source: src, 'source-layer': 'roads', minzoom: 14, filter: ['all', ['!=', ['get', 'name'], ''], ['<', ['get', 'c'], 9]], layout: { 'symbol-placement': 'line', 'text-field': nm, 'text-font': B, 'text-size': Z(14, 11, 18, 15) }, paint: { 'text-color': '#c9d6e4', 'text-halo-color': '#0b1624', 'text-halo-width': 1.6 } },
+      { id: 'pl', type: 'symbol', source: src, 'source-layer': 'places', filter: ['<=', ['get', 'rank'], ['+', ['zoom'], 1]], layout: { 'text-field': nm, 'text-font': B, 'text-size': 13, 'text-max-width': 7 }, paint: { 'text-color': '#F3F5F8', 'text-halo-color': '#0b1624', 'text-halo-width': 1.8 } },
+    ] };
+}
+const empty = { type: 'FeatureCollection', features: [] };
+export let map = null; let marks = [], meM = null;
+export async function show(el, lang, { onTap, onHold, onMove }) {
+  if (map) { map.resize(); return map; }
+  const proto = new Protocol(); proto.add(new PMTiles(new BlobSource(await get('files', 'athens.pmtiles'))));
+  try { ml.removeProtocol('pmtiles'); } catch { } ml.addProtocol('pmtiles', proto.tile); ml.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
+  const st = style(lang); for (const s of ['route', 'acc']) st.sources[s] = { type: 'geojson', data: empty };
+  const [w, s, e, n] = pack.bbox;
+  map = new ml.Map({ container: el, style: st, center: [23.7300, 37.9745], zoom: 14.6, maxZoom: 19, minZoom: 9.5, maxPitch: 65, maxBounds: [[w - .1, s - .1], [e + .1, n + .1]], attributionControl: { compact: false }, fadeDuration: 0 });
+  let t, hold = false;
+  const start = ev => { hold = false; clearTimeout(t); if ((ev.originalEvent.touches?.length || 1) === 1) t = setTimeout(() => { hold = true; onHold({ lat: ev.lngLat.lat, lon: ev.lngLat.lng }); }, 600); }, stop = () => clearTimeout(t);
+  map.on('touchstart', start); map.on('mousedown', start); for (const x of ['touchend', 'touchmove', 'mouseup', 'mousemove', 'dragstart', 'zoomstart']) map.on(x, stop);
+  map.on('click', ev => { if (!hold) onTap({ lat: ev.lngLat.lat, lon: ev.lngLat.lng }); });
+  map.on('dragstart', () => onMove());
+  await new Promise(ok => { map.once('load', ok); setTimeout(ok, 6000); }); return map;
+}
+export function markers(list, click) {
+  marks.forEach(m => m.remove()); marks = []; if (!map) return;
+  for (const x of list) {
+    const d = document.createElement('button'); d.className = 'pin ' + (x.cls || ''); d.style.setProperty('--c', x.color || '#D9B66F'); d.setAttribute('aria-label', x.label); d.innerHTML = x.html;
+    d.addEventListener('click', e => { e.stopPropagation(); click(x); }); marks.push(new ml.Marker({ element: d, anchor: 'bottom' }).setLngLat([x.lon, x.lat]).addTo(map));
+  }
+}
+export function me(p, heading) {
+  if (!map) return; if (!p) { meM?.remove(); meM = null; map.getSource('acc')?.setData(empty); return; }
+  if (!meM || !meM.getElement().isConnected) { const d = document.createElement('div'); d.className = 'me'; d.innerHTML = '<i></i><b></b>'; meM = new ml.Marker({ element: d, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat([p.lon, p.lat]).addTo(map); }
+  meM.setLngLat([p.lon, p.lat]); meM.getElement().classList.toggle('dir', heading != null); if (heading != null) meM.setRotation(heading);
+  const k = Math.cos(p.lat * Math.PI / 180), r = p.acc / 111195, c = []; for (let i = 0; i <= 40; i++) { const a = i / 20 * Math.PI; c.push([p.lon + r * Math.cos(a) / k, p.lat + r * Math.sin(a)]); }
+  map.getSource('acc')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [c] } });
+}
+export function drawRoute(r, fit = true) {
+  if (!map) return; const c = r?.pts.map(p => [p.lon, p.lat]);
+  map.getSource('route')?.setData(c ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } } : empty);
+  if (c && fit) { const b = c.reduce((b, p) => b.extend(p), new ml.LngLatBounds(c[0], c[0])); map.fitBounds(b, { padding: { top: 90, bottom: 260, left: 50, right: 70 }, maxZoom: 17, duration: reduce() ? 0 : 500 }); }
+}
+export const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const fly = (p, zoom, more = {}) => map?.easeTo({ center: [p.lon, p.lat], ...(zoom ? { zoom: Math.max(zoom, map.getZoom()) } : {}), duration: reduce() ? 0 : 500, ...more });
+export const inside = p => { const [w, s, e, n] = pack?.bbox || [23.6, 37.8, 24.03, 38.09]; return p.lon >= w && p.lon <= e && p.lat >= s && p.lat <= n; };
+export function relang(l) { if (map) { map.remove(); map = null; } }

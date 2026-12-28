@@ -1,0 +1,31 @@
+{
+  "name": "athens-live",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/heebo": "6.0.0",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/noto-sans-arabic": "6.0.0",
+    "@fontsource/cinzel": "6.0.0",
+    "fflate": "0.8.4",
+    "jsqr": "1.4.0",
+    "lucide-static": "1.96.0",
+    "maplibre-gl": "6.23.1",
+    "pdfjs-dist": "6.5.438",
+    "pmtiles": "4.5.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  },
+  "version": "1.0.0",
+  "description": "Offline-first family trip companion for Athens",
+  "scripts": {
+    "build": "node build.mjs mapout",
+    "test:map": "python3 tools/make_test_osm.py /tmp/t.osm && python3 tools/build_map.py /tmp/t.osm /tmp/map",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node build.mjs /tmp/map && node tests/e2e.mjs",
+    "start": "node tests/serve.mjs dist 8080"
+  }
+}

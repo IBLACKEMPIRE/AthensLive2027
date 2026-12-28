@@ -1,0 +1,51 @@
+name: Build and publish
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci --ignore-scripts && node node_modules/esbuild/install.js
+      - run: pip install -r tools/requirements.txt
+      - name: Unit tests on a synthetic street grid
+        run: |
+          python tools/make_test_osm.py /tmp/t.osm && python tools/build_map.py /tmp/t.osm /tmp/map > /dev/null
+          MAP=/tmp/map node --test tests/unit.test.mjs
+      - id: cache
+        uses: actions/cache/restore@v4
+        with: { path: mapout, key: "map-${{ hashFiles('tools/build_map.py', 'tools/requirements.txt') }}" }
+      - name: Build the Athens map pack from OpenStreetMap
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p mapout && set -o pipefail
+          { sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+            curl -fL --retry 4 -sS -o greece.osm.pbf https://download.geofabrik.de/europe/greece-latest.osm.pbf
+            osmium extract -b 23.55,37.75,24.08,38.14 --strategy smart -o athens.osm.pbf greece.osm.pbf
+            python tools/build_map.py athens.osm.pbf mapout; } 2>&1 | tail -c 4000 | tee map-log.txt
+      - if: steps.cache.outputs.cache-hit != 'true' && hashFiles('mapout/manifest.json') != ''
+        uses: actions/cache/save@v4
+        with: { path: mapout, key: "${{ steps.cache.outputs.cache-primary-key }}" }
+      - run: node build.mjs mapout && { [ -f map-log.txt ] && cp map-log.txt dist/map-log.txt || true; }
+      - name: Test map pack against the app code
+        continue-on-error: true
+        run: "[ ! -f mapout/manifest.json ] || node tests/pack.mjs mapout | tee dist/map-check.txt"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

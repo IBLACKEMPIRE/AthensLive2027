@@ -1,0 +1,39 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import zlib from 'node:zlib';
+import { Graph, dist, search, parseLoc, settle, zoned, progress } from '../src/js/geo.js';
+import { migrate } from '../src/js/store.js'; import { defaults, PLACES, PLAN, TRANSPORT, FESTIVE, CHECK, PHRASES, DATES } from '../src/js/seed.js'; import { STR } from '../src/js/i18n.js';
+const dir = process.env.MAP || '/tmp/map', raw = zlib.gunzipSync(fs.readFileSync(dir + '/graph.bin.gz'));
+const g = new Graph(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+// Reference answer: plain Dijkstra between graph nodes.
+function dijkstra(a) { const d = new Float64Array(g.n).fill(Infinity), seen = new Uint8Array(g.n); d[a] = 0; for (;;) { let v = -1; for (let i = 0; i < g.n; i++) if (!seen[i] && (v < 0 || d[i] < d[v])) v = i; if (v < 0 || d[v] === Infinity) return d; seen[v] = 1; for (let i = g.off[v]; i < g.off[v + 1]; i++) { const e = g.adj[i], u = g.a[e] === v ? g.b[e] : g.a[e]; d[u] = Math.min(d[u], d[v] + g.len[e] / 10 * (g.steps[e] ? 1.6 : 1)); } } }
+test('routes match a reference search and follow streets', () => {
+  for (let k = 0; k < 40; k++) {
+    const a = (k * 37) % g.n, b = (k * 91 + 13) % g.n; if (a === b) continue; const r = g.route(g.pt(a), g.pt(b)), ref = dijkstra(a)[b];
+    const cost = r.steps.reduce((s, x) => s + x.len * (x.stairs ? 1.6 : 1), 0); assert.ok(Math.abs(cost - ref) < 6, `${cost} vs ${ref}`);
+    for (const p of r.pts) assert.ok(g.snap(p, 5), 'point is on a street');
+    assert.ok(dist(r.pts[0], g.pt(a)) < 3 && dist(r.pts.at(-1), g.pt(b)) < 3);
+  }
+});
+test('routes between points in the middle of streets', () => {
+  const m = (e, f) => { const l = g.line(e); return { lat: l[0].lat + (l.at(-1).lat - l[0].lat) * f, lon: l[0].lon + (l.at(-1).lon - l[0].lon) * f }; };
+  const same = g.route(m(3, .2), m(3, .8)); assert.ok(Math.abs(same.dist - g.len[3] / 10 * .6) < 3);
+  const back = g.route(m(3, .8), m(3, .2)); assert.ok(Math.abs(back.dist - same.dist) < 1);
+  for (let k = 0; k < 30; k++) { const A = m((k * 17) % g.e, .3), B = m((k * 53 + 5) % g.e, .7), r = g.route(A, B); let s = 0; for (let i = 1; i < r.pts.length; i++) s += dist(r.pts[i - 1], r.pts[i]); assert.ok(Math.abs(s - r.dist) < 2); assert.ok(r.dist >= dist(A, B) - 2); }
+});
+test('avoids steps when asked, and gives up far from streets', () => {
+  const col = 23.722 + 5 * .0013, A = { lat: 37.9665, lon: col }, B = { lat: 37.9775, lon: col };
+  assert.ok(g.route(A, B).stairs); const s = g.route({ lat: 37.967, lon: col }, { lat: 37.977, lon: col }, { avoidSteps: true }); assert.equal(s.stairs, false);
+  assert.equal(g.route({ lat: 32, lon: 34.8 }, B), null);
+});
+test('turn directions', () => { const r = g.route({ lat: 37.967, lon: 23.7225 }, { lat: 37.9705, lon: 23.722 + 3 * .0013 }); assert.ok(r.steps.length >= 2); const e = g.route({ lat: 37.967, lon: 23.7225 }, { lat: 37.9695, lon: 23.722 + 2 * .0013 }); assert.ok(['t_left', 't_right'].includes(e.steps[1].turn)); });
+test('progress', () => { const r = g.route(g.pt(0), g.pt(30)); assert.ok(progress(r, r.pts[0]).at < 1); assert.ok(progress(r, r.pts.at(-1)).left < 1); });
+test('search ignores accents and case', () => { const p = JSON.parse(zlib.gunzipSync(fs.readFileSync(dir + '/pois.json.gz'))); assert.equal(search(p, 'φαρμακειο')[0][1], 'Test Pharmacy'); assert.equal(search(p, 'test cafe')[0][2], 'cafe'); assert.ok(search(p, '', 'pharmacy').length === 1); });
+test('received locations', () => { const n = Math.floor(Date.now() / 1000); const r = parseLoc(`x https://a/#loc=${encodeURIComponent(`AL1|Dana|37.97550|23.73480|12|${n}`)}`); assert.equal(r.name, 'Dana'); assert.equal(r.acc, 12); assert.equal(parseLoc('https://maps.google.com/?q=37.9755,23.7348').lat, 37.9755); assert.equal(parseLoc('hello'), null); assert.equal(parseLoc('AL1|a|97.1|23.1|1|1'), null); });
+test('settling up', () => { const m = ['a', 'b', 'c'].map(id => ({ id })); const o = settle(m, [{ amount: 90, by: 'a', who: ['a', 'b', 'c'] }, { amount: 30, by: 'b', who: ['a', 'b', 'c'] }], e => e.amount); assert.deepEqual(o.map(x => [x.from, x.to, +x.v.toFixed(2)]), [['c', 'a', 40], ['b', 'a', 10]]); });
+test('time zones', () => { assert.equal(zoned('2026-12-29T12:50', 'Asia/Jerusalem'), Date.UTC(2026, 11, 29, 10, 50)); assert.equal(zoned('2027-01-04T09:50', 'Europe/Athens'), Date.UTC(2027, 0, 4, 7, 50)); });
+test('trip data checks', () => { assert.throws(() => migrate({})); assert.throws(() => migrate({ app: 'athens-live', v: 9 })); const d = migrate({ app: 'athens-live', v: 1, plan: [{ id: '1', date: 'bad' }], locs: { nobody: { lat: 1, lon: 1 } } }); assert.equal(d.plan.length, 0); assert.deepEqual(d.locs, {}); });
+test('every text has four languages, every plan item is valid', () => {
+  for (const k in STR) assert.equal(STR[k].filter(Boolean).length, 4, k);
+  const four = x => assert.ok(Array.isArray(x) && x.length === 4 && x.every(Boolean), JSON.stringify(x).slice(0, 80));
+  for (const p of PLACES) { four(p.name); four(p.info); } for (const p of [...TRANSPORT, ...FESTIVE]) { four(p.name); four(p.text); } CHECK.forEach(four); PHRASES.forEach(p => assert.equal(p.length, 5));
+  const ids = new Set(PLACES.map(p => p.id)); for (const a of PLAN) { four(a.title); if (a.note) four(a.note); assert.ok(!a.place || ids.has(a.place)); assert.ok(DATES.includes(a.date)); }
+});
