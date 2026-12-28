@@ -1,0 +1,15 @@
+name: Fetch photo candidates
+on:
+  push: { branches: [main], paths: [assets/photo-sources.json] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install pillow && mkdir out && python tools/fetch_photos.py out | tee out/log.txt
+          cd out && git init -q -b photo-candidates && git add -A && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Photo candidates"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" photo-candidates
