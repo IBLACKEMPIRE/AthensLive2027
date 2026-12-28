@@ -112,8 +112,9 @@ for o in fp:
         if hw in CLASS:
             k = CLASS[hw]
             put('roads', line, {'c': k, 'name': t.get('name', ''), 'en': english(t), 'tn': int(t.get('tunnel') == 'yes')}, {1: 6, 2: 8, 3: 9, 4: 11, 5: 12, 6: 14, 7: 13, 8: 14, 9: 14}[k])
-            if t.get('name') and t['name'] not in streets:
-                m = line.interpolate(.5, normalized=True); streets[t['name']] = [t['name'], english(t), 'street', round(m.y, 5), round(m.x, 5), '', '']
+            if t.get('name'):           # the same name is reused across suburbs: keep one entry per ~1.5 km
+                m = line.interpolate(.5, normalized=True); key = (t['name'], round(m.y / .0135), round(m.x / .017))
+                if key not in streets and m.within(frame): streets[key] = [t['name'], english(t), 'street', round(m.y, 5), round(m.x, 5), '', '']
         elif rail and not hw:
             put('rail', line, {'k': rail, 'tn': int(t.get('tunnel') == 'yes')}, 10)
         if hw and hw not in NOWALK and t.get('area') != 'yes':
