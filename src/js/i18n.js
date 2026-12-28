@@ -98,6 +98,9 @@ onlyDocs|Only add documents|רק להוסיף מסמכים|إضافة المست
 replaceAll|Replace everything|להחליף הכול|استبدال الكل|Αντικατάσταση όλων
 docsAdded|Documents added|המסמכים נוספו|تمت إضافة المستندات|Τα έγγραφα προστέθηκαν
 tapZoom|Tap the page to enlarge it, for example to scan the barcode|הקישו על הדף כדי להגדיל, למשל לסריקת הברקוד|اضغطوا على الصفحة للتكبير، مثلاً لمسح الباركود|Πατήστε τη σελίδα για μεγέθυνση, π.χ. για τον κωδικό
+bpT|Boarding passes|כרטיסי עלייה למטוס|بطاقات الصعود|Κάρτες επιβίβασης
+hotelDocs|Hotel documents|מסמכי המלון|مستندات الفندق|Έγγραφα ξενοδοχείου
+noBp|None yet. Add them after online check-in.|עדיין אין. הוסיפו אחרי הצ׳ק־אין המקוון.|لا يوجد بعد. أضيفوها بعد تسجيل الدخول.|Δεν υπάρχουν ακόμη. Προσθέστε τις μετά το check-in.
 bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
 dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
 getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη

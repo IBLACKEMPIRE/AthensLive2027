@@ -66,7 +66,7 @@ export async function readTrip(text, askPw) {
 }
 export async function applyTrip(x, onlyDocs) {
   const lang = S.lang, seen = S.installSeen;
-  for (const d of x.docs || []) if (d.id && d.data) await put('docs', d.id, { id: d.id, name: String(d.name), type: String(d.type), ts: d.ts, size: d.size, blob: new Blob([un64(d.data)], { type: d.type }) });
+  for (const d of x.docs || []) if (d.id && d.data) await put('docs', d.id, { id: d.id, name: String(d.name), type: String(d.type), ts: d.ts, size: d.size, ...(d.cat ? { cat: String(d.cat) } : {}), blob: new Blob([un64(d.data)], { type: d.type }) });
   if (onlyDocs) return;
   await replace({ ...x, lang: lang || x.lang, installSeen: seen });
 }
