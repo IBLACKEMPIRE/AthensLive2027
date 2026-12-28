@@ -141,7 +141,7 @@ const V = {
     return head(t('getApp')) + `<section class="card"><p>${t('getAppS')} <b>${t('version', { v: ltr(VERSION) })}</b></p>${installed() ? `<p class="greent"><b>${ic('check')} ${t('appIs')}</b></p>` : ''}${installEvt ? `<button class="btn wide" data-a="install">${ic('download')}${t('install')}</button>` : ''}${IOS ? a + b : b + a}<button class="btn ghost" data-a="shareapp">${ic('share-2')}${t('shareApp')}</button></section>`;
   },
   /** iPhone, opened from an invitation: the Home Screen app keeps its own data, so install first and join there. */
-  start() { return `<section class="card st0"><img src="icon-192.png" alt="" width="84" height="84"><h1>${t('stT')}</h1><p>${t('stS')}</p><ol class="how">${['st1', 'st2', 'st3', 'st4'].map(k => `<li>${t(k)}</li>`).join('')}</ol><button class="btn wide" data-a="copy" data-t="${h(location.href)}">${ic('copy')}${t('stCopy')}</button><p class="note">${t('stCopyS')}</p><button class="btn ghost wide" data-a="joinhere">${t('stHere')}</button></section>`; },
+  start() { return `<section class="card st0"><img src="app-192.png" alt="" width="84" height="84"><h1>${t('stT')}</h1><p>${t('stS')}</p><ol class="how">${['st1', 'st2', 'st3', 'st4'].map(k => `<li>${t(k)}</li>`).join('')}</ol><button class="btn wide" data-a="copy" data-t="${h(location.href)}">${ic('copy')}${t('stCopy')}</button><p class="note">${t('stCopyS')}</p><button class="btn ghost wide" data-a="joinhere">${t('stHere')}</button></section>`; },
   album() { return album.view(); },
   chat() {
     if (!fam.F) return head(t('chat')) + groupCard(); fam.read(); badge();
@@ -228,7 +228,7 @@ const famOn = {
   change(k) { badge(); album.work(); album.pullDocs().catch(() => { }); if (route[0] === 'chat') return drawChat(); if (k === 'snap') { toast(t('tripUpd')); applyTheme(); if (!member(S.me)) whoami(); } if (route[0] === 'map') { if (mapmod?.map && !nav && !poi && !cat && !tour) pins(); } else if (quiet()) render(); },
   async msg(m) {
     badge(); if (route[0] === 'chat' && !document.hidden) drawChat(); else { if (route[0] === 'family' && quiet()) render(); toast(`${mName(m.from)}: ${m.text}`); } navigator.vibrate?.(m.sos ? [300, 120, 300, 120, 300] : 120);
-    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(mName(m.from), { body: m.text, tag: m.id, icon: 'icon-192.png', lang, dir: ['he', 'ar'].includes(lang) ? 'rtl' : 'ltr' });
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') (await navigator.serviceWorker?.ready)?.showNotification(mName(m.from), { body: m.text, tag: m.id, icon: 'app-192.png', lang, dir: ['he', 'ar'].includes(lang) ? 'rtl' : 'ltr' });
   },
 };
 const inviteLink = () => `${location.origin}${location.pathname}#join=${fam.F.key}`, keyIn = s => (/(?:join=|^)([\w-]{43})(?![\w-])/.exec(String(s || '').trim()) || [])[1];
