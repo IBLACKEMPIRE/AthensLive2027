@@ -19,6 +19,7 @@ for i in range(13):
         way(r + [r[0]], {'building': 'yes', 'building:levels': str(2 + (i * j) % 6)} if (i, j) != (6, 6) else {'leisure': 'park', 'name': 'Test Park'})
 for k, t in enumerate([{'amenity': 'pharmacy', 'name': 'Φαρμακείο Τεστ', 'name:en': 'Test Pharmacy'}, {'amenity': 'cafe', 'name': 'Test Café'}, {'amenity': 'restaurant', 'name': 'Test Taverna'}, {'railway': 'station', 'name': 'Test Station'}]):
     node(37.9705 + k * .001, 23.7285 + k * .001, t)
+way([node(37.9705, 23.7270), node(37.9707, 23.7272)], {'highway': 'footway', 'name': 'Isolated courtyard'})
 c = [node(37.95, 23.55), node(37.94, 23.65), node(37.90, 23.72), node(37.85, 23.80), node(37.75, 23.85)]
 way(c, {'natural': 'coastline'})   # land on the left
 open(sys.argv[1], 'w').write('\n'.join(o + ways + ['</osm>']))

@@ -7,7 +7,7 @@ const g = new Graph(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length
 function dijkstra(a) { const d = new Float64Array(g.n).fill(Infinity), seen = new Uint8Array(g.n); d[a] = 0; for (;;) { let v = -1; for (let i = 0; i < g.n; i++) if (!seen[i] && (v < 0 || d[i] < d[v])) v = i; if (v < 0 || d[v] === Infinity) return d; seen[v] = 1; for (let i = g.off[v]; i < g.off[v + 1]; i++) { const e = g.adj[i], u = g.a[e] === v ? g.b[e] : g.a[e]; d[u] = Math.min(d[u], d[v] + g.len[e] / 10 * (g.steps[e] ? 1.6 : 1)); } } }
 test('routes match a reference search and follow streets', () => {
   for (let k = 0; k < 40; k++) {
-    const a = (k * 37) % g.n, b = (k * 91 + 13) % g.n; if (a === b) continue; const r = g.route(g.pt(a), g.pt(b)), ref = dijkstra(a)[b];
+    const N = 196, a = (k * 37) % N, b = (k * 91 + 13) % N; if (a === b) continue; const r = g.route(g.pt(a), g.pt(b)), ref = dijkstra(a)[b];
     const cost = r.steps.reduce((s, x) => s + x.len * (x.stairs ? 1.6 : 1), 0); assert.ok(Math.abs(cost - ref) < 6, `${cost} vs ${ref}`);
     for (const p of r.pts) assert.ok(g.snap(p, 5), 'point is on a street');
     assert.ok(dist(r.pts[0], g.pt(a)) < 3 && dist(r.pts.at(-1), g.pt(b)) < 3);
@@ -17,13 +17,14 @@ test('routes between points in the middle of streets', () => {
   const m = (e, f) => { const l = g.line(e); return { lat: l[0].lat + (l.at(-1).lat - l[0].lat) * f, lon: l[0].lon + (l.at(-1).lon - l[0].lon) * f }; };
   const same = g.route(m(3, .2), m(3, .8)); assert.ok(Math.abs(same.dist - g.len[3] / 10 * .6) < 3);
   const back = g.route(m(3, .8), m(3, .2)); assert.ok(Math.abs(back.dist - same.dist) < 1);
-  for (let k = 0; k < 30; k++) { const A = m((k * 17) % g.e, .3), B = m((k * 53 + 5) % g.e, .7), r = g.route(A, B); let s = 0; for (let i = 1; i < r.pts.length; i++) s += dist(r.pts[i - 1], r.pts[i]); assert.ok(Math.abs(s - r.dist) < 2); assert.ok(r.dist >= dist(A, B) - 2); }
+  for (let k = 0; k < 30; k++) { const A = m((k * 17) % 364, .3), B = m((k * 53 + 5) % 364, .7), r = g.route(A, B); let s = 0; for (let i = 1; i < r.pts.length; i++) s += dist(r.pts[i - 1], r.pts[i]); assert.ok(Math.abs(s - r.dist) < 2); assert.ok(r.dist >= dist(A, B) - 2); }
 });
 test('avoids steps when asked, and gives up far from streets', () => {
   const col = 23.722 + 5 * .0013, A = { lat: 37.9665, lon: col }, B = { lat: 37.9775, lon: col };
   assert.ok(g.route(A, B).stairs); const s = g.route({ lat: 37.967, lon: col }, { lat: 37.977, lon: col }, { avoidSteps: true }); assert.equal(s.stairs, false);
   assert.equal(g.route({ lat: 32, lon: 34.8 }, B), null);
 });
+test('isolated paths never trap a route', () => { const r = g.route(g.pt(0), { lat: 37.9706, lon: 23.7271 }); assert.ok(r && r.dist > 100); });
 test('turn directions', () => { const r = g.route({ lat: 37.967, lon: 23.7225 }, { lat: 37.9705, lon: 23.722 + 3 * .0013 }); assert.ok(r.steps.length >= 2); const e = g.route({ lat: 37.967, lon: 23.7225 }, { lat: 37.9695, lon: 23.722 + 2 * .0013 }); assert.ok(['t_left', 't_right'].includes(e.steps[1].turn)); });
 test('progress', () => { const r = g.route(g.pt(0), g.pt(30)); assert.ok(progress(r, r.pts[0]).at < 1); assert.ok(progress(r, r.pts.at(-1)).left < 1); });
 test('search ignores accents and case', () => { const p = JSON.parse(zlib.gunzipSync(fs.readFileSync(dir + '/pois.json.gz'))); assert.equal(search(p, 'φαρμακειο')[0][1], 'Test Pharmacy'); assert.equal(search(p, 'test cafe')[0][2], 'cafe'); assert.ok(search(p, '', 'pharmacy').length === 1); });

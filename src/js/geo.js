@@ -16,6 +16,11 @@ export class Graph {
     for (let i = 0; i < n; i++) this.off[i + 1] += this.off[i];
     const p = this.off.slice(); this.adj = new Int32Array(e * 2);
     for (let i = 0; i < e; i++) { this.adj[p[this.a[i]]++] = i; this.adj[p[this.b[i]]++] = i; }
+    // Snap only to the main connected network, never to an isolated indoor or courtyard path.
+    const u = Int32Array.from({ length: n }, (_, i) => i), find = x => { while (u[x] !== x) x = u[x] = u[u[x]]; return x; };
+    for (let i = 0; i < e; i++) u[find(this.a[i])] = find(this.b[i]);
+    const size = new Int32Array(n); let main = 0; for (let i = 0; i < n; i++) { const r = find(i); if (++size[r] > size[main]) main = r; }
+    this.main = new Uint8Array(e); for (let i = 0; i < e; i++) this.main[i] = find(this.a[i]) === main ? 1 : 0;
   }
   pt(i) { return { lat: this.nodes[i * 2] / 1e6, lon: this.nodes[i * 2 + 1] / 1e6 }; }
   line(e) {
@@ -28,6 +33,7 @@ export class Graph {
     const k = Math.cos(p.lat * rad) * R / 1e6, m = R / 1e6, px = p.lon * 1e6, py = p.lat * 1e6;
     let best = max * max, hit = null; const N = this.nodes, Sh = this.shapes;
     for (let e = 0; e < this.e; e++) {
+      if (!this.main[e]) continue;
       const a = this.a[e] * 2, b = this.b[e] * 2, end = e + 1 < this.e ? this.shp[e + 1] : this.sn, reach = this.len[e] / 10 + max;
       let ax = (N[a + 1] - px) * k, ay = (N[a] - py) * m;
       if (Math.abs(ax) > reach || Math.abs(ay) > reach) continue;
@@ -111,7 +117,7 @@ export function search(pois, q, cat, near, max = 40) {
   const f = fold(q.trim()), r = [];
   for (const p of pois) {
     if (cat && p[2] !== cat) continue; let s = 0;
-    if (f) { p.f ??= [fold(p[0]), fold(p[1])]; const i = Math.min(...p.f.map(x => { const j = x.indexOf(f); return j < 0 ? 99 : j === 0 ? 0 : /\s/.test(x[j - 1]) ? 1 : 2; })); if (i === 99) continue; s = i * 3e3; }
+    if (f) { p.f ??= [fold(p[0]), fold(p[1])]; const i = Math.min(...p.f.map(x => { const j = x.indexOf(f); return j < 0 ? 99 : j === 0 ? 0 : /\s/.test(x[j - 1]) ? 1 : 2; })); if (i === 99) continue; s = p.f.includes(f) ? -3e3 : i * 3e3; }
     r.push([s + (near ? dist(near, { lat: p[3], lon: p[4] }) : 0), p]);
   }
   return r.sort((a, b) => a[0] - b[0]).slice(0, max).map(x => x[1]);
