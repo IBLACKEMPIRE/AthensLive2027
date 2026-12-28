@@ -1,7 +1,7 @@
 import { build } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { chromium } from 'playwright';
 const out = 'dist', nm = 'node_modules/', args = process.argv.slice(2);
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + '/fonts', { recursive: true });
-const files = ['main', 'map', 'seed', 'about', 'ride', 'before', 'airport'].map(f => fs.readFileSync(`src/js/${f}.js`, 'utf8')).join(), names = fs.readdirSync(nm + 'lucide-static/icons').filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4)).filter(n => files.includes(`'${n}'`) || files.includes(`'${n} `));
+const files = ['main', 'map', 'seed', 'about', 'ride', 'before', 'airport', 'sync'].map(f => fs.readFileSync(`src/js/${f}.js`, 'utf8')).join(), names = fs.readdirSync(nm + 'lucide-static/icons').filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4)).filter(n => files.includes(`'${n}'`) || files.includes(`'${n} `));
 const icons = {}; for (const n of names) icons[n] = fs.readFileSync(`${nm}lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/gs, '').replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '').replace(/\s+/g, ' ').trim();
 fs.writeFileSync(nm + '.icons.json', JSON.stringify(icons));
 await build({ entryPoints: ['src/js/main.js'], bundle: true, splitting: true, format: 'esm', outdir: out, minify: true, target: ['safari15.4', 'chrome100'], legalComments: 'none', chunkNames: 'c-[hash]', logOverride: { 'empty-import-meta': 'silent' }, plugins: [{ name: 'icons', setup(b) { b.onResolve({ filter: /^virtual:icons$/ }, () => ({ path: 'icons', namespace: 'v' })); b.onLoad({ filter: /.*/, namespace: 'v' }, () => ({ contents: JSON.stringify(icons), loader: 'json' })); } }] });

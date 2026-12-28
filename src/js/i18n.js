@@ -101,6 +101,55 @@ tapZoom|Tap the page to enlarge it, for example to scan the barcode|הקישו �
 bpT|Boarding passes|כרטיסי עלייה למטוס|بطاقات الصعود|Κάρτες επιβίβασης
 hotelDocs|Hotel documents|מסמכי המלון|مستندات الفندق|Έγγραφα ξενοδοχείου
 noBp|None yet. Add them after online check-in.|עדיין אין. הוסיפו אחרי הצ׳ק־אין המקוון.|لا يوجد بعد. أضيفوها بعد تسجيل الدخول.|Δεν υπάρχουν ακόμη. Προσθέστε τις μετά το check-in.
+group|Family group|הקבוצה המשפחתית|مجموعة العائلة|Οικογενειακή ομάδα
+groupIntro|Chat, share locations and keep the same plan on every phone. Messages are encrypted, and only phones you invite can read them.|צ׳אט, מיקומים ותוכנית אחת שמתעדכנת בכל הטלפונים. ההודעות מוצפנות, ורק טלפונים שהזמנתם יכולים לקרוא אותן.|دردشة ومواقع وبرنامج واحد على كل الهواتف. الرسائل مشفرة ولا يقرؤها إلا من دعوتموه.|Συνομιλία, τοποθεσίες και κοινό πρόγραμμα σε όλα τα κινητά. Τα μηνύματα είναι κρυπτογραφημένα.
+startGroup|Start a group|פתיחת קבוצה|إنشاء مجموعة|Δημιουργία ομάδας
+joinGroup|Join a group|הצטרפות לקבוצה|انضمام إلى مجموعة|Συμμετοχή σε ομάδα
+invite|Invite the family|הזמנת בני משפחה|دعوة العائلة|Πρόσκληση
+inviteT|Send this link only to the family. Whoever has it can read the group and change the trip.|שלחו את הקישור רק למשפחה. מי שיש לו אותו יכול לקרוא את הקבוצה ולשנות את הטיול.|أرسلوا الرابط للعائلة فقط. من يملكه يمكنه قراءة المجموعة وتعديل الرحلة.|Στείλτε τον σύνδεσμο μόνο στην οικογένεια. Όποιος τον έχει διαβάζει την ομάδα και αλλάζει το ταξίδι.
+inviteIOS|On iPhone: copy the link, open Athens Live from the Home Screen, then Family, Join a group, and paste.|באייפון: העתיקו את הקישור, פתחו את אתונה לייב ממסך הבית, ואז משפחה, הצטרפות לקבוצה, והדביקו.|على iPhone: انسخوا الرابط وافتحوا التطبيق من الشاشة الرئيسية ثم العائلة، انضمام، والصقوه.|Σε iPhone: αντιγράψτε τον σύνδεσμο, ανοίξτε την εφαρμογή από την αρχική οθόνη, Οικογένεια, Συμμετοχή, επικόλληση.
+inviteMsg|Join our Athens Live family group|הצטרפו לקבוצה המשפחתית באתונה לייב|انضموا إلى مجموعتنا في Athens Live|Μπείτε στην ομάδα μας στο Athens Live
+sendInvite|Send link|שליחת קישור|إرسال الرابط|Αποστολή
+pasteLink|Invitation link|קישור ההזמנה|رابط الدعوة|Σύνδεσμος πρόσκλησης
+joinQ|Join the family group? The group’s trip will replace the trip on this phone. Your documents stay.|להצטרף לקבוצה המשפחתית? הטיול של הקבוצה יחליף את הטיול בטלפון הזה. המסמכים שלכם יישארו.|الانضمام إلى المجموعة؟ ستحل رحلة المجموعة محل الرحلة هنا. تبقى مستنداتكم.|Συμμετοχή; Το ταξίδι της ομάδας θα αντικαταστήσει αυτό. Τα έγγραφά σας μένουν.
+badKey|This isn’t a valid invitation|זו לא הזמנה תקינה|دعوة غير صالحة|Μη έγκυρη πρόσκληση
+famFileQ|Update the trip and join the family group? Expenses, ticks and activities you added stay.|לעדכן את הטיול ולהצטרף לקבוצה המשפחתית? הוצאות, סימונים ופעילויות שהוספתם יישמרו.|تحديث الرحلة والانضمام إلى مجموعة العائلة؟ تبقى المصاريف والعلامات والأنشطة التي أضفتموها.|Ενημέρωση ταξιδιού και συμμετοχή στην ομάδα; Έξοδα, σημειώσεις και δραστηριότητες μένουν.
+joinBtn|Join|הצטרפות|انضمام|Συμμετοχή
+leaveGroup|Leave the group|יציאה מהקבוצה|مغادرة المجموعة|Αποχώρηση
+leaveQ|Leave the group? The trip stays on this phone but stops updating.|לצאת מהקבוצה? הטיול יישאר בטלפון אבל יפסיק להתעדכן.|مغادرة المجموعة؟ تبقى الرحلة هنا لكنها تتوقف عن التحديث.|Αποχώρηση; Το ταξίδι μένει αλλά δεν ενημερώνεται.
+g_on|Connected|מחובר|متصل|Συνδεδεμένο
+g_wait|Waiting for internet. Everything will be sent later.|ממתין לאינטרנט. הכול יישלח אחר כך.|بانتظار الإنترنت. سيُرسل كل شيء لاحقاً.|Αναμονή για σύνδεση. Θα σταλούν αργότερα.
+g_busy|Too many messages for now. Trying again soon.|יותר מדי הודעות כרגע. ננסה שוב בקרוב.|رسائل كثيرة الآن. سنحاول قريباً.|Πολλά μηνύματα. Νέα προσπάθεια σύντομα.
+g_join|Waiting for another family phone to open the app and send the trip.|מחכים שטלפון אחר במשפחה יפתח את האפליקציה וישלח את הטיול.|بانتظار أن يفتح هاتف آخر من العائلة التطبيق ويرسل الرحلة.|Αναμονή να ανοίξει άλλο κινητό την εφαρμογή.
+openChat|Family chat|צ׳אט משפחתי|دردشة العائلة|Συνομιλία
+chat|Family chat|צ׳אט משפחתי|دردشة العائلة|Συνομιλία
+noMsgs|No messages yet. Say hello!|עדיין אין הודעות. תגידו שלום!|لا رسائل بعد. قولوا مرحباً!|Κανένα μήνυμα ακόμη.
+writeMsg|Message|הודעה|رسالة|Μήνυμα
+send|Send|שליחה|إرسال|Αποστολή
+sendLoc|Send my location to the family|שליחת המיקום שלי למשפחה|إرسال موقعي للعائلة|Αποστολή θέσης στην οικογένεια
+locSent|Location sent to the family|המיקום נשלח למשפחה|تم إرسال الموقع|Η θέση στάλθηκε
+liveLoc|Share my location while the app is open|שיתוף המיקום שלי כשהאפליקציה פתוחה|مشاركة موقعي أثناء فتح التطبيق|Κοινή χρήση θέσης όσο είναι ανοιχτή η εφαρμογή
+liveNote|Phones stop location when the app is closed, so ask everyone to open it when you need to find each other.|הטלפון מפסיק לשתף כשהאפליקציה סגורה, לכן בקשו מכולם לפתוח אותה כשצריך למצוא זה את זה.|يتوقف الموقع عند إغلاق التطبيق، فاطلبوا من الجميع فتحه عند الحاجة.|Η θέση σταματά όταν κλείνει η εφαρμογή.
+alerts|Turn on alerts|הפעלת התראות|تفعيل التنبيهات|Ενεργοποίηση ειδοποιήσεων
+alertsNote|Alerts arrive while the app is open or was used recently. For something urgent, call.|התראות מגיעות כשהאפליקציה פתוחה או הייתה בשימוש לאחרונה. בדבר דחוף, התקשרו.|تصل التنبيهات عندما يكون التطبيق مفتوحاً أو استُخدم مؤخراً. للأمور العاجلة اتصلوا.|Οι ειδοποιήσεις έρχονται όσο η εφαρμογή είναι ανοιχτή. Για επείγοντα, τηλεφωνήστε.
+q_here|We’re here|הגענו|وصلنا|Φτάσαμε
+q_where|Where are you?|איפה אתם?|أين أنتم؟|Πού είστε;
+q_wait|Wait for us|חכו לנו|انتظرونا|Περιμένετέ μας
+q_ok|OK|בסדר|حسناً|Εντάξει
+q_help|I need help|צריכים עזרה|أحتاج مساعدة|Χρειάζομαι βοήθεια
+sending|sending|נשלח|يُرسل|αποστολή
+tripUpd|The trip was updated by the family|הטיול עודכן על ידי המשפחה|حدّثت العائلة الرحلة|Το ταξίδι ενημερώθηκε
+inApp|The family group works in the installed app: iblackempire.github.io/AthensLive2027|הקבוצה המשפחתית פועלת באפליקציה המותקנת: iblackempire.github.io/AthensLive2027|تعمل مجموعة العائلة في التطبيق المثبت: iblackempire.github.io/AthensLive2027|Η ομάδα λειτουργεί στην εγκατεστημένη εφαρμογή: iblackempire.github.io/AthensLive2027
+getApp|Get the app|הורדת האפליקציה|تنزيل التطبيق|Λήψη εφαρμογής
+getAppS|Installs like any app, opens without internet, and updates itself.|מותקנת כמו כל אפליקציה, נפתחת בלי אינטרנט ומתעדכנת לבד.|يُثبت كأي تطبيق ويفتح بلا إنترنت ويتحدث تلقائياً.|Εγκαθίσταται σαν εφαρμογή, ανοίγει χωρίς σύνδεση και ενημερώνεται μόνη της.
+appIs|Installed on this phone|מותקנת בטלפון הזה|مثبت على هذا الهاتف|Εγκατεστημένη
+shareApp|Share the app|שיתוף האפליקציה|مشاركة التطبيق|Κοινή χρήση εφαρμογής
+i1|Open the link in Safari|פתחו את הקישור בספארי|افتحوا الرابط في Safari|Ανοίξτε τον σύνδεσμο στο Safari
+i2|Tap the Share button, then Add to Home Screen|הקישו על כפתור השיתוף, ואז ”הוסף למסך הבית”|اضغطوا زر المشاركة ثم إضافة إلى الشاشة الرئيسية|Κοινή χρήση, μετά Προσθήκη στην οθόνη Αφετηρίας
+i3|Open Athens Live from the Home Screen from now on|מעכשיו פותחים את אתונה לייב ממסך הבית|افتحوا التطبيق من الشاشة الرئيسية من الآن|Ανοίγετε πλέον από την αρχική οθόνη
+a1|Open the link in Chrome|פתחו את הקישור בכרום|افتحوا الرابط في Chrome|Ανοίξτε τον σύνδεσμο στο Chrome
+a2|Tap Install, or the ⋮ menu and Install app|הקישו על התקנה, או על תפריט ⋮ ואז ”התקנת האפליקציה”|اضغطوا تثبيت، أو قائمة ⋮ ثم تثبيت التطبيق|Εγκατάσταση, ή μενού ⋮ και Εγκατάσταση εφαρμογής
+a3|Athens Live appears with your other apps|אתונה לייב תופיע בין שאר האפליקציות|سيظهر التطبيق مع باقي تطبيقاتكم|Εμφανίζεται με τις άλλες εφαρμογές
 bigMap|Big map|מפה גדולה|خريطة كبيرة|Μεγάλος χάρτης
 dayMapNeed|Download the map once, on Wi-Fi, to see the route here.|כדי לראות כאן את המסלול, הורידו את המפה פעם אחת ברשת אלחוטית.|لعرض المسار هنا، نزّلوا الخريطة مرة واحدة عبر Wi‑Fi.|Κατεβάστε τον χάρτη μία φορά με Wi‑Fi για να δείτε τη διαδρομή.
 getMap|Download the map|הורדת המפה|تنزيل الخريطة|Λήψη χάρτη
@@ -287,7 +336,7 @@ receive|Add a location you received|הוספת מיקום שקיבלתם|إضا�
 scan|Scan QR|סריקת ברקוד|مسح QR|Σάρωση QR
 paste|Paste the message|הדבקת ההודעה|لصق الرسالة|Επικόλληση μηνύματος
 badLoc|No location found in that text|לא נמצא מיקום בטקסט|لم يُعثر على موقع في النص|Δεν βρέθηκε τοποθεσία
-familyNote|This shows the last location someone sent. It doesn’t follow anyone. For live tracking, use Live Location in WhatsApp.|מוצג המיקום האחרון שנשלח. האפליקציה לא עוקבת אחרי אף אחד. למעקב חי השתמשו במיקום חי בוואטסאפ.|يظهر هنا آخر موقع أرسله الشخص. التطبيق لا يتتبع أحداً. للتتبع المباشر استخدموا الموقع المباشر في واتساب.|Εμφανίζεται η τελευταία θέση που στάλθηκε, όχι ζωντανή. Για ζωντανή θέση, χρησιμοποιήστε το WhatsApp.
+familyNote|This shows the last location someone sent. For tracking while the app is closed, use Live Location in WhatsApp.|מוצג המיקום האחרון שנשלח. למעקב גם כשהאפליקציה סגורה השתמשו במיקום חי בוואטסאפ.|يظهر هنا آخر موقع أرسله الشخص. للتتبع عند إغلاق التطبيق استخدموا الموقع المباشر في واتساب.|Εμφανίζεται η τελευταία θέση που στάλθηκε, όχι ζωντανή. Για ζωντανή θέση, χρησιμοποιήστε το WhatsApp.
 noLoc|No location received|לא התקבל מיקום|لم يُستلم موقع|Καμία θέση
 ago|{t} ago|לפני {t}|قبل {t}|πριν {t}
 old|may be out of date|ייתכן שאינו מעודכן|قد يكون قديماً|ίσως παλιό

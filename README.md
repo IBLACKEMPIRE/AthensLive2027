@@ -34,6 +34,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Airport to hotel: cheapest sensible way, steps, comparison for the whole group | Offline |
 | Walking time, distance and when to leave before each stop in the plan | Offline after the map download |
 | Before you fly: tickets, tables, check-in, with links and ticks | Links need internet |
+| Family group: chat, locations, one shared trip on all phones | Needs internet; works offline and sends later. Encrypted on the phone (AES-256-GCM), passed on by ntfy.sh, which keeps the encrypted text about 12 hours. The key is only in the invitation link or the private family file |
 | Place videos | Streamed from YouTube on tap; needs internet |
 | Appearance | Bright holiday look, night look, or same as phone |
 | Budget in EUR and ILS, shared costs, who owes what | Works offline. The rate is typed in or fetched on request |
@@ -78,7 +79,7 @@ Real map pack: `python tools/build_map.py athens.osm.pbf mapout`, then `npm run 
 
 ### Test report, 28 December 2026
 
-21 data and routing tests and 25 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
+22 data and routing tests and 26 browser tests pass in Chromium at phone size. They cover airplane-mode cold start, an interrupted map download that resumes, offline map, search, routing, rerouting, PDF viewing, encrypted export and import, blocked location, all screens in four languages, and landscape.
 
 The real map pack (33 MB, 174,981 junctions, 34,743 places) is checked on every publish. The result, including walking routes between the listed places, is in `/map-check.txt` on the site and in the workflow summary; a problem there does not stop publishing. The browser tests use a synthetic street grid.
 

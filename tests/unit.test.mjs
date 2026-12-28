@@ -87,3 +87,11 @@ test('walking rows: when to leave, and none after a taxi', async () => {
   const l = [{ id: '1', time: '10:00', icon: 'x', place: 'a' }, { id: '2', time: '12:00', icon: 'car-taxi-front' }, { id: '3', time: '12:30', icon: 'x', place: 'b' }, { id: '4', time: '19:30', icon: 'luggage' }], s = dayStops(l, hotel, i => at[i]), m = hops(l, s, dayLegs(s, null));
   assert.deepEqual(Object.keys(m).sort(), ['1', '4']); const [h, x] = m['1'].leave.split(':').map(Number), w = 600 - h * 60 - x; assert.ok(w >= m['1'].mins + 5 && w < m['1'].mins + 10); assert.equal(m['4'].to.hotel, true);
 });
+test('group: sealed messages, newest change wins, bad data ignored', async () => {
+  const { open, newKey, isKey, changes, merge, flat } = await import('../src/js/sync.js'), { defaults } = await import('../src/js/seed.js'), k = newKey(), a = await open(k), b = await open(k), x = await open(newKey()); assert.ok(isKey(k)); assert.notEqual(a.topic, x.topic);
+  const m = { id: 'abc', text: 'שלום '.repeat(20), n: Array.from({ length: 900 }, () => Math.random()) }, parts = await a.seal(m); assert.ok(parts.length > 1 && parts.every(p => p.length < 4096)); const raw = parts.map(p => p.split('.')[3]).join(''); assert.deepEqual(await b.unseal(raw), m); await assert.rejects(x.unseal(raw)); await assert.rejects(b.unseal('A' + raw.slice(1, -9) + 'AAAAAAAAA'));
+  const s1 = defaults(), s2 = structuredClone(s1), f1 = { base: flat(s1), t: {} }, f2 = { base: flat(s2), t: {} }, id = s1.plan[0].id, now = Date.now(); assert.equal(changes(s1, f1, now).length, 0);
+  s1.plan[0].done = true; const o1 = changes(s1, f1, now); assert.equal(o1.length, 1); assert.equal(merge(s2, f2, o1), 1); assert.equal(s2.plan.find(p => p.id === id).done, true); assert.equal(changes(s2, f2, now + 1).length, 0);
+  assert.equal(merge(s2, f2, [[`plan/${id}`, now - 5, { ...s1.plan[0], done: false }]]), 0); s2.plan = s2.plan.filter(p => p.id !== id); assert.equal(merge(s1, f1, changes(s2, f2, now + 9)), 1); assert.ok(!s1.plan.some(p => p.id === id));
+  assert.equal(merge(s1, f1, [['me/x', now + 20, 'z'], ['plan/<b>', now + 20, {}], ['plan/ok', now + 20, { id: 'other' }], ['o/hotel', now + 20, null], ['plan/far', now + 9e9, { id: 'far' }]]), 0);
+});
