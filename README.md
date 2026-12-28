@@ -34,7 +34,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Airport to hotel: cheapest sensible way, steps, comparison for the whole group | Offline |
 | Walking time, distance and when to leave before each stop in the plan | Offline after the map download |
 | Before you fly: tickets, tables, check-in, with links and ticks | Links need internet |
-| Family group: chat, locations, one shared trip on all phones | Needs internet; works offline and sends later. Encrypted on the phone (AES-256-GCM), passed on by ntfy.sh, which keeps the encrypted text about 12 hours. The key is only in the invitation link or the private family file |
+| Family group: chat, locations, one shared trip on all phones | Needs internet; works offline and sends later. Encrypted on the phone (AES-256-GCM), kept and passed on by four public Nostr relays. The key is only in the invitation link or the private family file |
 | Place videos | Streamed from YouTube on tap; needs internet |
 | Appearance | Bright holiday look, night look, or same as phone |
 | Budget in EUR and ILS, shared costs, who owes what | Works offline. The rate is typed in or fetched on request |

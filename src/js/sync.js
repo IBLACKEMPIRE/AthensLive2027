@@ -1,8 +1,11 @@
 // Family group: chat, locations and trip changes between phones. Everything is encrypted on the phone (AES-256-GCM).
-// A public relay (ntfy.sh) passes the encrypted text on and keeps it for about 12 hours. It never gets the key.
+// Public Nostr relays (NIP-01, app data kind 30078 of NIP-78) keep and pass on the encrypted text. They never get the key.
+// Every message goes to all relays, so the group keeps working when one of them is down.
+import { schnorr } from '@noble/curves/secp256k1.js';
 import * as db from './store.js'; import { S, migrate } from './store.js';
-const relay = () => globalThis.__relay || 'https://ntfy.sh', enc = new TextEncoder(), dec = new TextDecoder(), PART = 3800, MAX = 40;
+const RELAYS = ['wss://relay.damus.io', 'wss://relay.primal.net', 'wss://relay.ditto.pub', 'wss://nos.lol'], KIND = 30078, KEEP = 14 * 86400, enc = new TextEncoder(), dec = new TextDecoder(), PART = 12000, MAX = 40;
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const hex = u => [...u].map(x => x.toString(16).padStart(2, '0')).join('');
 const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const rnd = n => b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[-_]/g, 'x');
 const squeeze = async (u, S_) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S_('gzip'))).arrayBuffer());
@@ -10,8 +13,10 @@ export const newKey = () => b64(crypto.getRandomValues(new Uint8Array(32)));
 export const isKey = k => /^[\w-]{43}$/.test(k || '');
 export async function open(key) {
   const raw = enc.encode(key), h = async p => new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array([...enc.encode(p), ...raw])));
-  const topic = 'al' + [...(await h('topic:'))].slice(0, 20).map(x => x.toString(16).padStart(2, '0')).join(''), k = await crypto.subtle.importKey('raw', await h('key:'), 'AES-GCM', false, ['encrypt', 'decrypt']);
-  return { topic,
+  const sk = await h('sign:'), pk = hex(schnorr.getPublicKey(sk)), k = await crypto.subtle.importKey('raw', await h('key:'), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  return { pk,
+    /** A signed relay event. tag names the slot: a newer event with the same tag replaces the older one. */
+    async event(content, tag, at = Math.floor(Date.now() / 1000)) { const e = { pubkey: pk, created_at: at, kind: KIND, tags: [['d', tag], ['expiration', String(at + KEEP)]], content }, id = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])))); return { id: hex(id), ...e, sig: hex(schnorr.sign(id, sk)) }; },
     async seal(o) { const iv = crypto.getRandomValues(new Uint8Array(12)), z = await squeeze(enc.encode(JSON.stringify(o)), CompressionStream), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, z)), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); const s = b64(u), n = Math.ceil(s.length / PART); if (n > MAX) throw new Error('tooBig'); return Array.from({ length: n }, (_, i) => `${o.id}.${i}.${n}.${s.slice(i * PART, (i + 1) * PART)}`); },
     async unseal(s) { const u = un64(s), z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, k, u.slice(12)); return JSON.parse(dec.decode(await squeeze(new Uint8Array(z), DecompressionStream))); } };
 }
@@ -37,37 +42,44 @@ export function merge(s, f, ops) {
 }
 
 // ---- the live group on this phone
-export let F = null; let box = null, es = null, on = {}, parts = new Map(), flushing = false, timer = null, answers = new Set(), hidAt = 0; export let state = 'off';
+export let F = null; let box = null, socks = [], on = {}, parts = new Map(), flushing = false, timer = null, answers = new Set(), hidAt = 0; export let state = 'off';
 const keep = () => db.put('kv', 'fam', structuredClone(F)), set = x => { if (state !== x) { state = x; on.state?.(); } }, now = () => (F.clock = Math.max(Date.now(), (F.clock || 0) + 1));
 const fresh = key => ({ key, dev: rnd(6), base: flat(S), t: {}, msgs: [], out: [], ids: [], last: 0, seen: 0, live: false, joining: false, hi: 0, clock: 0 });
-export async function boot(h) { on = h; F = (await db.get('kv', 'fam')) || null; if (F) await connect(); addEventListener('online', () => F && connect()); addEventListener('offline', () => F && set('wait')); document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (F && (Date.now() - hidAt > 15000 || es?.readyState !== 1)) connect(); }); }
+export async function boot(h) { on = h; F = (await db.get('kv', 'fam')) || null; if (F) await connect(); addEventListener('online', () => F && connect()); addEventListener('offline', () => F && set('wait')); document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (F && (Date.now() - hidAt > 15000 || !up())) connect(); }); }
 /** Start a group from the trip on this phone. */
-export async function create() { F = fresh(newKey()); await keep(); await connect(); }
+export async function create() { F = fresh(newKey()); await keep(); await connect(); await snap(true); }
 /** full: take the whole trip from the group. origin: the trip file both phones started from, so that later edits on this phone are sent too. */
 export async function join(key, { full = false, origin } = {}) {
   if (!isKey(key)) throw new Error('badKey'); if (F?.key === key) { if (origin) await connect(); return; }
   F = fresh(key); if (origin) F.base = flat(migrate(origin)); F.joining = full; await keep(); await connect(); if (origin) await changed(true);
 }
-export async function leave() { clearTimeout(pollT); es?.close(); es = null; F = null; box = null; clearTimeout(timer); await db.del('kv', 'fam'); set('off'); }
-let line = Promise.resolve(), pollT = null; const queue = m => { const f = F; line = line.then(() => F === f && got(m)).catch(x => console.warn('group', x.message)); return line; };
-const ready = () => { set('on'); flush(); if (F.joining || Date.now() - F.hi > 36e6) if (!(Date.now() - F.hi < 15000)) hello(); };
-/** Live stream where the network allows it, plus a plain check now and then for networks (some hotels) that block streams. */
+export async function leave() { F = null; box = null; drop(); clearTimeout(timer); await db.del('kv', 'fam'); set('off'); }
+let line = Promise.resolve(); const queue = m => { const f = F; line = line.then(() => F === f && got(m)).catch(x => console.warn('group', x.message)); return line; };
+const up = () => socks.some(s => s.ok), drop = () => { const l = socks; socks = []; for (const s of l) { clearTimeout(s.again); s.ws?.close(); } };
 async function connect() {
-  const f = F; box = await open(f.key); if (F !== f) return; es?.close(); es = null; clearTimeout(pollT); parts.clear(); if (!navigator.onLine) return set('wait');
-  poll(f); const e = es = new EventSource(`${relay()}/${box.topic}/sse?since=${since()}`); e.onopen = () => es === e && ready(); e.onmessage = m => es === e && queue(JSON.parse(m.data));
+  const f = F; box = await open(f.key); if (F !== f) return; drop(); parts.clear(); if (!navigator.onLine) return set('wait'); set('wait');
+  socks = (globalThis.__relay || RELAYS).map(url => ({ url, wait: 2000, acks: new Map() })); socks.forEach(dial);
 }
-const since = () => F.last ? Math.floor(F.last / 1000) - 120 : 'all';
-async function poll(f) {
-  if (F !== f || document.hidden || !navigator.onLine) return; clearTimeout(pollT);
-  try { const c = new AbortController(), x = setTimeout(() => c.abort(), 15000), r = await fetch(`${relay()}/${box.topic}/json?poll=1&since=${since()}`, { signal: c.signal, cache: 'no-store' }), b = r.ok ? await r.text() : ''; clearTimeout(x); if (!r.ok) throw new Error('relay ' + r.status); if (F !== f) return; for (const l of b.split('\n')) if (l.trim()) queue(JSON.parse(l)); await line; if (F === f) ready(); }
-  catch { if (F === f && es?.readyState !== 1) set('wait'); }
-  if (F === f) pollT = setTimeout(() => poll(f), es?.readyState === 1 ? 120000 : 20000);
+function dial(s) {
+  if (!socks.includes(s) || !navigator.onLine) return; let old = []; const w = s.ws = new WebSocket(s.url), retry = () => { if (s.ws !== w) return; s.ok = false; s.ws = null; for (const a of s.acks.values()) a(false); s.acks.clear(); if (!socks.includes(s)) return; if (!up()) set('wait'); s.again = setTimeout(() => dial(s), document.hidden ? 60000 : s.wait); s.wait = Math.min(60000, s.wait * 2); };
+  w.onopen = () => w.send(JSON.stringify(['REQ', 'fam', { kinds: [KIND], authors: [box.pk], limit: 500, ...(F?.last ? { since: Math.floor(F.last / 1000) - 900 } : {}) }]));
+  w.onmessage = m => {
+    let d; try { d = JSON.parse(m.data); } catch { return; } if (!socks.includes(s)) return;
+    if (d[0] === 'EVENT' && d[2]?.pubkey === box.pk) old ? old.push(d[2]) : queue(d[2]);
+    if (d[0] === 'EOSE') { const l = old || []; old = null; l.sort((a, b) => a.created_at - b.created_at).forEach(queue); s.ok = true; s.wait = 2000; line.then(() => { if (!socks.includes(s)) return; set('on'); flush(); if (F.joining && Date.now() - F.hi > 15000) hello(); }); }
+    if (d[0] === 'OK') { s.acks.get(d[1])?.(!!d[2]); s.acks.delete(d[1]); }
+    if (d[0] === 'CLOSED') w.close();
+  };
+  w.onclose = retry; w.onerror = () => w.close();
 }
+/** True once at least one relay has stored the event. */
+const publish = e => new Promise(ok => { const l = socks.filter(s => s.ok); let left = l.length; if (!left) return ok(false); const end = setTimeout(() => ok(false), 9000); for (const s of l) { s.acks.set(e.id, v => { if (v) { clearTimeout(end); ok(true); } else if (!--left) { clearTimeout(end); ok(false); } }); try { s.ws.send(JSON.stringify(['EVENT', e])); } catch { } } });
+async function snap(full, re = '') { const ops = Object.keys(F.base).filter(k => full || F.t[k]).map(k => [k, F.t[k] || 1, F.base[k] == null ? null : JSON.parse(F.base[k])]); await post({ k: 'snap', id: rnd(9), re, full: !!full, ops, msgs: F.msgs.slice(-40), locs: S.locs }); }
 async function hello() { F.hi = Date.now(); const id = rnd(9); F.hid = id; await post({ k: 'hi', id, full: !!F.joining }); }
 async function got(m) {
-  if (m.event !== 'message' || !F) return; const [, id, i, n, d] = /^(\w+)\.(\d+)\.(\d+)\.([\w-]+)$/.exec(m.message || '') || []; if (!id || F.ids.includes(id) || +n > MAX) return;
+  if (!F) return; const [, id, i, n, d] = /^(\w+)\.(\d+)\.(\d+)\.([\w-]+)$/.exec(m.content || '') || []; if (!id || F.ids.includes(id) || +n > MAX) return;
   let p = parts.get(id); if (!p) parts.set(id, p = []); p[+i] = d; if (p.filter(Boolean).length < +n) return; parts.delete(id);
-  let o; try { o = await box.unseal(p.join('')); } catch { return; } if (o.id !== id) return; F.ids.push(id); F.ids = F.ids.slice(-500); F.last = Math.max(F.last, (m.time || 0) * 1000); F.clock = Math.max(F.clock, Math.min(+o.t || 0, Date.now() + 6e4));
+  let o; try { o = await box.unseal(p.join('')); } catch { return; } if (o.id !== id) return; F.ids.push(id); F.ids = F.ids.slice(-500); F.last = Math.max(F.last, Math.min((m.created_at || 0) * 1000, Date.now())); F.clock = Math.max(F.clock, Math.min(+o.t || 0, Date.now() + 6e4));
   await take(o); await keep();
 }
 const who = x => S.members.some(m => m.id === x) ? x : '';
@@ -79,7 +91,7 @@ async function take(o) {
   if (mine) return;
   if (o.k === 'loc') { if (addLoc(o.from, o)) { await db.save(); on.change?.('loc'); } return; }
   if (o.k === 'set') { if (F.joining) return; await changed(true); if (merge(S, F, o.ops)) { await db.save(); on.change?.('set'); } return; }
-  if (o.k === 'hi') { const f = F; if (F.joining || Date.now() - o.t > 432e5) return; setTimeout(async () => { if (F !== f || answers.has(o.id)) return; await changed(true); const ops = Object.keys(F.base).filter(k => o.full || F.t[k]).map(k => [k, F.t[k] || 1, F.base[k] == null ? null : JSON.parse(F.base[k])]); await post({ k: 'snap', id: rnd(9), re: o.id, full: !!o.full, ops, msgs: F.msgs.slice(-40), locs: S.locs }); }, 600 + Math.random() * 3000); return; }
+  if (o.k === 'hi') { const f = F; if (F.joining || Date.now() - o.t > 432e5) return; setTimeout(async () => { if (F !== f || answers.has(o.id)) return; await changed(true); await snap(o.full, o.id); }, 600 + Math.random() * 3000); return; }
   if (o.k === 'snap') {
     answers.add(o.re); if (F.joining && !o.full) return; let n = 0;
     if (F.joining) { for (const l of LISTS) S[l] = []; F.base = {}; F.t = {}; F.joining = false; n = 1; } else await changed(true);
@@ -89,9 +101,10 @@ async function take(o) {
 const member = id => S.members.some(m => m.id === id);
 async function post(o) { o = { t: now(), dev: F.dev, from: S.me, ...o }; const b = await box.seal(o); F.ids.push(o.id); F.out.push({ id: o.id, b, k: o.k }); if (o.k === 'loc') F.out = F.out.filter(x => x.k !== 'loc' || x.id === o.id); await keep(); flush(); return o; }
 async function flush() {
-  if (flushing || !F?.out.length || !navigator.onLine) return; flushing = true; clearTimeout(timer); const f = F, topic = box.topic; let wait = 0;
-  try { while (F === f && F.out.length) { const x = F.out[0]; while (x.b.length) { const r = await fetch(`${relay()}/${topic}?firebase=no`, { method: 'POST', body: x.b[0] }); if (!r.ok) { wait = r.status === 429 ? 60000 : 20000; throw new Error('relay ' + r.status); } x.b.shift(); } F.out.shift(); await keep(); on.sent?.(); } if (F === f) set('on'); }
-  catch (e) { if (F === f) { set(wait === 60000 ? 'busy' : 'wait'); timer = setTimeout(flush, wait || 15000); } } finally { flushing = false; }
+  if (flushing || !F?.out.length || !up()) return; flushing = true; clearTimeout(timer); const f = F, b = box; let ok = true;
+  try { while (ok && F === f && F.out.length) { const x = F.out[0]; while (ok && x.b.length) { ok = await publish(await b.event(x.b[0], x.k === 'loc' ? `loc-${f.dev}` : x.b[0].split('.', 2).join('.'))); if (ok) x.b.shift(); } if (!ok || F !== f) break; F.out = F.out.filter(y => y !== x); await keep(); on.sent?.(); } }
+  catch (e) { ok = false; console.warn('group', e.message); } finally { flushing = false; }
+  if (F === f) { set(ok ? up() ? 'on' : 'wait' : 'busy'); if (!ok) timer = setTimeout(flush, 15000); }
 }
 let deb = null;
 /** Call after the trip was saved. Sends what changed on this phone. */
