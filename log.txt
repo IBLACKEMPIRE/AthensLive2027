@@ -1,0 +1,51 @@
+ok acropolis-night (1280, 854) CC BY-SA 4.0 149 KB
+ok acropolis (1280, 800) CC BY-SA 3.0 213 KB
+ok acropolis-b (1280, 853) CC0 229 KB
+ok acropolis-museum (1280, 960) CC BY-SA 3.0 198 KB
+ok plaka (1280, 854) CC BY 4.0 224 KB
+ok plaka-night (853, 1280) CC BY-SA 4.0 121 KB
+ok plaka-b (1280, 853) CC BY-SA 4.0 192 KB
+ok syntagma (1280, 923) CC BY-SA 3.0 140 KB
+ok syntagma-b (1280, 960) Public domain 172 KB
+ok syntagma-c (875, 1280) CC BY-SA 4.0 159 KB
+ok syntagma-d (960, 1280) CC BY-SA 4.0 194 KB
+ok ermou (1280, 853) CC BY-SA 4.0 217 KB
+ok ermou-b (1280, 853) CC BY-SA 4.0 172 KB
+ok monastiraki (1280, 853) CC BY 2.0 253 KB
+ok monastiraki-b (1280, 853) CC BY-SA 4.0 308 KB
+ok little-kook (1280, 960) CC BY-SA 4.0 263 KB
+ok little-kook-b (1280, 960) CC BY-SA 4.0 280 KB
+ok little-kook-c (1280, 853) CC BY-SA 2.0 369 KB
+ok national-garden (1280, 853) CC BY-SA 3.0 210 KB
+ok national-garden-b (1280, 719) CC BY-SA 4.0 361 KB
+ok stadium (1280, 854) CC BY 4.0 149 KB
+ok stadium-b (1280, 852) CC0 337 KB
+ok flisvos (1280, 851) CC BY-SA 3.0 218 KB
+ok flisvos-b (1280, 822) CC BY-SA 3.0 86 KB
+ok zoo (1280, 720) CC BY 2.0 347 KB
+ok zoo-b (1280, 960) CC BY 2.0 253 KB
+ok lycabettus (1280, 855) CC BY 4.0 223 KB
+ok lycabettus-b (1280, 855) CC BY 4.0 245 KB
+ok snfcc (1280, 853) CC BY-SA 2.0 235 KB
+ok snfcc-b (1280, 960) CC BY-SA 2.0 281 KB
+ok snfcc-c (1280, 853) CC BY-SA 2.0 146 KB
+ok xmas-factory (1280, 800) CC BY-SA 3.0 71 KB
+ok xmas-factory-b (1280, 853) CC BY-SA 4.0 184 KB
+ok xmas-village (960, 1280) CC0 285 KB
+ok xmas-village-b (960, 1280) CC0 338 KB
+ok xmas-square (1280, 950) CC BY-SA 4.0 217 KB
+ok xmas-star (1280, 853) Public domain 55 KB
+ok xmas-decor (1280, 853) Public domain 100 KB
+ok xmas-restaurant (1280, 800) CC BY-SA 3.0 159 KB
+ok kypseli (900, 586) CC BY-SA 3.0 44 KB
+ok airport (1280, 960) Public domain 126 KB
+ok airport-b (1280, 760) CC BY-SA 4.0 48 KB
+ok metro (1280, 853) CC0 125 KB
+ok metro-b (1280, 720) CC BY 2.0 66 KB
+ok food (1280, 960) CC BY-SA 4.0 135 KB
+ok sweets (1280, 853) CC BY 2.0 149 KB
+ok sweets-b (1280, 856) CC BY-SA 2.0 42 KB
+ok cocoa (960, 1280) CC BY-SA 4.0 37 KB
+ok cocoa-b (1280, 964) CC0 107 KB
+ok omonoia (1280, 853) CC BY 4.0 183 KB
+ok omonoia-b (1280, 853) CC BY-SA 4.0 186 KB
