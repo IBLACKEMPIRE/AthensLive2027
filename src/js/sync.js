@@ -67,10 +67,13 @@ let line = Promise.resolve(); const queue = m => { const f = F; line = line.then
 // ---- people and the manager. Each person signs what they send; the manager's signature is needed for the plan, flights, hotel, people and documents.
 const sha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))), un16 = s => Uint8Array.from(s.match(/../g) || [], x => parseInt(x, 16)), pubOf = sk => hex(schnorr.getPublicKey(un64(sk)));
 export const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '972' + d.slice(1); return d.length >= 9 && d.length <= 15 ? d : ''; };
+/** A login name: an e-mail address or a phone number. */
+export const normId = x => { const s = String(x || '').trim().toLowerCase(); return s.includes('@') ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : '' : normPhone(s); };
+export const loginOf = m => normId(m?.email?.includes('@') ? m.email : m?.phone);
 const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; export const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const newCode = () => { let s = ''; while (s.length < 10) { const b = crypto.getRandomValues(new Uint8Array(1))[0]; if (b < 248) s += ABC[b % 31]; } return s; };
 /** The address and key of a person's encrypted "door" on the relays. Slow on purpose, so that codes can't be tried in bulk. */
-export async function doorKey(phone, code) { const k = await crypto.subtle.importKey('raw', enc.encode(normCode(code)), 'PBKDF2', false, ['deriveBits']); return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('athens-live-login:' + normPhone(phone)), iterations: 600000 }, k, 256))); }
+export async function doorKey(phone, code) { const k = await crypto.subtle.importKey('raw', enc.encode(normCode(code)), 'PBKDF2', false, ['deriveBits']); return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('athens-live-login:' + normId(phone)), iterations: 600000 }, k, 256))); }
 export const managed = () => !!F?.mgr, boss = () => !F?.mgr || !!F.msk, auth = () => F?.mgr ? F.msk ? { mgr: 1, id: S.me } : { id: F.meId } : null;
 let held = [], dbox = null, mailing = false;
 const mail = (key, tag, o) => { F.mail = (F.mail || []).filter(x => x.key !== key || x.tag !== tag); F.mail.push({ key, tag, o: { id: rnd(9), t: now(), ...o } }); };
@@ -79,20 +82,20 @@ const doorFor = (id, a) => mail(a.dk, 'door', { k: 'door', key: F.key, mgr: F.mg
 async function rekey(key) { F.key = key; F.last = 0; F.ids = []; box = await open(key); for (const x of F.out) if (x.o) x.b = await seal(x.o); await keep(); }
 const seal = async o => { if (!F.mgr) return box.seal(o); const j = JSON.stringify(o); return box.seal({ id: o.id, u: F.msk ? '*' : F.meId, j, g: hex(schnorr.sign(await sha(j), un64(F.msk || F.sk))) }); };
 /** Turns phone login on. This phone becomes the manager; the old link stops working. */
-export async function manage() { await changed(true); const old = F.key; F.msk = newKey(); F.mgr = pubOf(F.msk); F.meId = S.me; F.acc = {}; F.out = []; mail(old, 'moved', { k: 'moved' }); await rekey(newKey()); await accounts(); }
+export async function manage(preset) { await changed(true); const old = F.key; F.msk = newKey(); F.mgr = pubOf(F.msk); F.meId = S.me; F.acc = {}; F.out = []; mail(old, 'moved', { k: 'moved' }); await rekey(newKey()); await accounts('', preset); }
 /** Brings the logins in line with the list of people. renew: id of a person who gets a new code. */
-export async function accounts(renew) {
+export async function accounts(renew, preset) {
   if (!F?.msk) return; let rot = false; const drop1 = id => { mail(F.acc[id].dk, 'door', { k: 'door', gone: 1 }); delete F.acc[id]; rot = true; }, made = [];
-  for (const id of Object.keys(F.acc)) { const m = S.members.find(x => x.id === id); if (!m || normPhone(m.phone) !== F.acc[id].phone || id === renew) drop1(id); }
-  for (const m of S.members) { const ph = normPhone(m.phone); if (!ph || F.acc[m.id]) { if (!F.acc[m.id]) delete m.pk; continue; } const code = newCode(), sk = newKey(); F.acc[m.id] = { phone: ph, code, sk, dk: await doorKey(ph, code) }; m.pk = pubOf(sk); made.push(m.id); }
+  for (const id of Object.keys(F.acc)) { const m = S.members.find(x => x.id === id); if (!m || loginOf(m) !== F.acc[id].phone || id === renew) drop1(id); }
+  for (const m of S.members) { const ph = loginOf(m); if (!ph || F.acc[m.id]) { if (!F.acc[m.id]) delete m.pk; continue; } const code = m.id === S.me && preset || newCode(), sk = newKey(); F.acc[m.id] = { phone: ph, code, sk, dk: await doorKey(ph, code) }; m.pk = pubOf(sk); made.push(m.id); }
   if (!rot && !made.length) return; if (rot) await rekey(newKey()); const me = F.acc[S.me]; F.dk = me?.dk || ''; for (const id in F.acc) if (rot || made.includes(id) || id === S.me) doorFor(id, F.acc[id]);
   await db.save(); await keep(); await connect(); await changed(true); await offer();
 }
 const ask1 = (url, pk) => new Promise(ok => { let w, best = null; const end = v => { clearTimeout(c); try { w.close(); } catch { } ok(v); }, c = setTimeout(() => end(best ? [best] : null), 9000); try { w = new WebSocket(url); } catch { return end(null); } w.onopen = () => w.send(JSON.stringify(['REQ', 'door', { kinds: [KIND], authors: [pk], limit: 5 }])); w.onerror = () => end(null); w.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch { return; } if (d[0] === 'EVENT' && d[2]?.pubkey === pk && (!best || d[2].created_at > best.created_at)) best = d[2]; if (d[0] === 'EOSE' || d[0] === 'CLOSED') end(best ? [best] : []); }; });
 const readDoor = async (b, e) => { const o = await b.unseal(e.content.split('.').pop()); return o.k === 'door' ? o : null; };
 export async function login(phone, code) {
-  if (!normPhone(phone) || normCode(code).length !== 10) throw new Error('badLogin'); if (!navigator.onLine) throw new Error('needNet'); const dk = await doorKey(phone, code), b = await open(dk), r = await Promise.all((globalThis.__relay || RELAYS).map(u => ask1(u, b.pk))); let o = null;
-  for (const e of r.flat().filter(Boolean)) try { const x = await readDoor(b, e); if (x && (!o || x.t > o.t)) o = x; } catch { } if (!o) throw new Error(r.some(Boolean) ? 'badLogin' : 'needNet'); if (o.gone || !isKey(o.key)) throw new Error('badLogin');
+  if (!normId(phone) || normCode(code).length !== 10) throw new Error('badLogin'); if (!navigator.onLine) throw new Error('needNet'); const dk = await doorKey(phone, code), b = await open(dk), r = await Promise.all((globalThis.__relay || RELAYS).map(u => ask1(u, b.pk))); let o = null;
+  for (const e of r.flat().filter(Boolean)) try { const x = await readDoor(b, e); if (x && (!o || x.t > o.t)) o = x; } catch { } if (!o) throw new Error(r.some(Boolean) ? 'badLogin' : 'needNet'); if (o.gone) throw new Error('goneLogin'); if (!isKey(o.key)) throw new Error('badLogin');
   F = { ...fresh(o.key), mgr: o.mgr, sk: o.sk, meId: o.me, dk, doorT: o.t, ...(o.msk ? { msk: o.msk, acc: o.acc } : {}), joining: true }; S.me = o.me; held = []; await keep(); await connect();
 }
 async function door(e) {

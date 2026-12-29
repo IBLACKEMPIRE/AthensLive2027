@@ -476,13 +476,13 @@ stCopyS|Copy it now, just in case. If the app opens without the trip, tap Paste 
 stHere|Continue in the browser instead|להמשיך בדפדפן במקום|المتابعة في المتصفح|Συνέχεια στον περιηγητή
 login|Log in|כניסה|تسجيل الدخول|Σύνδεση
 lgT|Welcome to Athens Live|ברוכים הבאים לאתונה לייב|أهلاً بكم في أثينا لايف|Καλώς ήρθατε στο Athens Live
-lgS|Log in with your phone number and the personal code you were sent.|היכנסו עם מספר הטלפון והקוד האישי שקיבלתם.|ادخلوا برقم الهاتف والرمز الشخصي الذي وصلكم.|Συνδεθείτε με το τηλέφωνό σας και τον προσωπικό κωδικό που λάβατε.
+lgS|Log in with your phone number or e-mail, and your personal code.|היכנסו עם מספר הטלפון או האימייל, והקוד האישי שלכם.|ادخلوا برقم الهاتف أو البريد الإلكتروني ورمزكم الشخصي.|Συνδεθείτε με τηλέφωνο ή e-mail και τον προσωπικό σας κωδικό.
 lgMoved|The family now logs in with a phone number and a personal code. Ask the manager for yours.|מעכשיו נכנסים עם מספר טלפון וקוד אישי. בקשו את הקוד שלכם מהמנהל.|الدخول الآن برقم الهاتف ورمز شخصي. اطلبوا رمزكم من المدير.|Η σύνδεση γίνεται πλέον με τηλέφωνο και προσωπικό κωδικό. Ζητήστε τον από τον διαχειριστή.
 code|Personal code|קוד אישי|الرمز الشخصي|Προσωπικός κωδικός
 lgGo|Log in|כניסה|دخول|Σύνδεση
 lgBusy|One moment…|רק רגע…|لحظة…|Μια στιγμή…
 lgHelp|You log in once. Lost the code? The manager can send it again.|נכנסים פעם אחת. איבדתם את הקוד? המנהל יכול לשלוח שוב.|تدخلون مرة واحدة. فقدتم الرمز؟ يمكن للمدير إرساله مجدداً.|Συνδέεστε μία φορά. Χάσατε τον κωδικό; Ο διαχειριστής τον ξαναστέλνει.
-lgSkip|Look around without logging in|להציץ בלי כניסה|تصفح دون دخول|Περιήγηση χωρίς σύνδεση
+famOnly|This is not the family’s trip file|זה לא קובץ הטיול המשפחתי|هذا ليس ملف رحلة العائلة|Αυτό δεν είναι το αρχείο ταξιδιού της οικογένειας
 lg4|Log in with your phone number and code.|היכנסו עם מספר הטלפון והקוד.|ادخلوا برقم الهاتف والرمز.|Συνδεθείτε με τηλέφωνο και κωδικό.
 badLogin|The phone number or code is wrong. Check them, or ask the manager.|מספר הטלפון או הקוד לא נכונים. בדקו שוב, או שאלו את המנהל.|رقم الهاتف أو الرمز غير صحيح. تحققوا أو اسألوا المدير.|Λάθος τηλέφωνο ή κωδικός. Ελέγξτε ή ρωτήστε τον διαχειριστή.
 users|Manage people|ניהול משתמשים|إدارة المستخدمين|Διαχείριση χρηστών
@@ -506,6 +506,14 @@ logout|Log out|התנתקות|تسجيل الخروج|Αποσύνδεση
 logoutQ|Log out? The trip is removed from this phone. You need your phone number and code to come back.|להתנתק? הטיול יימחק מהטלפון הזה. כדי לחזור צריך את מספר הטלפון והקוד.|تسجيل الخروج؟ ستُزال الرحلة من هذا الهاتف. للعودة تحتاجون إلى رقم الهاتف والرمز.|Αποσύνδεση; Το ταξίδι αφαιρείται από εδώ. Για επιστροφή χρειάζεστε τηλέφωνο και κωδικό.
 waMsg|Hi {n}, here is our family app for Athens:|היי {n}, זו האפליקציה המשפחתית שלנו לאתונה:|مرحباً {n}، هذا تطبيق عائلتنا لأثينا:|Γεια {n}, η οικογενειακή μας εφαρμογή για την Αθήνα:
 waMsg2|iPhone: open in Safari and add to the Home Screen first. Android: open in Chrome. The code is only for you.|באייפון: פותחים בספארי ומוסיפים קודם למסך הבית. באנדרואיד: פותחים בכרום. הקוד אישי, רק בשבילך.|على iPhone افتحوه في Safari وأضيفوه أولاً إلى الشاشة الرئيسية. على Android افتحوه في Chrome. الرمز شخصي.|iPhone: ανοίξτε στο Safari και προσθέστε πρώτα στην Αφετηρία. Android: στο Chrome. Ο κωδικός είναι προσωπικός.
+loginId|Phone number or e-mail|מספר טלפון או אימייל|رقم الهاتف أو البريد الإلكتروني|Τηλέφωνο ή e-mail
+email|E-mail|אימייל|البريد الإلكتروني|E-mail
+emailOpt|E-mail (to log in instead of the phone number)|אימייל (לכניסה במקום מספר טלפון)|البريد الإلكتروني (للدخول بدل رقم الهاتف)|E-mail (για σύνδεση αντί για τηλέφωνο)
+adminQ|Start as the manager? The trip and documents, with passport numbers, are encrypted and shared with the people you add.|להתחיל כמנהל? הטיול והמסמכים, כולל מספרי דרכון, מוצפנים ומשותפים עם מי שתוסיפו.|البدء كمدير؟ الرحلة والمستندات، بما فيها أرقام الجوازات، تُشفّر وتُشارك مع من تضيفونهم.|Έναρξη ως διαχειριστής; Το ταξίδι και τα έγγραφα, με αριθμούς διαβατηρίων, κρυπτογραφούνται και μοιράζονται με όσους προσθέσετε.
+adminY|Start|להתחיל|بدء|Έναρξη
+adminDocs|Saving the documents…|שומרים את המסמכים…|جارٍ حفظ المستندات…|Αποθήκευση εγγράφων…
+adminOk|You are the manager. Now add people.|אתם המנהל. עכשיו מוסיפים אנשים.|أنتم المدير. أضيفوا الأشخاص الآن.|Είστε ο διαχειριστής. Προσθέστε άτομα.
+adminOld|This file’s password was replaced. Log in with your new one.|הסיסמה שבקובץ הוחלפה. היכנסו עם הסיסמה החדשה.|تم تغيير كلمة المرور في هذا الملف. ادخلوا بالجديدة.|Ο κωδικός του αρχείου άλλαξε. Συνδεθείτε με τον νέο.
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
