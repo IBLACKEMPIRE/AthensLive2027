@@ -482,7 +482,7 @@ code|Personal code|קוד אישי|الرمز الشخصي|Προσωπικός 
 lgGo|Log in|כניסה|دخول|Σύνδεση
 lgBusy|One moment…|רק רגע…|لحظة…|Μια στιγμή…
 lgHelp|You log in once. Lost the code? The manager can send it again.|נכנסים פעם אחת. איבדתם את הקוד? המנהל יכול לשלוח שוב.|تدخلون مرة واحدة. فقدتم الرمز؟ يمكن للمدير إرساله مجدداً.|Συνδέεστε μία φορά. Χάσατε τον κωδικό; Ο διαχειριστής τον ξαναστέλνει.
-famOnly|This is not the family’s trip file|זה לא קובץ הטיול המשפחתי|هذا ليس ملف رحلة العائلة|Αυτό δεν είναι το αρχείο ταξιδιού της οικογένειας
+famOnly|This file no longer opens the app. Log in with your phone number and personal code.|הקובץ הזה כבר לא פותח את האפליקציה. היכנסו עם מספר הטלפון והקוד האישי.|هذا الملف لم يعد يفتح التطبيق. ادخلوا برقم الهاتف والرمز الشخصي.|Αυτό το αρχείο δεν ανοίγει πλέον την εφαρμογή. Συνδεθείτε με τηλέφωνο και κωδικό.
 lg4|Log in with your phone number and code.|היכנסו עם מספר הטלפון והקוד.|ادخلوا برقم الهاتف والرمز.|Συνδεθείτε με τηλέφωνο και κωδικό.
 badLogin|The phone number or code is wrong. Check them, or ask the manager.|מספר הטלפון או הקוד לא נכונים. בדקו שוב, או שאלו את המנהל.|رقم الهاتف أو الرمز غير صحيح. تحققوا أو اسألوا المدير.|Λάθος τηλέφωνο ή κωδικός. Ελέγξτε ή ρωτήστε τον διαχειριστή.
 users|Manage people|ניהול משתמשים|إدارة المستخدمين|Διαχείριση χρηστών
@@ -532,6 +532,8 @@ muNote|Real recordings, free to use. The first time, each one is downloaded (abo
 muBig|The song is over 25 MB|השיר גדול מ־25 מ״ב|الأغنية أكبر من 25 م.ب|Το τραγούδι ξεπερνά τα 25 MB
 muFail|The music did not download. The film is made without it.|המוזיקה לא ירדה. הסרטון ייווצר בלעדיה.|لم تُنزَّل الموسيقى. سيُنشأ الفيلم بدونها.|Η μουσική δεν κατέβηκε. Η ταινία θα γίνει χωρίς αυτήν.
 muCut|shortened|מקוצר|مختصر|συντομευμένο
+loggedAs|Logged in as|מחוברים בתור|مسجل الدخول باسم|Σύνδεση ως
+switchU|Switch user|החלפת משתמש|تبديل المستخدم|Αλλαγή χρήστη
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
