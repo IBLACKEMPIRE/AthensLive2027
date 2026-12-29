@@ -2,7 +2,7 @@
 import { t, L, lang, locale } from './i18n.js';
 import * as db from './store.js'; import { S } from './store.js';
 import * as fam from './sync.js'; import * as media from './media.js'; import * as vault from './vault.js';
-import { DATES, DAYS, TRIP } from './seed.js';
+import { DATES, DAYS, TRIP } from './seed.js'; import * as tunes from './tunes.js';
 let X, Q = [], busy = false, again = null, step = null, adding = null; const urls = new Map(), dead = new Set(), pulling = new Map();
 const F = (id, k) => `ph/${k}/${id}`, item = id => S.photos.find(p => p.id === id) || Q.find(p => p.id === id), keepQ = () => db.put('kv', 'album', structuredClone(Q));
 export const list = () => { const s = new Set(S.photos.map(p => p.id)); return [...S.photos, ...Q.filter(q => !s.has(q.id))].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)); };
@@ -91,11 +91,21 @@ export function open(id) {
 async function remove(p) { Q = Q.filter(q => q.id !== p.id); S.photos = S.photos.filter(x => x.id !== p.id); await keepQ(); await db.save(); fam.changed(); for (const k of 'tf') await db.del('files', F(p.id, k)); const u = urls.get(p.id); if (u) { urls.delete(p.id); setTimeout(() => URL.revokeObjectURL(u), 2000); } if (p.tp) vault.erase([...p.tp, ...(p.fp || [])], p.k).catch(() => { }); }
 
 // ---- slideshow
-export async function slides() {
-  const l = list(); if (!l.length) return; const d = stage('show'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; d.innerHTML = `<div class="ly"></div><div class="tb"><button class="ib" data-q="x" aria-label="${t('close')}">${X.ic('x')}</button><p></p><button class="ib" data-q="snd" aria-pressed="true" aria-label="${t('music')}">${X.ic('music')}</button><button class="ib" data-q="pp" aria-label="${t('pause')}">${X.ic('pause')}</button></div><i class="br"><b></b></i>`;
+/** Choose the music, with a short listen first. go(id, player) runs straight from the tap. */
+async function pickMusic(title, yes, go) {
+  let id = (await db.get('kv', 'music')) || 'gymnopedie', own = await db.get('kv', 'musicOwn'), pl = null, on = ''; const row = (k, n, s, play = true) => `<div class="li mu"><label class="ck"><input type="radio" name="mu" value="${k}" ${k === id ? 'checked' : ''}><span><b>${X.h(n)}</b>${s ? `<small dir="auto">${X.h(s)}</small>` : ''}</span></label>${play ? `<button type="button" class="ib" data-pl="${k}" aria-label="${t('listen')}: ${X.h(n)}">${X.ic('play')}</button>` : ''}</div>`;
+  const body = () => tunes.TUNES.map(([k, n]) => row(k, L(n), tunes.info(k).author)).join('') + row('box', t('muBox'), '') + (own ? row('own', own, t('muMine')) : '') + row('none', t('muNone'), '', false), d = X.sheet(title, `<div class="mus">${body()}</div><label class="btn ghost addp wide">${X.ic('music')}<span>${t('muOwn')}</span><input type="file" accept="audio/*,.mp3,.m4a,.wav,.aac"></label><p class="note">${t('muNote')}</p>`, `<button type="button" class="btn" data-ok>${yes}</button>`); d.classList.add('tall');
+  if (!d.querySelector('input:checked')) d.querySelector('input[type=radio]').checked = true; const hush = () => { pl?.stop(); pl = null; on = ''; d.querySelectorAll('[data-pl]').forEach(b => { b.innerHTML = X.ic('play'); }); };
+  d.addEventListener('close', hush); d.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; const k = b.dataset.pl, was = on; hush(); if (was === k) return; on = k; b.innerHTML = X.ic('pause'); d.querySelector(`input[value="${k}"]`).checked = true; pl = tunes.player(); pl.start(k).catch(x => { if (on === k) hush(); X.toast(msg(x)); }); });
+  d.querySelector('input[type=file]').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 25e6) return X.toast(t('muBig')); hush(); try { await db.put('files', 'mu/own', new Blob([await f.arrayBuffer()], { type: f.type })); await tunes.samples('own', 44100); own = f.name.replace(/\.\w+$/, '').slice(0, 60); await db.put('kv', 'musicOwn', own); id = 'own'; d.querySelector('.mus').innerHTML = body(); } catch { own = null; await db.del('files', 'mu/own'); await db.del('kv', 'musicOwn'); X.toast(t('alFormat')); } };
+  d.querySelector('[data-ok]').onclick = () => { const k = d.querySelector('input[name=mu]:checked')?.value || 'none'; hush(); db.put('kv', 'music', k); d.close(); go(k); };
+}
+export const slides = () => list().length ? pickMusic(t('slides'), t('startS'), show) : null;
+async function show(mu) {
+  const l = list(); const au = tunes.player(); au.start(mu).catch(e => X.toast(msg(e))); const d = stage('show'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; d.innerHTML = `<div class="ly"></div><div class="tb"><button class="ib" data-q="x" aria-label="${t('close')}">${X.ic('x')}</button><p></p><button class="ib" data-q="snd" aria-pressed="true" aria-label="${t('music')}">${X.ic('music')}</button><button class="ib" data-q="pp" aria-label="${t('pause')}">${X.ic('pause')}</button></div><i class="br"><b></b></i>`;
   const ly = d.querySelector('.ly'), seq = []; let day = ''; for (const p of l) { if (dayOf(p) !== day) seq.push({ day: day = dayOf(p) }); seq.push({ p }); }
-  let i = -1, timer = null, paused = false, lock = null, au = null, open = true, made = []; try { lock = await navigator.wakeLock?.request('screen'); } catch { }
-  const { player } = await import('./music.js'); if (!d.open) return lock?.release(); au = player(); au.on(); d.requestFullscreen?.().catch(() => { });
+  let i = -1, timer = null, paused = false, lock = null, open = true, made = []; try { lock = await navigator.wakeLock?.request('screen'); } catch { }
+  if (!d.open) { au.stop(); return lock?.release(); } d.requestFullscreen?.().catch(() => { });
   const next = async () => {
     clearTimeout(timer); if (!open) return; i = (i + 1) % seq.length; const s = seq[i], my = i; d.querySelector('.br b').style.width = `${(i + 1) / seq.length * 100}%`; let e, ms = 4300;
     if (s.day) { const n = DATES.indexOf(s.day); e = document.createElement('div'); e.className = 'dcard'; e.innerHTML = `<b>${Number(s.day.slice(8))}</b><h2>${n >= 0 ? X.h(L(DAYS[s.day][1])) : ''}</h2><p>${X.full(s.day)}</p>`; ms = 2500; }
@@ -140,9 +150,9 @@ export const pickSome = (l, n) => l.length <= n ? l : Array.from({ length: n }, 
 export async function movie() {
   const l = list(); if (!l.length) return; let n = 40; if (l.length > 40) { const v = await X.pickOne(t('movie'), t('movieLen'), [['40', t('movieS')], ['150', t('movieL')]]); if (!v) return; n = +v; }
   const pick = pickSome(l, n);
-  return ready(t('movie'), t('movieWait'), async (up, stop) => { const { film } = await import('./movie.js'), g = await gather(pick, (p, s) => up(p * .25, s), stop); if (!g) return; await document.fonts?.load('700 60px Rubik', 'א').catch(() => { });
+  return pickMusic(t('movie'), t('movie'), mu => ready(t('movie'), t('movieWait'), async (up, stop) => { const { film } = await import('./movie.js'), g = await gather(pick, (p, s) => up(p * .25, s), stop); if (!g) return; await document.fonts?.load('700 60px Rubik', 'א').catch(() => { });
     const seq = []; let d = ''; for (const { p, b } of g.out) { if (dayOf(p) !== d) { d = dayOf(p); const k = DATES.indexOf(d); seq.push({ card: [String(Number(d.slice(8))), k >= 0 ? L(DAYS[d][1]) : '', X.full(d)] }); } seq.push({ p, b, th: await blobOf(p, 't').catch(() => null) }); }
-    const r = await film({ title: t('alTitle'), sub: `${X.full(l[0].at.slice(0, 10))} – ${X.full(l.at(-1).at.slice(0, 10))}`, end: t('theEnd'), seq, rtl: document.documentElement.dir === 'rtl' }, p => up(.25 + p * .75, t('movieP', { p: Math.round(p * 100) })), stop); if (!r) return; const nm = `Athens-film.${r.ext}`; return { video: r.blob, out: [{ files: [new File([r.blob], nm, { type: r.blob.type })], name: `${nm} · ${X.mb(r.blob.size)}` }], warn: g.miss ? t('alMiss', { n: g.miss }) : '' }; });
+    const r = await film({ title: t('alTitle'), sub: `${X.full(l[0].at.slice(0, 10))} – ${X.full(l.at(-1).at.slice(0, 10))}`, end: t('theEnd'), music: await tunes.samples(mu, 48000).catch(() => { X.toast(t('muFail')); return null; }), credit: tunes.credit(mu) ? `♪ ${tunes.credit(mu)}` : '', seq, rtl: document.documentElement.dir === 'rtl' }, p => up(.25 + p * .75, t('movieP', { p: Math.round(p * 100) })), stop); if (!r) return; const nm = `Athens-film.${r.ext}`; return { video: r.blob, out: [{ files: [new File([r.blob], nm, { type: r.blob.type })], name: `${nm} · ${X.mb(r.blob.size)}` }], warn: g.miss ? t('alMiss', { n: g.miss }) : '' }; }));
 }
 
 // ---- documents that the family chose to share

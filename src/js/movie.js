@@ -1,6 +1,6 @@
 // Turns the album into one video file, on the phone. Uses the phone's own encoder (WebCodecs).
 import { Output, Mp4OutputFormat, WebMOutputFormat, BufferTarget, CanvasSource, AudioSampleSource, AudioSample, canEncodeVideo, canEncodeAudio, Input, ALL_FORMATS, BlobSource, CanvasSink, AudioBufferSink } from 'mediabunny';
-import { tune } from './music.js'; import { loadImg } from './media.js';
+import { loadImg } from './media.js';
 const W = 1280, H = 720, FPS = 25, FADE = .5, RATE = 48000, CLIP = 6;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 async function setup() {
@@ -27,9 +27,9 @@ async function clip(b, cap, rtl) {
   try { const a = await inp.getPrimaryAudioTrack(); if (a && await a.canDecode()) { snd = new Float32Array(Math.ceil(dur * RATE)); for await (const { buffer: q, timestamp: ts } of new AudioBufferSink(a).buffers(t0, t0 + dur)) { const d = q.getChannelData(0), k = q.sampleRate / RATE, o = Math.round((ts - t0) * RATE), m = Math.floor(d.length / k); for (let i = 0; i < m; i++) { const j = o + i; if (j >= 0 && j < snd.length) snd[j] = d[Math.floor(i * k)]; } } } } catch { snd = null; }
   return { dur, snd, async prep(t) { while (nx && nx.timestamp - t0 <= t) { cur = nx; put(cur); nx = (await it.next()).value; } }, draw(x) { x.drawImage(last, 0, 0); caption(x, cap, rtl); }, end() { it.return?.(); inp.dispose?.(); last.width = 0; } };
 }
-export async function film({ title, sub, end, seq, rtl }, up, stop) {
+export async function film({ title, sub, end, seq, rtl, music, credit = '' }, up, stop) {
   const o = await setup(); if (!o) throw new Error('nofilm'); const out = new Output({ format: o.ext === 'mp4' ? new Mp4OutputFormat({ fastStart: 'in-memory' }) : new WebMOutputFormat(), target: new BufferTarget() }), cv = mk(W, H), x = cv.getContext('2d', { alpha: false }), vs = new CanvasSource(cv, { codec: o.v, bitrate: 3.6e6, keyFrameInterval: 2 }); out.addVideoTrack(vs, { frameRate: FPS }); let as = null; if (o.a) { as = new AudioSampleSource({ codec: o.a, bitrate: 128000 }); out.addAudioTrack(as); } await out.start();
-  const loop = as && tune(RATE), all = [{ card: [title, sub] }, ...seq, { card: [end, ''] }]; let frame = 0, heard = 0, gain = 0, prev = null, n = 0;
+  const loop = music || new Float32Array(RATE), all = [{ card: [title, sub] }, ...seq, { card: [end, credit] }]; let frame = 0, heard = 0, gain = 0, prev = null, n = 0;
   const load = async s => { if (s.card) return card(s.card, rtl); if (s.p.v) try { return await clip(s.b, s.p.c, rtl); } catch (e) { console.warn('clip', e.message); if (!s.th) return null; return picture(await loadImg(s.th), null, n, s.p.c, rtl); } try { return picture(await loadImg(s.b), null, n, s.p.c, rtl); } catch { return null; } };
   /** Music for the frames so far, quieter while a clip has its own sound. */
   const audio = async (sc, from, last) => { const to = Math.round(frame / FPS * RATE), m = to - heard; if (!as || m <= 0) return; const d = new Float32Array(m), s0 = Math.round(from / FPS * RATE); for (let i = 0; i < m; i++) { const at = heard + i, j = at - s0, c = sc.snd && j >= 0 && j < sc.snd.length ? sc.snd[j] * Math.min(1, j / 4800, (sc.snd.length - j) / 9600) : 0; gain += ((sc.snd ? .12 : last ? .62 * (1 - i / m) : .62) - gain) / 9000; d[i] = Math.max(-1, Math.min(1, loop[at % loop.length] * gain + c * .9)); } const q = new AudioSample({ data: d, format: 'f32-planar', numberOfChannels: 1, sampleRate: RATE, timestamp: heard / RATE }); await as.add(q); q.close(); heard = to; };

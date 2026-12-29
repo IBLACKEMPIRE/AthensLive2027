@@ -517,6 +517,21 @@ adminOld|This file’s password was replaced. Log in with your new one.|הסיס
 camPhoto|Take a photo|צילום תמונה|التقاط صورة|Λήψη φωτογραφίας
 camVideo|Record a video|צילום סרטון|تصوير فيديو|Εγγραφή βίντεο
 camNote|Taken here, a photo goes straight to the album and may not be saved in the phone’s gallery.|מה שמצלמים מכאן נכנס ישר לאלבום, וייתכן שלא יישמר בגלריה של הטלפון.|ما يُصوَّر من هنا يذهب مباشرة إلى الألبوم وقد لا يُحفظ في معرض الهاتف.|Ό,τι τραβάτε εδώ πάει κατευθείαν στο άλμπουμ και ίσως δεν αποθηκευτεί στη συλλογή του κινητού.
+onNow|Online now|מחובר עכשיו|متصل الآن|Σε σύνδεση
+offNow|Not connected|לא מחובר|غير متصل|Χωρίς σύνδεση
+lastOn|Last seen {t}|נראה לאחרונה {t}|آخر ظهور {t}|Τελευταία σύνδεση {t}
+neverOn|Not seen yet|עוד לא נראה באפליקציה|لم يظهر بعد|Δεν έχει εμφανιστεί ακόμη
+onList|Online: {n}|מחוברים: {n}|متصلون: {n}|Σε σύνδεση: {n}
+onNone|Nobody else is online|אף אחד אחר לא מחובר כרגע|لا أحد آخر متصل|Κανείς άλλος σε σύνδεση
+startS|Start|התחלה|ابدأ|Έναρξη
+muBox|Music box|תיבת נגינה|صندوق موسيقى|Μουσικό κουτί
+muMine|From this phone|מהטלפון הזה|من هذا الهاتف|Από αυτό το κινητό
+muNone|No music|בלי מוזיקה|بدون موسيقى|Χωρίς μουσική
+muOwn|Choose a song from the phone|בחירת שיר מהטלפון|اختيار أغنية من الهاتف|Επιλογή τραγουδιού από το κινητό
+muNote|Real recordings, free to use. The first time, each one is downloaded (about 2 MB).|הקלטות אמיתיות שמותר להשתמש בהן. בפעם הראשונה כל יצירה יורדת מהאינטרנט (כ־2 מ״ב).|تسجيلات حقيقية مجانية الاستخدام. في المرة الأولى يُنزَّل كل منها (نحو 2 م.ب).|Αληθινές ηχογραφήσεις, ελεύθερες. Την πρώτη φορά κατεβαίνει η καθεμία (περίπου 2 MB).
+muBig|The song is over 25 MB|השיר גדול מ־25 מ״ב|الأغنية أكبر من 25 م.ب|Το τραγούδι ξεπερνά τα 25 MB
+muFail|The music did not download. The film is made without it.|המוזיקה לא ירדה. הסרטון ייווצר בלעדיה.|لم تُنزَّل الموسيقى. سيُنشأ الفيلم بدونها.|Η μουσική δεν κατέβηκε. Η ταινία θα γίνει χωρίς αυτήν.
+muCut|shortened|מקוצר|مختصر|συντομευμένο
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];

@@ -138,10 +138,12 @@ async function got(m) {
 const who = x => S.members.some(m => m.id === x) ? x : '';
 const addMsg = m => { if (!m || typeof m.text !== 'string' || F.msgs.some(x => x.id === m.id)) return false; F.msgs.push({ id: String(m.id), text: m.text.slice(0, 1000), from: String(m.from || ''), dev: String(m.dev || ''), t: +m.t || 0, ...(isFinite(m.lat) && m.lat ? { lat: +m.lat, lon: +m.lon } : {}), ...(m.sos ? { sos: 1 } : {}) }); F.msgs.sort((a, b) => a.t - b.t); F.msgs = F.msgs.slice(-300); return true; };
 const addLoc = (id, l) => { if (!who(id) || !isFinite(l?.lat) || !isFinite(l?.lon) || (S.locs[id]?.ts || 0) >= +l.ts) return false; S.locs[id] = { lat: +l.lat, lon: +l.lon, acc: +l.acc || 0, ts: +l.ts }; return true; };
+const saw = o => { F.on ||= {}; const t = Math.min(+o.t || 0, Date.now()), p = F.on[o.from]; if (p && p.t >= t) return; F.on[o.from] = { t, ...(o.off ? { off: 1 } : {}) }; on.seen?.(); };
 async function take(o, au) {
   const mine = o.dev === F.dev; if (o.k === 'moved') { if (!F.mgr) { await leave(); on.moved?.(); } return; }
+  if (o.k === 'msg' && !mine && who(o.from)) saw(o);
   if (o.k === 'msg') { if (addMsg(o) && !mine) on.msg?.(F.msgs.find(x => x.id === o.id)); return; }
-  if (mine) return;
+  if (o.from && who(o.from) && !mine && (o.k === 'on' || o.k === 'loc')) saw(o); if (mine) return; if (o.k === 'on') return;
   if (o.k === 'loc') { if (addLoc(o.from, o)) { await db.save(); on.change?.('loc'); } return; }
   if (o.k === 'set') { if (F.joining) return; await changed(true); if (merge(S, F, o.ops, au)) { await db.save(); on.change?.('set'); } return; }
   if (o.k === 'hi') { if (F.mgr) return; const f = F; if (F.joining || Date.now() - o.t > 432e5) return; setTimeout(async () => { if (F !== f || answers.has(o.id)) return; await changed(true); await snap(o.full, o.id); }, 600 + Math.random() * 3000); return; }
@@ -153,9 +155,11 @@ async function take(o, au) {
 }
 const member = id => S.members.some(m => m.id === id);
 async function post(o) { o = { t: now(), dev: F.dev, from: S.me, ...o }; const b = await seal(o); F.ids.push(o.id); F.out.push({ id: o.id, b, k: o.k, ...(F.mgr ? { o } : {}), ...(F.mgr && o.k === 'snap' ? { s: F.slot } : {}) }); if (o.k === 'loc') F.out = F.out.filter(x => x.k !== 'loc' || x.id === o.id); await keep(); flush(); return o; }
+/** Relays keep the newest event of a slot by whole seconds, so two in one second must not share a time. */
+const tags = new Map();
 async function flush() {
   if (flushing || !F?.out.length || !up()) return; flushing = true; clearTimeout(timer); const f = F, b = box; let ok = true;
-  try { while (ok && F === f && F.out.length) { const x = F.out[0]; while (ok && x.b.length) { ok = await publish(await b.event(x.b[0], x.k === 'loc' ? `loc-${f.dev}` : x.s ? `${x.s}.${x.b[0].split('.')[1]}` : x.b[0].split('.', 2).join('.'))); if (ok) x.b.shift(); } if (!ok || F !== f) break; F.out = F.out.filter(y => y !== x); await keep(); on.sent?.(); } }
+  try { while (ok && F === f && F.out.length) { const x = F.out[0]; while (ok && x.b.length) { const tag = x.k === 'loc' || x.k === 'on' ? `${x.k}-${f.dev}` : x.s ? `${x.s}.${x.b[0].split('.')[1]}` : x.b[0].split('.', 2).join('.'), at = Math.max(Math.floor(Date.now() / 1000), (tags.get(tag) || 0) + 1); tags.set(tag, at); ok = await publish(await b.event(x.b[0], tag, at)); if (ok) x.b.shift(); } if (!ok || F !== f) break; F.out = F.out.filter(y => y !== x); await keep(); on.sent?.(); } }
   catch (e) { ok = false; console.warn('group', e.message); } finally { flushing = false; }
   if (F === f) { set(ok ? up() ? 'on' : 'wait' : 'busy'); if (!ok) timer = setTimeout(flush, 15000); }
 }
@@ -167,6 +171,8 @@ export async function changed(nowPlease) {
   if (b0) ops = ops.filter(([k, , v]) => { const [l, id] = k.split('/'), old = b0[k] != null ? JSON.parse(b0[k]) : undefined; if (may(l, id, v, old, a)) return true; undone = true; if (k in b0) F.base[k] = b0[k]; else delete F.base[k]; if (k in t0) F.t[k] = t0[k]; else delete F.t[k]; if (l === 'o') { if (old !== undefined) S[id] = old; } else { const i = S[l].findIndex(x => x.id === id); if (old === undefined) S[l].splice(i, 1); else i < 0 ? S[l].push(old) : S[l][i] = old; } return false; });
   if (undone) { await db.save(); on.change?.('set'); } if (ops.length) await post({ k: 'set', id: rnd(9), ops });
 }
+/** Tells the others that this phone has the app open, or just closed it. Only the newest one is kept. */
+export async function beat(off) { if (!F || F.joining || !up() || !S.me) return; F.out = F.out.filter(x => x.k !== 'on'); await post({ k: 'on', id: rnd(9), ...(off ? { off: 1 } : {}) }); }
 export async function say(text, extra = {}) { const m = await post({ k: 'msg', id: rnd(9), text, ...extra }); addMsg(m); await keep(); }
 export async function where(p) { F.sentAt = Date.now(); F.sentPos = { lat: p.lat, lon: p.lon }; S.locs[S.me] = { lat: p.lat, lon: p.lon, acc: p.acc, ts: p.ts }; await post({ k: 'loc', id: rnd(9), lat: p.lat, lon: p.lon, acc: p.acc, ts: p.ts }); }
 export const waiting = id => F?.out.some(x => x.id === id), unread = () => F ? F.msgs.filter(m => m.t > F.seen && m.dev !== F.dev).length : 0;

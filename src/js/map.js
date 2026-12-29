@@ -44,7 +44,7 @@ export async function download(on) {
   await put('files', 'manifest', m); for (const k of await keys('files')) if (String(k).startsWith('part/')) await del('files', k);
   graph = null; pois = []; pack = m; if (map) { map.remove(); map = null; } return m;
 }
-export async function removePack() { for (const k of await keys('files')) if (!String(k).startsWith('ph/')) await del('files', k); pack = graph = null; pois = []; map?.remove(); map = null; }
+export async function removePack() { for (const k of await keys('files')) if (!/^(ph|mu)\//.test(String(k))) await del('files', k); pack = graph = null; pois = []; map?.remove(); map = null; }
 const unzip = async n => gunzipSync(new Uint8Array(await (await get('files', n)).arrayBuffer()));
 export async function loadGraph() { if (!graph && pack) { const u = await unzip('graph.bin.gz'); graph = new Graph(u.buffer.slice(u.byteOffset, u.byteOffset + u.length)); } return graph; }
 export async function loadPois() { if (!pois.length && pack) pois = JSON.parse(new TextDecoder().decode(await unzip('pois.json.gz'))); return pois; }

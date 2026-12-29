@@ -29,6 +29,17 @@ Photos (resized, converted to WebP), Wikimedia Commons:
 - Hot Chocolate - Finch 2026-03-21.jpg, Andy Li, CC0, https://commons.wikimedia.org/wiki/File:Hot_Chocolate_-_Finch_2026-03-21.jpg
 - Πλατεία Ομονοίας (Omonia Square).jpg, Unknown, CC BY 4.0, https://commons.wikimedia.org/wiki/File:%CE%A0%CE%BB%CE%B1%CF%84%CE%B5%CE%AF%CE%B1_%CE%9F%CE%BC%CE%BF%CE%BD%CE%BF%CE%AF%CE%B1%CF%82_(Omonia_Square).jpg
 
+Music (shortened, loudness evened out, converted to AAC):
+- Gymnopedie No. 1, Erik Satie; Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3
+- Canon in D Major, Johann Pachelbel; Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Canon_in_D_Major_(ISRC_USUAN1100301).mp3
+- Nocturne in E-flat major, Op. 9 No. 2, Frédéric Chopin; Frank Lévy, piano (Musopen), Public domain, https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac
+- Silent Night, Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Silent_Night_(ISRC_USUAN1100075).mp3
+- Oh Holy Night, Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Oh_Holy_Night_(ISRC_USUAN1100127).mp3
+- Jingle Bells (Calm), Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3
+- Dance of the Sugar Plum Fairy, P. I. Tchaikovsky; Kevin MacLeod (incompetech.com), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Dance_of_the_Sugar_Plum_Fairy_(ISRC_USUAN1100625).mp3
+- We Wish You a Merry Christmas, Kevin MacLeod (incompetech.com), CC BY 4.0, https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(ISRC_USUAN1100369).mp3
+- Auld Lang Syne, United States Marine Band, Public domain, https://commons.wikimedia.org/wiki/File:%22Auld_Lang_Syne%22_performed_by_the_United_States_Marine_Band.mp3
+
 ======================================================================
 @fontsource-variable/inter 6.0.1 (OFL-1.1)
 
