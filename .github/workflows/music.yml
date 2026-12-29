@@ -1,0 +1,13 @@
+name: Fetch music
+on: { push: { branches: [music-fetch] } }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: python3 tools/fetch_music.py /tmp/music 2>&1 | tee /tmp/log.txt; mkdir -p /tmp/music; cp /tmp/log.txt /tmp/music/
+      - run: |
+          cd /tmp/music && git init -q -b music-files && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Music files" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" music-files
