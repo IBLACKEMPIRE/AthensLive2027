@@ -12,6 +12,7 @@ export const DAYS = {
   '2027-01-04': ['airport', ['Time to fly home', 'חוזרים הביתה', 'العودة إلى البيت', 'Ώρα για το σπίτι']],
 };
 /** Photos that set a mood instead of showing the exact place. */
+import { fillMeals } from './meals.js';
 export const MOOD = ['xmas-village', 'xmas-park'];
 export const DATES = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'];
 
@@ -186,14 +187,14 @@ let n = 0;
 export const uid = () => Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 6);
 export function defaults() {
   const nm = (en, he, ar, el) => [en, he, ar, el];
-  return {
-    app: 'athens-live', v: 1, rev: 3, lang: '', me: '',
+  return fillMeals({
+    app: 'athens-live', v: 1, rev: 4, lang: '', me: '',
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
     plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], maxWalk: 15, expenses: [], rate: { v: null, ts: 0 }, target: null,
     meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {}, under6: 0,
-  };
+  });
 }
 
 /** Plan changes for trips already saved on a phone. Each runs once. */
@@ -217,6 +218,7 @@ export function update(o, from) {
     o.plan = o.plan.map(a => en(a) === 'Transfer to the hotel' ? { ...a, icon: 'train-front', go: 'airport', note: ['Metro with return tickets, about one hour. Tap the train for the steps.', 'מטרו עם כרטיסי הלוך־חזור, כשעה. הקישו על הרכבת לכל השלבים.', 'مترو بتذاكر ذهاب وإياب، نحو ساعة. اضغطوا على القطار للخطوات.', 'Μετρό με επιστροφή, περίπου μία ώρα. Πατήστε το τρένο για οδηγίες.'] }
       : en(a) === 'Check out and leave for the airport' || en(a) === 'Check out and go to the airport' ? { ...a, go: 'airport', note: ['Metro with the same return tickets: train from Syntagma at 06:30. Or a van booked the night before.', 'מטרו עם אותם כרטיסי הלוך־חזור: רכבת מסינטגמה ב־06:30. או ואן שהוזמן ערב קודם.', 'المترو بالتذاكر نفسها: قطار 06:30 من سينتاغما. أو فان محجوز مسبقاً.', 'Μετρό με τα ίδια εισιτήρια: 06:30 από Σύνταγμα. Ή βαν με κράτηση.'] } : a);
   }
-  o.rev = 3;
+  if (from < 4) fillMeals(o); // every meal gets a real place
+  o.rev = 4;
   return o;
 }
