@@ -10,6 +10,7 @@ def get(u):
     raise SystemExit('download failed: ' + u)
 clean = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s or ''))).strip()
 for k, t in src.items():
+    time.sleep(20)
     q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'formatversion': 2, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata', 'titles': 'File:' + t}); i = json.loads(get('https://commons.wikimedia.org/w/api.php?' + q))['query']['pages'][0]['imageinfo'][0]; m = i['extmetadata']; lic = clean(m.get('LicenseShortName', {}).get('value'))
     ok = bool(re.match(r'^(public domain|cc0|cc by \d)', lic, re.I)); print(k, '|', lic, '|', clean(m.get('Artist', {}).get('value'))[:90], '|', clean(m.get('Credit', {}).get('value'))[:120], '|', ok)
     if not ok: continue
