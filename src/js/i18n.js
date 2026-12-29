@@ -538,6 +538,53 @@ muTap|Tap play to listen|הקישו על ▶ כדי לשמוע|اضغطوا ▶ 
 muLoad|Downloading the music…|המוזיקה יורדת…|جارٍ تنزيل الموسيقى…|Λήψη μουσικής…
 muPlay|Playing now. No sound? Turn up the media volume.|מתנגן עכשיו. לא שומעים? הגבירו את עוצמת המדיה.|يُعزف الآن. لا تسمعون؟ ارفعوا صوت الوسائط.|Παίζει τώρα. Δεν ακούτε; Αυξήστε την ένταση πολυμέσων.
 muVol|No music? Turn up the media volume.|לא שומעים מוזיקה? הגבירו את עוצמת המדיה.|لا تسمعون الموسيقى؟ ارفعوا صوت الوسائط.|Δεν ακούτε μουσική; Αυξήστε την ένταση πολυμέσων.
+eat|Restaurants|מסעדות|مطاعم|Εστιατόρια
+eatCard|Hungry?|רעבים?|جائعون؟|Πεινάτε;
+eatCardS|Restaurants near you, with food, hours and recommendations|מסעדות לידכם, עם סוג האוכל, שעות והמלצות|مطاعم قريبة مع نوع الطعام والساعات والتوصيات|Εστιατόρια κοντά σας, με φαγητό, ώρες και προτάσεις
+fNearMe|Sorted by distance from where you are now.|לפי המרחק מהמקום שבו אתם נמצאים עכשיו.|مرتبة حسب المسافة من مكانكم الآن.|Με βάση το πού βρίσκεστε τώρα.
+fNearHotel|Sorted by distance from the hotel. Tap to use your own location.|לפי המרחק מהמלון. הקישו כדי לחפש לפי המיקום שלכם.|مرتبة حسب المسافة من الفندق. اضغطوا لاستخدام موقعكم.|Με βάση το ξενοδοχείο. Πατήστε για τη θέση σας.
+fNearC|Sorted by distance from the centre of Athens.|לפי המרחק ממרכז אתונה.|مرتبة حسب المسافة من وسط أثينا.|Με βάση το κέντρο της Αθήνας.
+fLocate|Find restaurants near me|מצאו מסעדות לידי|اعثر على مطاعم قربي|Εστιατόρια κοντά μου
+fAgain|Update my location|עדכון המיקום שלי|تحديث موقعي|Ενημέρωση θέσης
+fFar|You are far from Athens, so this uses the hotel.|אתם רחוקים מאתונה, לכן החיפוש לפי המלון.|أنتم بعيدون عن أثينا، لذا البحث حسب الفندق.|Είστε μακριά από την Αθήνα, οπότε μετράμε από το ξενοδοχείο.
+k_all|All|הכול|الكل|Όλα
+k_greek|Greek|יווני|يوناني|Ελληνικά
+k_souvlaki|Souvlaki and grill|סובלקי ועל האש|سوفلاكي ومشاوي|Σουβλάκι, σχάρα
+k_pizza|Pizza and pasta|פיצה ופסטה|بيتزا وباستا|Πίτσα, ζυμαρικά
+k_burger|Burgers|המבורגר|برغر|Μπέργκερ
+k_fish|Fish|דגים|سمك|Ψάρι
+k_world|World food|מטבחי עולם|مطابخ عالمية|Διεθνή
+k_veg|Vegetarian|צמחוני|نباتي|Χορτοφαγικά
+fOnlyOpen|Only places that are open now|רק מקומות שפתוחים עכשיו|الأماكن المفتوحة الآن فقط|Μόνο όσα είναι ανοιχτά τώρα
+fTop|Recommended for you now|מומלצות לכם עכשיו|موصى بها لكم الآن|Προτείνονται τώρα
+fAll|All nearby places ({n})|כל המקומות הקרובים ({n})|كل الأماكن القريبة ({n})|Όλα τα κοντινά ({n})
+fMore|Show more|הצגת עוד|عرض المزيد|Περισσότερα
+fSign|On the sign:|כתוב על השלט:|على اللافتة:|Στην πινακίδα:
+fTill|Open until {h}|פתוח עד {h}|مفتوح حتى {h}|Ανοιχτό έως {h}
+fOpen|Open now|פתוח עכשיו|مفتوح الآن|Ανοιχτό τώρα
+fFrom|Closed, opens at {h}|סגור, נפתח ב־{h}|مغلق، يفتح {h}|Κλειστό, ανοίγει {h}
+fClosed|Closed now|סגור עכשיו|مغلق الآن|Κλειστό τώρα
+fNoHours|Opening hours not known, check in the pictures link|שעות לא ידועות, בדקו בקישור התמונות|الساعات غير معروفة، تحققوا في رابط الصور|Άγνωστο ωράριο, δείτε στον σύνδεσμο φωτογραφιών
+fFood|Food:|אוכל:|الطعام:|Φαγητό:
+fQuick|Quick food|אוכל מהיר|وجبات سريعة|Γρήγορο φαγητό
+fNoFood|not listed, see the pictures and menu|לא רשום, ראו בתמונות ובתפריט|غير مذكور، انظروا الصور والقائمة|δεν αναφέρεται, δείτε φωτογραφίες και μενού
+fPics|Pictures, menu and reviews|תמונות, תפריט וביקורות|صور وقائمة وتقييمات|Φωτογραφίες, μενού, κριτικές
+fMenu|Menu|תפריט|القائمة|Μενού
+fShare|Send to the family|שליחה למשפחה|إرسال إلى العائلة|Στην οικογένεια
+fShared|Sent to the family chat|נשלח לצ׳אט המשפחתי|أُرسل إلى دردشة العائلة|Στάλθηκε στο οικογενειακό τσατ
+fGreek|Greek food|אוכל יווני|طعام يوناني|Ελληνικό φαγητό
+fSouv|Souvlaki or grill|סובלקי או על האש|سوفلاكي أو مشاوي|Σουβλάκι ή σχάρα
+fChair|Good for children|מתאים לילדים|مناسب للأطفال|Για παιδιά
+fOut|Tables outside|ישיבה בחוץ|طاولات خارجية|Έξω τραπέζια
+fVeg|Vegetarian dishes|מנות צמחוניות|أطباق نباتية|Χορτοφαγικά πιάτα
+fWheel|Wheelchair and pushchair access|נגיש לעגלה ולכיסא גלגלים|مناسب للكراسي والعربات|Πρόσβαση με καρότσι
+fTake|Takeaway|אפשר לקחת|سفري|Πακέτο
+fCard|Cards accepted|מקבלים אשראי|تقبل البطاقات|Δέχεται κάρτες
+fNone|The restaurant list did not load. Open this page once with internet.|רשימת המסעדות לא נטענה. פתחו את הדף פעם אחת עם אינטרנט.|لم تُحمَّل القائمة. افتحوا الصفحة مرة مع إنترنت.|Η λίστα δεν φορτώθηκε. Ανοίξτε τη σελίδα μία φορά με ίντερνετ.
+fEmpty|Nothing matches nearby. Try another kind of food.|אין מקום מתאים קרוב. נסו סוג אוכל אחר.|لا شيء مناسب قريب. جربوا نوعاً آخر.|Τίποτα κοντά. Δοκιμάστε άλλο είδος.
+fDishes|What to order|מה להזמין|ماذا تطلبون|Τι να παραγγείλετε
+fKids|Children often like it.|ילדים בדרך כלל אוהבים.|يحبه الأطفال عادة.|Αρέσει συνήθως στα παιδιά.
+fNote|List: OpenStreetMap, may be incomplete or out of date. Recommendations use distance, opening hours, kind of food and suitability for children, not ratings. On holidays, call first.|הרשימה מ־OpenStreetMap, וייתכן שהיא חלקית או לא מעודכנת. ההמלצות לפי מרחק, שעות, סוג אוכל והתאמה לילדים, לא לפי דירוג. בחגים התקשרו לפני שיוצאים.|القائمة من OpenStreetMap وقد تكون ناقصة أو قديمة. التوصيات حسب المسافة والساعات ونوع الطعام وملاءمته للأطفال، لا التقييمات. في الأعياد اتصلوا أولاً.|Λίστα από OpenStreetMap, ίσως ελλιπής. Οι προτάσεις βασίζονται σε απόσταση, ώρες, είδος φαγητού και καταλληλότητα για παιδιά, όχι σε βαθμολογίες. Στις γιορτές τηλεφωνήστε πρώτα.
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];

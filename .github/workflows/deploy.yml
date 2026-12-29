@@ -46,13 +46,23 @@ jobs:
       - if: steps.cache.outputs.cache-hit != 'true' && steps.old.outputs.kept != '1' && hashFiles('mapout/manifest.json') != ''
         uses: actions/cache/save@v4
         with: { path: mapout, key: "${{ steps.cache.outputs.cache-primary-key }}" }
+      - uses: actions/cache@v4
+        with: { path: athens.osm.pbf, key: osm-athens-1 }
+      - name: Restaurants from OpenStreetMap
+        continue-on-error: true
+        run: |
+          rm -f mapout/food.json
+          if [ ! -s athens.osm.pbf ]; then sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && curl -fL --retry 6 --retry-delay 20 --retry-all-errors -sS -o greece.osm.pbf https://download.geofabrik.de/europe/greece-latest.osm.pbf && osmium extract -b 23.55,37.75,24.08,38.14 --strategy smart -o athens.osm.pbf greece.osm.pbf; fi
+          python tools/food.py athens.osm.pbf /tmp/food.json | tee food-log.txt && cp /tmp/food.json mapout/food.json
+      - name: Keep the published restaurants if that failed
+        run: "[ -s mapout/food.json ] || curl -fsS -o mapout/food.json https://iblackempire.github.io/AthensLive2027/food.json || echo '[]' > mapout/food.json"
       - run: node build.mjs mapout && { [ -f map-log.txt ] && cp map-log.txt dist/map-log.txt || true; }
       - name: Test map pack against the app code
         continue-on-error: true
         run: "[ ! -f mapout/manifest.json ] || node tests/pack.mjs mapout | tee dist/map-check.txt"
       - name: Report map result
         run: |
-          for f in dist/map-check.txt dist/map-log.txt; do [ -f $f ] && echo "::notice title=$(basename $f)::$(tail -c 3500 $f | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; done; true
+          for f in dist/map-check.txt dist/map-log.txt food-log.txt; do [ -f $f ] && echo "::notice title=$(basename $f)::$(tail -c 3500 $f | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; done; true
       - name: Keep the finished site as a download
         uses: actions/upload-artifact@v4
         with: { name: athens-live-site, path: dist, retention-days: 14 }
