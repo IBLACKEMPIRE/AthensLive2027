@@ -35,6 +35,7 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Walking time, distance and when to leave before each stop in the plan | Offline after the map download |
 | Before you fly: tickets, tables, check-in, with links and ticks | Links need internet |
 | Family group: chat, locations, one shared trip on all phones | Needs internet; works offline and sends later. Encrypted on the phone (AES-256-GCM), kept and passed on by four public Nostr relays. The key is only in the invitation link or the private family file |
+| Login with phone number and personal code; one manager | Each code is random (10 characters) and made on the manager's phone. The login entry on the relays is encrypted with a key derived from phone and code (PBKDF2, 600,000 rounds). Everyone signs what they send, and other phones reject changes to the plan, flights, hotel, people and shared documents that the manager did not sign. Removing a person changes the group key |
 | Family album: photos and videos from everyone, arranged by capture time; slideshow; film (MP4, made on the phone); ZIP by day | Needs internet to share. Photos are resized to 2560 px and lose their location; videos up to 300 MB go as they are. Files are encrypted on the phone and kept on public Blossom servers, which promise no storage time, so the phone that added a file puts it back if it disappears |
 | Shared documents | Only after someone confirms sharing. Encrypted in the same way |
 | Place videos | Streamed from YouTube on tap; needs internet |

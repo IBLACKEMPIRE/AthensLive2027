@@ -103,3 +103,6 @@ dialog.sheet{box-shadow:0 -10px 40px #0003;border:0;padding:0;margin:auto auto 0
 .mv{width:100%;border-radius:16px;margin:10px 0;background:#000;display:block}.pp{color:var(--dim)}.out .btn{flex:1 1 100%}
 .st0{text-align:center;margin-top:calc(26px + env(safe-area-inset-top))}.st0 h1{font-size:1.7rem;line-height:1.2;margin:14px 0 6px}.st0 img{border-radius:20px}.st0 .how{text-align:start}.v-start~#tabs{display:none}
 @media(min-width:700px){.ph{flex-basis:calc(var(--r)*170px);max-width:calc(var(--r)*260px)}.alh{height:340px}}
+
+.guest [data-a=edit],.guest [data-a=plan],.guest [data-a=flight],.guest [data-a=hotel],.guest [data-a=hotelhere],.guest [data-a=pickhotel],.guest .top [data-a=member],.guest [data-a=sharedocs]{display:none}
+.lg form{text-align:start;margin-top:14px}.cd input,input.cd,.cd bdi{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.09em;font-weight:600}.lg>.btn{margin-top:8px}.v-login~#tabs{display:none}.us h2{display:flex;align-items:center;gap:10px;flex:1}.us h2 small{color:var(--g);font-size:.85rem}.us .row{align-items:center}.stage [hidden]{display:none}

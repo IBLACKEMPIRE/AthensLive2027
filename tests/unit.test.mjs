@@ -107,3 +107,12 @@ test('album: entries from other phones are checked before they are kept', async 
   const { okItem, newKey } = await import('../src/js/sync.js'), h = 'a'.repeat(64), p = { at: '2026-12-30T14:00:00', k: newKey(), tp: [h], fp: [h], ty: 'image/jpeg' };
   assert.ok(okItem('photos', p)); for (const x of [{ ...p, fp: ['../x'] }, { ...p, ty: 'text/html' }, { ...p, at: '"><b>' }, { ...p, k: 'x' }, { ...p, tp: undefined }]) assert.ok(!okItem('photos', x)); assert.ok(!okItem('shared', { k: p.k, fp: [h], name: 'a', type: '"x' }));
 });
+
+test('manager rules and phone numbers', async () => {
+  const { may, normPhone, normCode, doorKey } = await import('../src/js/sync.js'), a = { id: 'm2' }, p = { id: 'x', title: ['a'], time: '10:00', done: false };
+  assert.ok(may('plan', 'x', { ...p, done: true }, p, a)); assert.ok(!may('plan', 'x', { ...p, time: '11:00' }, p, a)); assert.ok(!may('plan', 'x', null, p, a)); assert.ok(!may('plan', 'y', p, undefined, a)); for (const l of ['flights', 'members', 'shared']) assert.ok(!may(l, 'x', {}, {}, a)); assert.ok(!may('o', 'hotel', {}, {}, a));
+  assert.ok(may('photos', 'x', { by: 'm2' }, undefined, a) && may('photos', 'x', null, { by: 'm2' }, a) && !may('photos', 'x', null, { by: 'm3' }, a) && !may('photos', 'x', { by: 'm3' }, undefined, a)); assert.ok(may('plan', 'x', null, p, { mgr: 1 }) && may('plan', 'x', null, p, null));
+  for (const x of ['050-1234567', '+972 50 123 4567', '00972501234567', '972501234567']) assert.equal(normPhone(x), '972501234567'); assert.equal(normPhone('123'), ''); assert.equal(await doorKey('0501234567', 'abcde-23456'), await doorKey('+972501234567', 'ABCDE 23456')); assert.notEqual(await doorKey('0501234567', 'ABCDE23456'), await doorKey('0501234568', 'ABCDE23456')); assert.equal(normCode(' ab-c1 '), 'ABC1');
+});
+
+test('an empty value does not bounce between phones', async () => { const { flat, changes, merge } = await import('../src/js/sync.js'), a = defaults(), b = structuredClone(a), fa = { base: {}, t: {} }, fb = { base: {}, t: {} }; const o = changes(a, fa, 1000); merge(b, fb, o); assert.equal(changes(b, fb, 2000).length, 0); assert.equal(changes(a, fa, 3000).length, 0); });

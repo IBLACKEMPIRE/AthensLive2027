@@ -14,8 +14,8 @@ async function vaultServe(q, r) {
 }
 async function attach(server) {
   const { WebSocketServer } = await import('ws'), { schnorr } = await import('@noble/curves/secp256k1.js'), { createHash } = await import('node:crypto'), un = h => Uint8Array.from(Buffer.from(h, 'hex')), d = e => e.tags.find(t => t[0] === 'd')?.[1];
-  const ws = new WebSocketServer({ noServer: true }), subs = new Map(), fits = (f, e) => f.kinds.includes(e.kind) && f.authors.includes(e.pubkey) && (!f.since || e.created_at >= f.since);
-  server.on('upgrade', (q, s, h) => { if (relay.off || !q.url.startsWith('/relay')) return s.destroy(); ws.handleUpgrade(q, s, h, c => { c.on('close', () => subs.delete(c)); c.on('message', m => { const [k, a, b] = JSON.parse(m);
+  const ws = new WebSocketServer({ noServer: true }), subs = new Map(), fits1 = (f, e) => f.kinds.includes(e.kind) && f.authors.includes(e.pubkey) && (!f.since || e.created_at >= f.since) && (!f['#d'] || f['#d'].includes(d(e))), fits = (l, e) => l.some(f => fits1(f, e));
+  server.on('upgrade', (q, s, h) => { if (relay.off || !q.url.startsWith('/relay')) return s.destroy(); ws.handleUpgrade(q, s, h, c => { c.on('close', () => subs.delete(c)); c.on('message', m => { const [k, a, ...b] = JSON.parse(m);
     if (k === 'REQ') { subs.set(c, [a, b]); for (const e of [...relay.log].reverse()) if (fits(b, e)) c.send(JSON.stringify(['EVENT', a, e])); c.send(JSON.stringify(['EOSE', a])); }
     if (k === 'EVENT') { const id = createHash('sha256').update(JSON.stringify([0, a.pubkey, a.created_at, a.kind, a.tags, a.content])).digest('hex'), good = id === a.id && schnorr.verify(un(a.sig), un(a.id), un(a.pubkey)) && a.content.length < 40000; c.send(JSON.stringify(['OK', a.id, good, good ? '' : 'invalid'])); if (!good) return; relay.log = relay.log.filter(e => !(e.pubkey === a.pubkey && d(e) === d(a))); relay.log.push(a); for (const [x, [sid, f]] of subs) if (fits(f, a)) x.send(JSON.stringify(['EVENT', sid, a])); }
   }); }); });
