@@ -39,6 +39,8 @@ If the map step fails, the app is still published without a map, and `/map-log.t
 | Family album: photos and videos from everyone, arranged by capture time; slideshow; film (MP4, made on the phone); ZIP by day | Needs internet to share. Photos are resized to 2560 px and lose their location; videos up to 300 MB go as they are. Files are encrypted on the phone and kept on public Blossom servers, which promise no storage time, so the phone that added a file puts it back if it disappears |
 | Slideshow and film music | Nine real recordings (public domain or CC BY, credited in the app and at the end of the film), a generated music box, or a song from the phone. Downloaded when chosen |
 | Who is online | A phone reports every 90 seconds while the app is on screen; encrypted like everything else |
+| Short walks | No walk in a day plan takes 15 minutes or more (10 or 20 can be chosen): a longer one becomes a metro ride with directions, or a taxi. Metro times are estimates |
+| Restaurants near you | From OpenStreetMap, no ratings |
 | Shared documents | Only after someone confirms sharing. Encrypted in the same way |
 | Place videos | Streamed from YouTube on tap; needs internet |
 | Appearance | Bright holiday look, night look, or same as phone |

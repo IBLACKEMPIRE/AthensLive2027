@@ -88,7 +88,7 @@ watchOut|Watch your bags|לשמור על התיקים|انتبهوا للحقا�
 timetable|Official timetable|לוח זמנים רשמי|الجدول الرسمي|Επίσημο ωράριο
 kidsFare|Children aged 6 and over count as a full ticket here, because the reduced fare needs a personal card.|ילדים מגיל 6 מחושבים כאן כרגיל, כי להנחה צריך כרטיס אישי.|الأطفال من 6 سنوات محسوبون بالسعر الكامل لأن التخفيض يتطلب بطاقة شخصية.|Παιδιά από 6 ετών υπολογίζονται με πλήρες εισιτήριο.
 leaveAt|leave at {t}|לצאת ב־{t}|الخروج {t}|αναχώρηση {t}
-walkNote|Walking times are at a relaxed family pace. The leaving time includes 5 spare minutes. Tap a walk for directions.|זמני ההליכה הם בקצב משפחתי רגוע. שעת היציאה כוללת 5 דקות ספייר. הקישו על הליכה לניווט.|أوقات المشي بوتيرة عائلية هادئة، ووقت الخروج يشمل 5 دقائق إضافية. اضغطوا للاتجاهات.|Χαλαρός οικογενειακός ρυθμός. Η ώρα αναχώρησης έχει 5 λεπτά περιθώριο. Πατήστε για οδηγίες.
+walkNote|Times are at a relaxed family pace, with 5 spare minutes. Longer walks become a metro ride or a taxi. Tap a line for directions.|הזמנים בקצב משפחתי רגוע, עם 5 דקות רזרבה. הליכה ארוכה יותר הופכת לנסיעה במטרו או במונית. הקישו על שורה להוראות.|الأوقات بوتيرة عائلية هادئة مع 5 دقائق احتياط. المشي الأطول يصبح رحلة بالمترو أو التاكسي. اضغطوا على السطر للإرشادات.|Οι χρόνοι είναι για χαλαρό οικογενειακό βάδισμα, με 5 λεπτά περιθώριο. Οι μεγαλύτερες διαδρομές γίνονται με μετρό ή ταξί. Πατήστε για οδηγίες.
 backHotel|Back to the hotel|חזרה למלון|العودة إلى الفندق|Επιστροφή στο ξενοδοχείο
 passes|Boarding passes and documents|כרטיסי עלייה ומסמכים|بطاقات الصعود والمستندات|Κάρτες επιβίβασης και έγγραφα
 passesS|{n} files, open without internet|{n} קבצים, נפתחים בלי אינטרנט|{n} ملفات تفتح بلا إنترنت|{n} αρχεία, χωρίς σύνδεση
@@ -585,6 +585,18 @@ fEmpty|Nothing matches nearby. Try another kind of food.|אין מקום מתא�
 fDishes|What to order|מה להזמין|ماذا تطلبون|Τι να παραγγείλετε
 fKids|Children often like it.|ילדים בדרך כלל אוהבים.|يحبه الأطفال عادة.|Αρέσει συνήθως στα παιδιά.
 fNote|List: OpenStreetMap, may be incomplete or out of date. Recommendations use distance, opening hours, kind of food and suitability for children, not ratings. On holidays, call first.|הרשימה מ־OpenStreetMap, וייתכן שהיא חלקית או לא מעודכנת. ההמלצות לפי מרחק, שעות, סוג אוכל והתאמה לילדים, לא לפי דירוג. בחגים התקשרו לפני שיוצאים.|القائمة من OpenStreetMap وقد تكون ناقصة أو قديمة. التوصيات حسب المسافة والساعات ونوع الطعام وملاءمته للأطفال، لا التقييمات. في الأعياد اتصلوا أولاً.|Λίστα από OpenStreetMap, ίσως ελλιπής. Οι προτάσεις βασίζονται σε απόσταση, ώρες, είδος φαγητού και καταλληλότητα για παιδιά, όχι σε βαθμολογίες. Στις γιορτές τηλεφωνήστε πρώτα.
+metro|Metro|מטרו|مترو|Μετρό
+orFoot|or {m} min on foot|או {m} דק׳ ברגל|أو {m} د مشياً|ή {m} λεπτά με τα πόδια
+grpWalk|{m} min on foot between them|{m} דק׳ הליכה ביניהם|{m} د مشياً بينها|{m} λεπτά με τα πόδια μεταξύ τους
+maxWalk|Each walk|כל הליכה|كل مشي|Κάθε διαδρομή
+underM|under {m} min|פחות מ־{m} דק׳|أقل من {m} د|κάτω από {m} λ.
+mWalk1|Walk {m} min to {s} station|הליכה של {m} דק׳ לתחנת {s}|امشوا {m} د إلى محطة {s}|Περπατήστε {m} λ. ως τον σταθμό {s}
+mRide|Take line {l} towards {d}, {n} stops, and get off at {s}|קו {l} לכיוון {d}, מספר תחנות: {n}, וירידה ב־{s}|الخط {l} باتجاه {d}، عدد المحطات: {n}، والنزول في {s}|Γραμμή {l} προς {d}, στάσεις: {n}, αποβίβαση {s}
+mChange|Change to line {l} towards {d}, {n} stops, and get off at {s}|החלפה לקו {l} לכיוון {d}, מספר תחנות: {n}, וירידה ב־{s}|بدّلوا إلى الخط {l} باتجاه {d}، عدد المحطات: {n}، والنزول في {s}|Αλλαγή στη γραμμή {l} προς {d}, στάσεις: {n}, αποβίβαση {s}
+mWalk2|Walk {m} min to {s}|הליכה של {m} דק׳ אל {s}|امشوا {m} د إلى {s}|Περπατήστε {m} λ. ως {s}
+mTicket|City ticket €1.20. Times are estimates. On holidays trains run less often and stop early, so check the signs at the station.|כרטיס עירוני €1.20. הזמנים משוערים. בחגים הרכבות פחות תדירות ומסיימות מוקדם, אז בדקו את השילוט בתחנה.|تذكرة المدينة 1.20€. الأوقات تقديرية. في الأعياد القطارات أقل وتتوقف مبكراً، فتحققوا من لوحات المحطة.|Εισιτήριο πόλης €1,20. Οι χρόνοι είναι εκτίμηση. Στις γιορτές τα δρομολόγια αραιώνουν και σταματούν νωρίς.
+mToSt|Guide me to the station|הוראות לתחנה|إرشادي إلى المحطة|Οδηγίες προς τον σταθμό
+footOnly|only {m} min on foot|מתוכן רק {m} דק׳ ברגל|منها {m} د مشياً فقط|μόνο {m} λεπτά με τα πόδια
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];

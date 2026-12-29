@@ -191,7 +191,7 @@ export function defaults() {
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
-    plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], expenses: [], rate: { v: null, ts: 0 }, target: null,
+    plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], maxWalk: 15, expenses: [], rate: { v: null, ts: 0 }, target: null,
     meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {}, under6: 0,
   };
 }

@@ -111,7 +111,7 @@ export function markers(list, click) {
   }
 }
 // ---- a whole day: one coloured line per hop, dashed where the family rides
-const tourData = legs => ({ type: 'FeatureCollection', features: legs.map(l => ({ type: 'Feature', properties: { color: l.color, ride: l.ride || !l.exact }, geometry: { type: 'LineString', coordinates: l.pts.map(p => [p.lon, p.lat]) } })) });
+const tourData = legs => ({ type: 'FeatureCollection', features: legs.map(l => ({ type: 'Feature', properties: { color: l.color, ride: l.ride || !!l.metro || !l.exact }, geometry: { type: 'LineString', coordinates: l.pts.map(p => [p.lon, p.lat]) } })) });
 const around = legs => { const c = legs.flatMap(l => l.pts).map(p => [p.lon, p.lat]); return c.reduce((b, p) => b.extend(p), new ml.LngLatBounds(c[0], c[0])); };
 export function drawTour(legs, fit) {
   if (!map) return; map.getSource('tour')?.setData(legs?.length ? tourData(legs) : empty);
