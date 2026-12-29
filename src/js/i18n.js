@@ -534,6 +534,10 @@ muFail|The music did not download. The film is made without it.|המוזיקה �
 muCut|shortened|מקוצר|مختصر|συντομευμένο
 loggedAs|Logged in as|מחוברים בתור|مسجل الدخول باسم|Σύνδεση ως
 switchU|Switch user|החלפת משתמש|تبديل المستخدم|Αλλαγή χρήστη
+muTap|Tap play to listen|הקישו על ▶ כדי לשמוע|اضغطوا ▶ للاستماع|Πατήστε ▶ για να ακούσετε
+muLoad|Downloading the music…|המוזיקה יורדת…|جارٍ تنزيل الموسيقى…|Λήψη μουσικής…
+muPlay|Playing now. No sound? Turn up the media volume.|מתנגן עכשיו. לא שומעים? הגבירו את עוצמת המדיה.|يُعزف الآن. لا تسمعون؟ ارفعوا صوت الوسائط.|Παίζει τώρα. Δεν ακούτε; Αυξήστε την ένταση πολυμέσων.
+muVol|No music? Turn up the media volume.|לא שומעים מוזיקה? הגבירו את עוצמת המדיה.|لا تسمعون الموسيقى؟ ارفعوا صوت الوسائط.|Δεν ακούτε μουσική; Αυξήστε την ένταση πολυμέσων.
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
