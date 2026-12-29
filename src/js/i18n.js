@@ -514,6 +514,9 @@ adminY|Start|להתחיל|بدء|Έναρξη
 adminDocs|Saving the documents…|שומרים את המסמכים…|جارٍ حفظ المستندات…|Αποθήκευση εγγράφων…
 adminOk|You are the manager. Now add people.|אתם המנהל. עכשיו מוסיפים אנשים.|أنتم المدير. أضيفوا الأشخاص الآن.|Είστε ο διαχειριστής. Προσθέστε άτομα.
 adminOld|This file’s password was replaced. Log in with your new one.|הסיסמה שבקובץ הוחלפה. היכנסו עם הסיסמה החדשה.|تم تغيير كلمة المرور في هذا الملف. ادخلوا بالجديدة.|Ο κωδικός του αρχείου άλλαξε. Συνδεθείτε με τον νέο.
+camPhoto|Take a photo|צילום תמונה|التقاط صورة|Λήψη φωτογραφίας
+camVideo|Record a video|צילום סרטון|تصوير فيديو|Εγγραφή βίντεο
+camNote|Taken here, a photo goes straight to the album and may not be saved in the phone’s gallery.|מה שמצלמים מכאן נכנס ישר לאלבום, וייתכן שלא יישמר בגלריה של הטלפון.|ما يُصوَّر من هنا يذهب مباشرة إلى الألبوم وقد لا يُحفظ في معرض الهاتف.|Ό,τι τραβάτε εδώ πάει κατευθείαν στο άλμπουμ και ίσως δεν αποθηκευτεί στη συλλογή του κινητού.
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];

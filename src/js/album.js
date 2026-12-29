@@ -12,13 +12,14 @@ export const clear = async () => { Q = []; await db.del('kv', 'album'); for (con
 const on = () => X.route() === 'album', msg = e => t({ net: 'needNet', gone: 'alGone', format: 'alFormat', nofilm: 'nofilm' }[e?.message] || 'error');
 
 // ---- adding
-export async function add(files) {
+/** cam: just taken with the phone's camera. The time is now, and the picture stays large, because the phone may not keep its own copy. */
+export async function add(files, cam) {
   if (!files.length) return; if (S.members.length && fam.F && !await X.whoami()) return; navigator.storage?.persist?.().catch(() => { }); let ok = 0, dup = 0, bad = 0, big = 0, n = 0; if (location.hash !== '#/album') X.go('album');
   for (const f of files) {
     adding = { a: ++n, b: files.length }; status();
     try {
       const v = media.isVideo(f); if (v && f.size > 3e8) { big++; continue; } const id = await media.idOf(f); if (item(id)) { dup++; continue; }
-      const w = await media.taken(f), m = v ? await media.video(f) : await media.photo(f, w.at); await db.put('files', F(id, 'f'), m.full); await db.put('files', F(id, 't'), m.thumb);
+      const w = cam ? { at: media.athens(Date.now()) } : await media.taken(f), m = v ? await media.video(f) : await media.photo(f, w.at, cam ? 4096 : 2560); await db.put('files', F(id, 'f'), m.full); await db.put('files', F(id, 't'), m.thumb);
       Q.push({ id, by: S.me, at: w.at, ...(w.est ? { est: 1 } : {}), ...(v ? { v: 1, du: m.du } : {}), ty: m.full.type, w: m.w, h: m.h, n: m.full.size, k: fam.newKey() }); await keepQ(); ok++; if (on() && (ok < 4 || ok % 5 === 0)) X.render();
     } catch (e) { console.warn('photo', e.name, e.message); if (e.name === 'QuotaExceededError') { adding = null; X.toast(t('alFull')); break; } bad++; }
   }
@@ -61,8 +62,9 @@ const img = (p, c = '') => `<img class="${c}" data-t="${p.id}" ${urls.has(p.id) 
 const label = p => `${p.v ? t('video') : t('photo')}, ${X.full(dayOf(p))}, ${time(p)}${p.by ? `, ${X.name(p.by)}` : ''}`;
 const cell = (p, c = '') => `<button class="ph ${c}" style="--r:${Math.min(2.2, Math.max(.6, (p.w || 4) / (p.h || 3))).toFixed(3)}" data-a="photo" data-id="${p.id}" aria-label="${X.h(label(p))}">${img(p)}${p.v ? `<span class="vd">${X.ic('play')}${p.du ? X.ltr(secs(p.du)) : ''}</span>` : ''}${Q.includes(p) ? `<span class="up">${X.ic('clock')}</span>` : ''}${p.c ? `<span class="cp">${X.h(p.c)}</span>` : ''}</button>`;
 export function view() {
-  const l = list(), nv = l.filter(p => p.v).length, cover = [...l].reverse().find(p => !p.v && p.w > p.h) || [...l].reverse().find(p => !p.v) || l.at(-1), addB = `<label class="btn addp">${X.ic('image-plus')}<span>${t('alAdd')}</span><input type="file" accept="image/*,video/*" multiple data-c="addphotos"></label>`;
-  if (!l.length) return X.head(t('album')) + `<section class="card alz"><div class="fan" aria-hidden="true">${['xmas-square', 'plaka', 'xmas-village'].map(x => `<i>${X.pic(x)}</i>`).join('')}</div><h2>${t('alEmpty')}</h2><p>${t('alIntro')}</p>${addB}<p class="note" id="alst">${statusText()}</p></section>${fam.F ? '' : X.groupCard()}`;
+  if (!X) return ''; // still starting; drawn right after
+  const l = list(), nv = l.filter(p => p.v).length, cover = [...l].reverse().find(p => !p.v && p.w > p.h) || [...l].reverse().find(p => !p.v) || l.at(-1), addB = `<label class="btn addp">${X.ic('image-plus')}<span>${t('alAdd')}</span><input type="file" accept="image/*,video/*" multiple data-c="addphotos"></label><div class="cams">${[['image/*', 'camera', 'camPhoto'], ['video/*', 'video', 'camVideo']].map(([a, i, k]) => `<label class="btn ghost addp">${X.ic(i)}<span>${t(k)}</span><input type="file" accept="${a}" capture="environment" data-c="camera"></label>`).join('')}</div>`;
+  if (!l.length) return X.head(t('album')) + `<section class="card alz"><div class="fan" aria-hidden="true">${['xmas-square', 'plaka', 'xmas-village'].map(x => `<i>${X.pic(x)}</i>`).join('')}</div><h2>${t('alEmpty')}</h2><p>${t('alIntro')}</p>${addB}<p class="note">${t('camNote')}</p><p class="note" id="alst">${statusText()}</p></section>${fam.F ? '' : X.groupCard()}`;
   return X.head(t('album')) + `<section class="alh">${cover ? img(cover) : ''}<div><h2>${t('alTitle')}</h2><p>${[t('alPhotos', { n: l.length - nv }), nv ? t('alVideos', { n: nv }) : ''].filter(Boolean).join(' · ')}</p></div></section>
     <div class="ala">${addB}<button class="btn ghost" data-a="slides">${X.ic('play')}${t('slides')}</button><button class="btn ghost" data-a="movie">${X.ic('film')}${t('movie')}</button><button class="btn ghost" data-a="getall">${X.ic('download')}${t('getAll')}</button></div><p class="note" id="alst" role="status">${statusText()}</p>${fam.F ? '' : X.groupCard()}
     ${days().map(([d, ps]) => { const n = DATES.indexOf(d), big = ps.length > 3 ? ps.find(p => !p.v && p.w > p.h * 1.2) : null; return `<section class="ald"><header><b>${Number(d.slice(8))}</b><div><small>${n >= 0 ? `${t('tripDay', { n: n + 1 })} · ` : ''}${X.full(d)}</small><h2>${n >= 0 ? X.h(L(DAYS[d][1])) : X.full(d)}</h2></div><button class="ib" data-a="getday" data-day="${d}" aria-label="${t('saveDay')}: ${X.full(d)}">${X.ic('download')}</button></header><div class="wall">${big ? cell(big, 'wide1') : ''}${ps.filter(p => p !== big).map(p => cell(p)).join('')}</div></section>`; }).join('')}`;
