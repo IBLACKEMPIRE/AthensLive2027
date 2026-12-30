@@ -7,8 +7,8 @@ export const DAYS = {
   '2026-12-30': ['xmas-village', ['Christmas markets day', 'יום של שוקי חג מולד', 'يوم أسواق الميلاد', 'Ημέρα χριστουγεννιάτικων αγορών']],
   '2026-12-31': ['xmas-square', ['New Year’s Eve', 'ערב השנה החדשה', 'ليلة رأس السنة', 'Παραμονή Πρωτοχρονιάς']],
   '2027-01-01': ['xmas-factory', ['Sweets and Christmas Factory', 'מתוקים ומפעל חג המולד', 'حلويات وChristmas Factory', 'Γλυκά και Christmas Factory']],
-  '2027-01-02': ['zoo', ['Animals and lights', 'חיות ואורות', 'حيوانات وأضواء', 'Ζώα και φώτα']],
-  '2027-01-03': ['flisvos', ['Views, sea and skating', 'נוף, ים והחלקה', 'إطلالات وبحر وتزلج', 'Θέα, θάλασσα και πατινάζ']],
+  '2027-01-02': ['zoo', ['Animals, sunset and lights', 'חיות, שקיעה ואורות', 'حيوانات وغروب وأضواء', 'Ζώα, ηλιοβασίλεμα και φώτα']],
+  '2027-01-03': ['flisvos', ['Sea and skating', 'ים והחלקה', 'بحر وتزلج', 'Θάλασσα και πατινάζ']],
   '2027-01-04': ['airport', ['Time to fly home', 'חוזרים הביתה', 'العودة إلى البيت', 'Ώρα για το σπίτι']],
 };
 /** Photos that set a mood instead of showing the exact place. */
@@ -187,16 +187,24 @@ let n = 0;
 export const uid = () => Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 6);
 export function defaults() {
   const nm = (en, he, ar, el) => [en, he, ar, el];
-  return fillMeals({
-    app: 'athens-live', v: 1, rev: 4, lang: '', me: '',
+  return hill(fillMeals({
+    app: 'athens-live', v: 1, rev: 5, lang: '', me: '',
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
     plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], maxWalk: 15, expenses: [], rate: { v: null, ts: 0 }, target: null,
     meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {}, under6: 0,
-  });
+  }));
 }
 
+const HILL = [['Lycabettus at sunset, and Athens lit up', 'ליקביטוס: שקיעה ואתונה מוארת', 'ليكابيتوس: الغروب وأثينا المضيئة', 'Λυκαβηττός: ηλιοβασίλεμα και φώτα'], ['Taxi to the cable car at Aristippou 1, Kolonaki. A return ticket is €13 each; ask about a children’s fare and bring cash. The sun sets at about 17:15. Stay until the city lights up, see the little white church of St George, and be back down by 18:15. It is windy at the top, so bring coats, and hold the children’s hands by the wall. If it is cloudy or raining, go on Sunday 3 January at 09:45 instead.', 'מונית לרכבל ברחוב אריסטיפו 1, קולונאקי. כרטיס הלוך ושוב €13 לאדם; שאלו על מחיר לילדים וקחו מזומן. השקיעה בערך ב־17:15. נשארים עד שהעיר נדלקת, רואים את כנסיית גאורגיוס הקדוש הלבנה, ויורדים עד 18:15. למעלה יש רוח, אז קחו מעילים, והחזיקו לילדים ידיים ליד המעקה. אם מעונן או יורד גשם, עוברים ליום ראשון 3 בינואר ב־09:45.', 'تاكسي إلى التلفريك في شارع أريستيبو 1، كولوناكي. التذكرة ذهاباً وإياباً ‎€13 للشخص؛ اسألوا عن سعر الأطفال وخذوا نقوداً. الغروب نحو 17:15. ابقوا حتى تضيء المدينة، وشاهدوا كنيسة القديس جورج البيضاء، وانزلوا قبل 18:15. الجو عاصف في الأعلى، فخذوا معاطف وأمسكوا أيدي الأطفال قرب الحاجز. إن كان الجو غائماً أو ماطراً فاذهبوا الأحد 3 يناير 09:45.', 'Ταξί έως το τελεφερίκ, Αριστίππου 1, Κολωνάκι. Με επιστροφή €13 το άτομο. Δύση περίπου 17:15, κάτω έως 18:15. Πάρτε μπουφάν και μετρητά. Με συννεφιά ή βροχή, Κυριακή 3/1 στις 09:45.']];
+/** Lycabettus moves from Sunday morning to Saturday's sunset. Times the family changed stay as they are. */
+function hill(o) {
+  const old = o.plan.find(a => a.place === 'lycabettus'), it = { icon: 'mountain', date: d5, time: '16:45', title: HILL[0], place: 'lycabettus', note: HILL[1] };
+  if (!o.plan.length) return o; if (!old) o.plan.push({ id: 'hill', done: false, ...it }); else if (old.date === d6 && old.time === '09:45') Object.assign(old, it); else return o;
+  for (const a of o.plan) if (a.date === d5) { if (a.place === 'monastiraki' && a.time === '17:30') a.time = '18:30'; if (a.place === 'eat-kokkora' && a.time === '19:00') a.time = '19:15'; }
+  return o;
+}
 /** Plan changes for trips already saved on a phone. Each runs once. */
 export function update(o, from) {
   if (from < 1) {
@@ -219,6 +227,7 @@ export function update(o, from) {
       : en(a) === 'Check out and leave for the airport' || en(a) === 'Check out and go to the airport' ? { ...a, go: 'airport', note: ['Metro with the same return tickets: train from Syntagma at 06:30. Or a van booked the night before.', 'מטרו עם אותם כרטיסי הלוך־חזור: רכבת מסינטגמה ב־06:30. או ואן שהוזמן ערב קודם.', 'المترو بالتذاكر نفسها: قطار 06:30 من سينتاغما. أو فان محجوز مسبقاً.', 'Μετρό με τα ίδια εισιτήρια: 06:30 από Σύνταγμα. Ή βαν με κράτηση.'] } : a);
   }
   if (from < 4) fillMeals(o); // every meal gets a real place
-  o.rev = 4;
+  if (from < 5) hill(o);
+  o.rev = 5;
   return o;
 }
