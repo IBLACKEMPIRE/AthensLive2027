@@ -3,7 +3,7 @@
 // Every message goes to all relays, so the group keeps working when one of them is down.
 import { schnorr } from '@noble/curves/secp256k1.js';
 import * as db from './store.js'; import { S, migrate } from './store.js';
-const RELAYS = ['wss://relay.damus.io', 'wss://relay.primal.net', 'wss://relay.ditto.pub', 'wss://nos.lol'], KIND = 30078, KEEP = 14 * 86400, enc = new TextEncoder(), dec = new TextDecoder(), PART = 12000, MAX = 40;
+const RELAYS = ['wss://relay.damus.io', 'wss://relay.primal.net', 'wss://relay.ditto.pub', 'wss://nos.lol'], KIND = 30078, KEEP = 14 * 86400, enc = new TextEncoder(), dec = new TextDecoder(), PART = 12000, BIG = 28000, MAX = 60;
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const hex = u => [...u].map(x => x.toString(16).padStart(2, '0')).join('');
 const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -17,7 +17,7 @@ export async function open(key) {
   return { pk,
     /** A signed relay event. tag names the slot: a newer event with the same tag replaces the older one. */
     async event(content, tag, at = Math.floor(Date.now() / 1000)) { const e = { pubkey: pk, created_at: at, kind: KIND, tags: [['d', tag], ['expiration', String(at + KEEP)]], content }, id = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])))); return { id: hex(id), ...e, sig: hex(schnorr.sign(id, sk)) }; },
-    async seal(o) { const iv = crypto.getRandomValues(new Uint8Array(12)), z = await squeeze(enc.encode(JSON.stringify(o)), CompressionStream), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, z)), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); const s = b64(u), n = Math.ceil(s.length / PART); if (n > MAX) throw new Error('tooBig'); return Array.from({ length: n }, (_, i) => `${o.id}.${i}.${n}.${s.slice(i * PART, (i + 1) * PART)}`); },
+    async seal(o) { const iv = crypto.getRandomValues(new Uint8Array(12)), z = await squeeze(enc.encode(JSON.stringify(o)), CompressionStream), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, z)), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); const s = b64(u), z1 = s.length > PART * 40 ? BIG : PART, n = Math.ceil(s.length / z1); if (n > MAX) throw new Error('tooBig'); return Array.from({ length: n }, (_, i) => `${o.id}.${i}.${n}.${s.slice(i * z1, (i + 1) * z1)}`); },
     async unseal(s) { const u = un64(s), z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, k, u.slice(12)); return JSON.parse(dec.decode(await squeeze(new Uint8Array(z), DecompressionStream))); } };
 }
 
@@ -106,18 +106,19 @@ async function door(e) {
 const up = () => socks.some(s => s.ok), drop = () => { const l = socks; socks = []; for (const s of l) { clearTimeout(s.again); s.ws?.close(); } };
 const SLOTS = ['sa', 'sb'].flatMap(s => Array.from({ length: MAX }, (_, i) => `${s}.${i}`));
 async function connect() {
+  early = [];
   const f = F; box = await open(f.key); dbox = f.dk ? await open(f.dk) : null; if (F !== f) return; drop(); parts.clear(); if (!navigator.onLine) return set('wait'); set('wait');
   socks = (globalThis.__relay || RELAYS).map(url => ({ url, wait: 2000, acks: new Map() })); socks.forEach(dial);
 }
 function dial(s) {
-  if (!socks.includes(s) || !navigator.onLine) return; let old = []; const w = s.ws = new WebSocket(s.url), retry = () => { if (s.ws !== w) return; s.ok = false; s.ws = null; for (const a of s.acks.values()) a(false); s.acks.clear(); if (!socks.includes(s)) return; if (!up()) set('wait'); s.again = setTimeout(() => dial(s), document.hidden ? 60000 : s.wait); s.wait = Math.min(60000, s.wait * 2); };
-  w.onopen = () => w.send(JSON.stringify(['REQ', 'fam', { kinds: [KIND], authors: [box.pk], limit: 500, ...(F?.last ? { since: Math.floor(F.last / 1000) - 900 } : {}) }, ...(dbox ? [{ kinds: [KIND], authors: [dbox.pk], limit: 2 }] : []), ...(F?.mgr && !F.last ? [{ kinds: [KIND], authors: [box.pk], '#d': SLOTS, limit: 80 }] : [])]));
+  if (!socks.includes(s) || !navigator.onLine) return; let old = [], batch = { n: 0, min: Infinity }; const from = F?.last ? Math.floor(F.last / 1000) - 900 : 0, w = s.ws = new WebSocket(s.url), retry = () => { if (s.ws !== w) return; s.ok = false; s.ws = null; for (const a of s.acks.values()) a(false); s.acks.clear(); if (!socks.includes(s)) return; if (!up()) set('wait'); s.again = setTimeout(() => dial(s), document.hidden ? 60000 : s.wait); s.wait = Math.min(60000, s.wait * 2); };
+  w.onopen = () => w.send(JSON.stringify(['REQ', 'fam', { kinds: [KIND], authors: [box.pk], limit: 500, ...(F?.last ? { since: Math.floor(F.last / 1000) - 900 } : {}) }, ...(dbox ? [{ kinds: [KIND], authors: [dbox.pk], limit: 2 }] : []), ...(F?.mgr && !F.last ? [{ kinds: [KIND], authors: [box.pk], '#d': SLOTS, limit: 2 * MAX }] : [])]));
   w.onmessage = m => {
     let d; try { d = JSON.parse(m.data); } catch { return; } if (!socks.includes(s)) return;
-    if (d[0] === 'EVENT' && dbox && d[2]?.pubkey === dbox.pk) { const f = F; line = line.then(() => F === f && door(d[2])).catch(x => console.warn('door', x.message)); return; } if (d[0] === 'EVENT' && d[2]?.pubkey === box.pk) old ? old.push(d[2]) : queue(d[2]);
-    if (d[0] === 'EOSE') { const l = old || []; old = null; l.sort((a, b) => a.created_at - b.created_at).forEach(queue); s.ok = true; s.wait = 2000; line.then(() => { if (!socks.includes(s)) return; set('on'); flush(); post2(); if (F.joining && Date.now() - F.hi > 15000) hello(); if (F.msk && Date.now() - (F.snapAt || 0) > 72e5) offer().catch(() => { }); }); }
+    if (d[0] === 'EVENT' && dbox && d[2]?.pubkey === dbox.pk) { const f = F; line = line.then(() => F === f && door(d[2])).catch(x => console.warn('door', x.message)); return; } if (d[0] === 'EVENT' && (d[1] === 'fam' ? old : d[1] === 'more')) { batch.n++; batch.min = Math.min(batch.min, d[2]?.created_at || 0); } if (d[0] === 'EVENT' && d[2]?.pubkey === box.pk) old ? old.push(d[2]) : queue(d[2]);
+    if (d[0] === 'EOSE') { const { n, min } = batch; batch = { n: 0, min: Infinity }; if (n >= 300 && min > from && min !== s.min) { s.min = min; try { w.send(JSON.stringify(['REQ', 'more', { kinds: [KIND], authors: [box.pk], limit: 500, until: min, ...(from ? { since: from } : {}) }])); } catch { } } /* more than fits in one answer: ask for the older ones too */ if (d[1] === 'more') return; const l = old || []; old = null; l.sort((a, b) => a.created_at - b.created_at).forEach(queue); s.ok = true; s.wait = 2000; line.then(() => { if (!socks.includes(s)) return; set('on'); flush(); post2(); if (F.joining && Date.now() - F.hi > 15000) hello(); if (F.msk && Date.now() - (F.snapAt || 0) > 72e5) offer().catch(() => { }); }); }
     if (d[0] === 'OK') { s.acks.get(d[1])?.(!!d[2]); s.acks.delete(d[1]); }
-    if (d[0] === 'CLOSED') w.close();
+    if (d[0] === 'CLOSED' && d[1] === 'fam') w.close();
   };
   w.onclose = retry; w.onerror = () => w.close();
 }
@@ -139,18 +140,19 @@ const who = x => S.members.some(m => m.id === x) ? x : '';
 const addMsg = m => { if (!m || typeof m.text !== 'string' || F.msgs.some(x => x.id === m.id)) return false; F.msgs.push({ id: String(m.id), text: m.text.slice(0, 1000), from: String(m.from || ''), dev: String(m.dev || ''), t: +m.t || 0, ...(isFinite(m.lat) && m.lat ? { lat: +m.lat, lon: +m.lon } : {}), ...(m.sos ? { sos: 1 } : {}) }); F.msgs.sort((a, b) => a.t - b.t); F.msgs = F.msgs.slice(-300); return true; };
 const addLoc = (id, l) => { if (!who(id) || !isFinite(l?.lat) || !isFinite(l?.lon) || (S.locs[id]?.ts || 0) >= +l.ts) return false; S.locs[id] = { lat: +l.lat, lon: +l.lon, acc: +l.acc || 0, ts: +l.ts }; return true; };
 const saw = o => { F.on ||= {}; const t = Math.min(+o.t || 0, Date.now()), p = F.on[o.from]; if (p && p.t >= t) return; F.on[o.from] = { t, ...(o.off ? { off: 1 } : {}) }; on.seen?.(); };
+let early = []; // changes that came before the trip itself, while joining
 async function take(o, au) {
   const mine = o.dev === F.dev; if (o.k === 'moved') { if (!F.mgr) { await leave(); on.moved?.(); } return; }
   if (o.k === 'msg' && !mine && who(o.from)) saw(o);
   if (o.k === 'msg') { if (addMsg(o) && !mine) on.msg?.(F.msgs.find(x => x.id === o.id)); return; }
   if (o.from && who(o.from) && !mine && (o.k === 'on' || o.k === 'loc')) saw(o); if (mine) return; if (o.k === 'on') return;
   if (o.k === 'loc') { if (addLoc(o.from, o)) { await db.save(); on.change?.('loc'); } return; }
-  if (o.k === 'set') { if (F.joining) return; await changed(true); if (merge(S, F, o.ops, au)) { await db.save(); on.change?.('set'); } return; }
+  if (o.k === 'set') { if (F.joining) { early.push([o, au]); return; } await changed(true); if (merge(S, F, o.ops, au)) { await db.save(); on.change?.('set'); } return; }
   if (o.k === 'hi') { if (F.mgr) return; const f = F; if (F.joining || Date.now() - o.t > 432e5) return; setTimeout(async () => { if (F !== f || answers.has(o.id)) return; await changed(true); await snap(o.full, o.id); }, 600 + Math.random() * 3000); return; }
   if (o.k === 'snap') {
     if (F.mgr && !au?.mgr) return; answers.add(o.re); if (F.joining && !o.full) return; let n = 0;
     if (F.joining) { for (const l of LISTS) S[l] = []; F.base = {}; F.t = {}; F.joining = false; n = 1; } else await changed(true);
-    n += merge(S, F, o.ops, au); if (F.mgr && !F.msk) S.me = F.meId; for (const m of o.msgs || []) addMsg(m); for (const [k, l] of Object.entries(o.locs || {})) addLoc(k, l); if (!member(S.me)) S.me = ''; await db.save(); on.change?.(n === 0 ? 'chat' : 'snap');
+    n += merge(S, F, o.ops, au); if (F.mgr && !F.msk) S.me = F.meId; for (const m of o.msgs || []) addMsg(m); for (const [k, l] of Object.entries(o.locs || {})) addLoc(k, l); for (const [x, y] of early.splice(0)) merge(S, F, x.ops, y); if (!member(S.me)) S.me = ''; await db.save(); on.change?.(n === 0 ? 'chat' : 'snap');
   }
 }
 const member = id => S.members.some(m => m.id === id);
@@ -169,7 +171,8 @@ export async function changed(nowPlease) {
   clearTimeout(deb); if (!F || F.joining) return; if (!nowPlease) { deb = setTimeout(() => changed(true).catch(console.error), 1200); return; }
   const a = auth(), b0 = a && !a.mgr ? { ...F.base } : null, t0 = b0 && { ...F.t }; let ops = changes(S, F, now()), undone = false;
   if (b0) ops = ops.filter(([k, , v]) => { const [l, id] = k.split('/'), old = b0[k] != null ? JSON.parse(b0[k]) : undefined; if (may(l, id, v, old, a)) return true; undone = true; if (k in b0) F.base[k] = b0[k]; else delete F.base[k]; if (k in t0) F.t[k] = t0[k]; else delete F.t[k]; if (l === 'o') { if (old !== undefined) S[id] = old; } else { const i = S[l].findIndex(x => x.id === id); if (old === undefined) S[l].splice(i, 1); else i < 0 ? S[l].push(old) : S[l][i] = old; } return false; });
-  if (undone) { await db.save(); on.change?.('set'); } if (ops.length) await post({ k: 'set', id: rnd(9), ops });
+  if (ops.length) (F.todo ||= []).push(...ops); if (undone) { await db.save(); on.change?.('set'); } // stays with the group's record until it is in the outbox, so that closing the app at this moment loses nothing
+  if (F.todo?.length) { const f = F, send = [...f.todo]; await post({ k: 'set', id: rnd(9), ops: send }); f.todo = f.todo.filter(x => !send.includes(x)); if (F === f) await keep(); }
 }
 /** Tells the others that this phone has the app open, or just closed it. Only the newest one is kept. */
 export async function beat(off) { if (!F || F.joining || !up() || !S.me) return; F.out = F.out.filter(x => x.k !== 'on'); await post({ k: 'on', id: rnd(9), ...(off ? { off: 1 } : {}) }); }

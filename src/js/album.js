@@ -5,41 +5,89 @@ import * as fam from './sync.js'; import * as media from './media.js'; import * 
 import { DATES, DAYS, TRIP } from './seed.js'; import * as tunes from './tunes.js';
 let X, Q = [], busy = false, again = null, step = null, adding = null; const urls = new Map(), dead = new Set(), pulling = new Map();
 const F = (id, k) => `ph/${k}/${id}`, item = id => S.photos.find(p => p.id === id) || Q.find(p => p.id === id), keepQ = () => db.put('kv', 'album', structuredClone(Q));
-export const list = () => { const s = new Set(S.photos.map(p => p.id)); return [...S.photos, ...Q.filter(q => !s.has(q.id))].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)); };
+export const list = () => { const s = new Set(S.photos.map(p => p.id)); return [...S.photos, ...Q.filter(q => !s.has(q.id))].sort((a, b) => a.at.localeCompare(b.at) || (a.s || 0) - (b.s || 0) || a.id.localeCompare(b.id)); };
 export const count = () => list().length;
-export async function boot(x) { X = x; Q = (await db.get('kv', 'album')) || []; addEventListener('online', work); setTimeout(work, 1500); setTimeout(() => care().catch(() => { }), 20000); setTimeout(() => pullDocs().catch(() => { }), 2500); }
-export const clear = async () => { Q = []; await db.del('kv', 'album'); for (const k of await db.keys('files')) if (String(k).startsWith('ph/')) await db.del('files', k); urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); };
+export async function boot(x) { X = x; Q = (await db.get('kv', 'album')) || []; In = (await db.get('kv', 'albumIn')) || []; addEventListener('online', work); document.addEventListener('visibilitychange', () => { if (!document.hidden) { work(); make(); } }); setTimeout(() => { if (S.photos.length) fam.changed(); work(true); make(); orphans().catch(() => { }); }, 1500); setTimeout(() => care().catch(() => { }), 20000); setTimeout(() => pullDocs().catch(() => { }), 2500); }
+/** Copies left behind by a crash. */
+const orphans = async () => { const ids = new Set(In.map(I)); for (const k of await db.keys('files')) if (String(k).startsWith('in/') && !ids.has(k) && !taking) await db.del('files', k); };
+export const clear = async () => { Q = []; In = []; pick = []; await db.del('kv', 'album'); await db.del('kv', 'albumIn'); for (const k of await db.keys('files')) if (/^(ph|in)\//.test(k)) await db.del('files', k); urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); };
 const on = () => X.route() === 'album', msg = e => t({ net: 'needNet', gone: 'alGone', format: 'alFormat', nofilm: 'nofilm' }[e?.message] || 'error');
 
-// ---- adding
-/** cam: just taken with the phone's camera. The time is now, and the picture stays large, because the phone may not keep its own copy. */
+// ---- adding: chosen files -> copied into the app at once (In) -> made ready one by one -> sent one by one (Q).
+// Everything is on the phone's disk from the start, so closing the app in the middle loses nothing; it goes on from the same place.
+let In = [], pick = [], taking = false, making = false, done = 0, sum = null, lost = 0; const I = r => 'in/' + r.id, keepIn = () => db.put('kv', 'albumIn', structuredClone(In)), left = () => new Set([...pick, ...In, ...Q].map(x => x.id)).size, full$ = e => e?.name === 'QuotaExceededError';
+const tally = () => sum ||= { ok: 0, fix: 0, dup: 0, bad: 0 }, sleep = ms => new Promise(r => setTimeout(r, ms));
+/** cam: just taken with the phone's camera. The time is now, and the picture stays large, because the phone may not keep its own copy. There is no limit on how many files or how large. */
 export async function add(files, cam) {
-  if (!files.length) return; if (S.members.length && fam.F && !await X.whoami()) return; navigator.storage?.persist?.().catch(() => { }); let ok = 0, dup = 0, bad = 0, big = 0, n = 0; if (location.hash !== '#/album') X.go('album');
-  for (const f of files) {
-    adding = { a: ++n, b: files.length }; status();
-    try {
-      const v = media.isVideo(f); if (v && f.size > 3e8) { big++; continue; } const id = await media.idOf(f); if (item(id)) { dup++; continue; }
-      const w = cam ? { at: media.athens(Date.now()) } : await media.taken(f), m = v ? await media.video(f) : await media.photo(f, w.at, cam ? 4096 : 2560); await db.put('files', F(id, 'f'), m.full); await db.put('files', F(id, 't'), m.thumb);
-      Q.push({ id, by: S.me, at: w.at, ...(w.est ? { est: 1 } : {}), ...(v ? { v: 1, du: m.du } : {}), ty: m.full.type, w: m.w, h: m.h, n: m.full.size, k: fam.newKey() }); await keepQ(); ok++; if (on() && (ok < 4 || ok % 5 === 0)) X.render();
-    } catch (e) { console.warn('photo', e.name, e.message); if (e.name === 'QuotaExceededError') { adding = null; X.toast(t('alFull')); break; } bad++; }
-  }
-  adding = null; if (on()) X.render(); X.toast([ok ? t('alAdded', { n: ok }) : '', dup ? t('alDup', { n: dup }) : '', big ? t('alBig', { n: big }) : '', bad ? t('alBad', { n: bad }) : ''].filter(Boolean).join(' · ')); work();
+  if (!files.length) return; if (S.members.length && fam.F && !await X.whoami()) return; navigator.storage?.persist?.().catch(() => { }); if (location.hash !== '#/album') X.go('album');
+  const now = Date.now(); if (!left()) done = 0; for (const [i, f] of files.entries()) pick.push({ id: `${now.toString(36)}-${i}-${Math.random().toString(36).slice(2, 7)}`, f, name: f.name, type: f.type, mod: f.lastModified, by: S.me, ...(cam ? { cam: now } : {}) });
+  status(); await intake();
 }
-/** Sends waiting items: the picture first, so that nobody gets an entry without a file. */
-export async function work() {
-  if (busy || !X || !fam.F || fam.F.joining || !navigator.onLine) return status(); busy = true; clearTimeout(again); let lock = null; if (Q.length) try { lock = await navigator.wakeLock?.request('screen'); } catch { }
+async function intake() {
+  if (taking) return; taking = true;
   try {
-    while (Q.length && fam.F && navigator.onLine) {
-      const q = Q[0]; if (fam.managed() && S.me && q.by !== S.me && !q.re) q.by = S.me; const f = await db.get('files', F(q.id, 'f')), th = await db.get('files', F(q.id, 't')); if (!f || !th) { Q = Q.filter(x => x !== q); await keepQ(); continue; }
-      step = 0; status(); if (!q.tp) { q.tp = await vault.send(th, q.k, 't'); await keepQ(); }
-      q.fp = await vault.send(f, q.k, 'f', { copies: q.v ? 1 : 2, have: q.fp || [], on: async (h, p) => { q.fp = h; step = p; status(); await keepQ(); } });
-      if (!Q.includes(q)) { vault.erase([...q.tp, ...q.fp], q.k).catch(() => { }); continue; } // deleted meanwhile
-      if (!fam.F) break; Q = Q.filter(x => x !== q); if (!q.re && !S.photos.some(p => p.id === q.id)) S.photos.push({ ...q }); await db.save(); await keepQ(); fam.changed(); step = null; if (on() && !document.querySelector('dialog')) X.render();
+    while (pick.length) {
+      const r = pick[0], { f, ...m } = r; let full = false;
+      try { await db.put('files', I(r), new Blob([f], { type: f.type })); In.push(m); pick.shift(); await keepIn(); } catch (e) { if (full$(e)) full = true; else { console.warn('intake', e.name, e.message); pick.shift(); tally().bad++; } }
+      make(); if (!full) { for (const x of pick) delete x.no; continue; } pick.shift(); r.no = 1; pick.push(r); /* too large for now: the others first */ if (pick.every(x => x.no)) { if (await room(Math.min(...pick.map(x => x.f.size)))) for (const x of pick) delete x.no; else { lost = pick.length; pick = []; X.toast(t('alFull', { n: lost })); } }
     }
-  } catch (e) { console.warn('upload', e.message); again = setTimeout(work, 20000); } finally { busy = false; step = null; lock?.release().catch(() => { }); status(); }
+  } finally { taking = false; status(); }
 }
-const statusText = () => adding ? t('alPrep', { a: adding.a, b: adding.b }) : !Q.length ? S.photos.length ? t('alSynced') : '' : !fam.F ? t('alLocal') : !navigator.onLine ? t('alWait', { n: Q.length }) : `${t('alSending', { n: Q.length })}${step ? ` · ${Math.round(step * 100)}%` : ''}`;
-const status = () => { const e = document.querySelector('#alst'); if (e) e.textContent = statusText(); };
+/** Makes room by dropping files that are already safe on the servers; the small picture stays. Otherwise waits for the queue to move on. */
+async function room(need) {
+  let got = 0; if (navigator.onLine && fam.F) { const have = new Set(await db.keys('files')), wait = new Set(Q.map(q => q.id)), l = S.photos.filter(p => p.fp && !wait.has(p.id) && have.has(F(p.id, 'f'))).sort((a, b) => (a.by === S.me) - (b.by === S.me) || (b.n || 0) - (a.n || 0)); for (const p of l) { if (got > need * 2 + 2e7) break; if (!(await vault.copies(p.fp[0]) > 0 && await vault.copies(p.fp.at(-1)) > 0)) continue; await db.del('files', F(p.id, 'f')); got += p.n || 0; } }
+  if (got) return true; const n = done; work(); for (let i = 0; i < 90 && (In.length > (making ? 1 : 0) || (Q.length && navigator.onLine && fam.F)); i++) { await sleep(2000); if (done > n) return true; } return false;
+}
+/** Makes the copied files ready: capture time, a copy to share, a small picture. One at a time, so that the phone keeps up. */
+async function make() {
+  if (making) return; making = true; let seen = 0;
+  try {
+    while (In.length) {
+      const r = In[0]; adding = 1; status(); let stop = false;
+      try {
+        r.n = (r.n || 0) + 1; await keepIn(); const raw = await db.get('files', I(r)); if (!raw) throw new Error('gone'); const f = new File([raw], r.name, { type: r.type, lastModified: r.mod }), v = media.isVideo(f), id = await media.idOf(f), had = item(id);
+        if (had) { if (!r.cam && await retime(had, f)) { tally().fix++; await db.save(); await keepQ(); fam.changed(); } else tally().dup++; done++; }
+        else {
+          const w = r.cam ? { at: media.athens(r.cam) } : await media.taken(f), m = r.n > 2 ? await media.asIs(f) : v ? await media.video(f) : await media.photo(f, w.at, r.cam ? 4096 : 2560).catch(e => { if (e.message !== 'format') throw e; return media.asIs(f); }); if (w.end && m.du) w.at = media.shift(w.at, -m.du);
+          await db.put('files', F(id, 't'), m.thumb); await db.put('files', F(id, 'f'), m.full);
+          Q.push({ id, by: r.by, at: w.at, s: media.serial(r.name), ...(w.est ? { est: 1 } : {}), ...(v ? { v: 1, du: m.du } : {}), ty: m.full.type, w: m.w, h: m.h, n: m.full.size, k: fam.newKey() }); await keepQ(); tally().ok++;
+        }
+        In = In.filter(x => x !== r); await keepIn(); await db.del('files', I(r)); if (on() && !document.querySelector('dialog') && (tally().ok < 4 || Date.now() - seen > 5000)) { seen = Date.now(); X.render(); } work();
+      } catch (e) {
+        console.warn('photo', e.name, e.message); if (e.name === 'QuotaExceededError') { r.n = 0; if (!await room(r.mod ? 5e7 : 5e7)) stop = true; }
+        else if (e.message === 'gone' || r.n > 4) { In = In.filter(x => x !== r); await keepIn(); await db.del('files', I(r)); tally().bad++; } else if (In.length > 1) In.push(In.shift()); else await sleep(500);
+      }
+      if (stop) { X.toast(t('alRoom', { n: In.length })); setTimeout(() => make(), 60000); break; }
+    }
+  } finally { making = false; adding = null; }
+  if (!In.length && !pick.length && sum) { const { ok, fix, dup, bad } = sum; sum = null; if (on() && !document.querySelector('dialog')) X.render(); X.toast([ok ? t('alAdded', { n: ok }) : '', fix ? t('alFixed', { n: fix }) : '', dup ? t('alDup', { n: dup }) : '', bad ? t('alBad', { n: bad }) : ''].filter(Boolean).join(' · ')); } status(); work();
+}
+/** Adding a picture again corrects its time, if the file knows better. A time set by hand stays. */
+async function retime(p, f) {
+  if (p.hand || !(fam.boss() || !p.by || p.by === S.me)) return false; const w = await media.taken(f); if (w.at === p.at && !!w.est === !!p.est || w.est && !(p.est && w.nm)) return false;
+  p.at = w.at; p.s = media.serial(f.name); if (w.est) p.est = 1; else delete p.est; return true;
+}
+/** Sends waiting items one after another, photos before videos. A file that fails goes to the back and is tried again later, so it never holds up the others. The file goes first, so that nobody gets an entry without a picture. */
+export async function work(fresh) {
+  if (fresh === true || fresh?.type) for (const q of Q) delete q.wt;
+  if (busy || !X || !fam.F || fam.F.joining || !navigator.onLine || !Q.length) return status(); busy = true; clearTimeout(again); let lock = null, fails = 0, told = Date.now(), news = 0; try { lock = await navigator.wakeLock?.request('screen'); } catch { }
+  const tell = () => { if (news) { news = 0; told = Date.now(); fam.changed(true).catch(e => console.warn('tell', e.message)); } };
+  try {
+    while (Q.length && fam.F && navigator.onLine && fails < 4) {
+      const ready = Q.filter(q => !(q.wt > Date.now())), q = ready.find(x => !x.v) || ready[0]; if (!q) break;
+      try {
+        if (fam.managed() && S.me && q.by !== S.me && !q.re) q.by = S.me; const f = await db.get('files', F(q.id, 'f')), th = await db.get('files', F(q.id, 't')); if (!f || !th) { Q = Q.filter(x => x !== q); await keepQ(); continue; }
+        step = 0; status(); if (!q.tp) { q.tp = await vault.send(th, q.k, 't'); await keepQ(); }
+        q.fp = await vault.send(f, q.k, 'f', { copies: q.v ? 1 : 2, have: q.fp || [], on: async (h, p) => { q.fp = h; step = p; status(); await keepQ(); if (q.v && p < 1 && Q.some(x => !x.v && !(x.wt > Date.now()))) throw new Error('yield'); } });
+        if (!Q.includes(q)) { vault.erase([...q.tp, ...q.fp], q.k).catch(() => { }); continue; } // deleted meanwhile
+        if (!fam.F) break; delete q.wt; delete q.x; Q = Q.filter(x => x !== q); if (!q.re && !S.photos.some(p => p.id === q.id)) S.photos.push({ ...q }); await db.save(); await keepQ(); fails = 0; done++; news++; step = null; if (on()) document.querySelector(`.ph[data-id="${q.id}"] .up`)?.remove(); if (news >= 8 || Date.now() - told > 15000) tell(); // several at once: fewer messages, nothing gets lost on the way
+      } catch (e) { if (e.message === 'yield') continue; /* photos go in between; the video goes on from the same piece */ console.warn('upload', e.message); fails++; q.x = Math.min(8, (q.x || 0) + 1); q.wt = Date.now() + Math.min(3e4, 1500 * 2 ** q.x); await keepQ().catch(() => { }); }
+    }
+  } finally { tell(); busy = false; step = null; lock?.release().catch(() => { }); status(); clearTimeout(again); if (Q.length) again = setTimeout(work, Math.min(15000, Math.max(1500, Math.min(...Q.map(q => q.wt || 0)) - Date.now()))); }
+}
+const statusText = () => { const n = left(); return !n ? S.photos.length ? t('alSynced') : '' : !fam.F ? (In.length || pick.length) ? t('alPrep', { a: done + Q.length, b: done + n }) : t('alLocal') : !navigator.onLine ? t('alWait', { n }) : `${t('alSending', { a: done, b: done + n })}${step ? ` · ${Math.round(step * 100)}%` : ''}`; };
+const bar = () => { const n = left(); return n && fam.F ? Math.round((done + (step || 0)) / (done + n) * 100) : -1; };
+const status = () => { const e = document.querySelector('#alst'); if (e) e.textContent = statusText(); const b = document.querySelector('#albar'), v = bar(); if (b) { b.hidden = v < 0; b.firstElementChild.style.width = Math.max(2, v) + '%'; } };
 /** Once a day: put back pictures that this phone has and the servers lost. */
 async function care() {
   const last = (await db.get('kv', 'albumCare')) || { t: 0, i: 0 }; if (!fam.F || !navigator.onLine || Date.now() - last.t < 72e6 || !S.photos.length) return; const have = new Set(await db.keys('files')), l = S.photos.filter(p => have.has(F(p.id, 'f'))); let n = 0;
@@ -60,14 +108,14 @@ const secs = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2
 const days = () => { const o = {}; for (const p of list()) (o[dayOf(p)] ||= []).push(p); return Object.entries(o); };
 const img = (p, c = '') => `<img class="${c}" data-t="${p.id}" ${urls.has(p.id) ? `src="${urls.get(p.id)}"` : ''} alt="" decoding="async">`;
 const label = p => `${p.v ? t('video') : t('photo')}, ${X.full(dayOf(p))}, ${time(p)}${p.by ? `, ${X.name(p.by)}` : ''}`;
-const cell = (p, c = '') => `<button class="ph ${c}" style="--r:${Math.min(2.2, Math.max(.6, (p.w || 4) / (p.h || 3))).toFixed(3)}" data-a="photo" data-id="${p.id}" aria-label="${X.h(label(p))}">${img(p)}${p.v ? `<span class="vd">${X.ic('play')}${p.du ? X.ltr(secs(p.du)) : ''}</span>` : ''}${Q.includes(p) ? `<span class="up">${X.ic('clock')}</span>` : ''}${p.c ? `<span class="cp">${X.h(p.c)}</span>` : ''}</button>`;
+const cell = (p, c = '') => `<button class="ph ${c}" style="--r:${Math.min(2.2, Math.max(.6, (p.w || 4) / (p.h || 3))).toFixed(3)}" data-a="photo" data-id="${p.id}" aria-label="${X.h(label(p))}">${img(p)}${p.v ? `<span class="vd">${X.ic('play')}${p.du ? X.ltr(secs(p.du)) : ''}</span>` : ''}${Q.includes(p) ? `<span class="up">${X.ic('clock')}</span>` : ''}<span class="tm" dir="ltr">${p.est ? '≈' : ''}${time(p)}</span>${p.c ? `<span class="cp">${X.h(p.c)}</span>` : ''}</button>`;
 export function view() {
   if (!X) return ''; // still starting; drawn right after
-  const l = list(), nv = l.filter(p => p.v).length, cover = [...l].reverse().find(p => !p.v && p.w > p.h) || [...l].reverse().find(p => !p.v) || l.at(-1), addB = `<label class="btn addp">${X.ic('image-plus')}<span>${t('alAdd')}</span><input type="file" accept="image/*,video/*" multiple data-c="addphotos"></label><div class="cams">${[['image/*', 'camera', 'camPhoto'], ['video/*', 'video', 'camVideo']].map(([a, i, k]) => `<label class="btn ghost addp">${X.ic(i)}<span>${t(k)}</span><input type="file" accept="${a}" capture="environment" data-c="camera"></label>`).join('')}</div>`;
+  const l = list(), nv = l.filter(p => p.v).length, ne = l.filter(p => p.est).length, cover = [...l].reverse().find(p => !p.v && p.w > p.h) || [...l].reverse().find(p => !p.v) || l.at(-1), addB = `<label class="btn addp">${X.ic('image-plus')}<span>${t('alAdd')}</span><input type="file" accept="image/*,video/*" multiple data-c="addphotos"></label><div class="cams">${[['image/*', 'camera', 'camPhoto'], ['video/*', 'video', 'camVideo']].map(([a, i, k]) => `<label class="btn ghost addp">${X.ic(i)}<span>${t(k)}</span><input type="file" accept="${a}" capture="environment" data-c="camera"></label>`).join('')}</div>`;
   if (!l.length) return X.head(t('album')) + `<section class="card alz"><div class="fan" aria-hidden="true">${['xmas-square', 'plaka', 'xmas-village'].map(x => `<i>${X.pic(x)}</i>`).join('')}</div><h2>${t('alEmpty')}</h2><p>${t('alIntro')}</p>${addB}<p class="note">${t('camNote')}</p><p class="note" id="alst">${statusText()}</p></section>${fam.F ? '' : X.groupCard()}`;
   return X.head(t('album')) + `<section class="alh">${cover ? img(cover) : ''}<div><h2>${t('alTitle')}</h2><p>${[t('alPhotos', { n: l.length - nv }), nv ? t('alVideos', { n: nv }) : ''].filter(Boolean).join(' · ')}</p></div></section>
-    <div class="ala">${addB}<button class="btn ghost" data-a="slides">${X.ic('play')}${t('slides')}</button><button class="btn ghost" data-a="movie">${X.ic('film')}${t('movie')}</button><button class="btn ghost" data-a="getall">${X.ic('download')}${t('getAll')}</button></div><p class="note" id="alst" role="status">${statusText()}</p>${fam.F ? '' : X.groupCard()}
-    ${days().map(([d, ps]) => { const n = DATES.indexOf(d), big = ps.length > 3 ? ps.find(p => !p.v && p.w > p.h * 1.2) : null; return `<section class="ald"><header><b>${Number(d.slice(8))}</b><div><small>${n >= 0 ? `${t('tripDay', { n: n + 1 })} · ` : ''}${X.full(d)}</small><h2>${n >= 0 ? X.h(L(DAYS[d][1])) : X.full(d)}</h2></div><button class="ib" data-a="getday" data-day="${d}" aria-label="${t('saveDay')}: ${X.full(d)}">${X.ic('download')}</button></header><div class="wall">${big ? cell(big, 'wide1') : ''}${ps.filter(p => p !== big).map(p => cell(p)).join('')}</div></section>`; }).join('')}`;
+    <div class="ala">${addB}<button class="btn ghost" data-a="slides">${X.ic('play')}${t('slides')}</button><button class="btn ghost" data-a="movie">${X.ic('film')}${t('movie')}</button><button class="btn ghost" data-a="getall">${X.ic('download')}${t('getAll')}</button></div><p class="note" id="alst" role="status">${statusText()}</p><div class="prog" id="albar" ${bar() < 0 ? 'hidden' : ''}><i style="width:${Math.max(2, bar())}%"></i></div>${ne ? `<p class="note">${t('alEst', { n: ne })}</p>` : ''}${fam.F ? '' : X.groupCard()}
+    ${days().map(([d, ps]) => { const n = DATES.indexOf(d), big = ps.length > 3 && !ps[0].v && ps[0].w > ps[0].h * 1.2 ? ps[0] : null; /* large only when it is really the first */ return `<section class="ald"><header><b>${Number(d.slice(8))}</b><div><small>${n >= 0 ? `${t('tripDay', { n: n + 1 })} · ` : ''}${X.full(d)}</small><h2>${n >= 0 ? X.h(L(DAYS[d][1])) : X.full(d)}</h2></div><button class="ib" data-a="getday" data-day="${d}" aria-label="${t('saveDay')}: ${X.full(d)}">${X.ic('download')}</button></header><div class="wall">${big ? cell(big, 'wide1') : ''}${ps.filter(p => p !== big).map(p => cell(p)).join('')}</div></section>`; }).join('')}`;
 }
 
 // ---- one photo or video, full screen
@@ -84,7 +132,7 @@ export function open(id) {
   d.onclick = async e => {
     const q = e.target.closest('[data-q]')?.dataset.q, p = l[i]; if (!q) return; if (q === 'x') d.close(); if (q === 'prev') move(-1); if (q === 'next') move(1);
     if (q === 'save') try { hand([new File([await full(p)], fname(p), { type: p.ty })]); } catch (x) { X.toast(msg(x)); }
-    if (q === 'edit') { const v = await X.form(t('edit'), X.fld('c', t('caption'), p.c || '', 'text', 'maxlength="120"') + X.fld('at', t('takenAt'), p.at.slice(0, 16), 'datetime-local', 'required')); if (!v) return; const at = v.at + p.at.slice(16); if (v.at !== p.at.slice(0, 16) && media.isAt(at)) { p.at = at; delete p.est; } p.c = v.c.trim(); await db.save(); await keepQ(); fam.changed(); l = list(); i = l.findIndex(y => y.id === p.id); show(); if (on()) X.render(); }
+    if (q === 'edit') { const v = await X.form(t('edit'), X.fld('c', t('caption'), p.c || '', 'text', 'maxlength="120"') + X.fld('at', t('takenAt'), p.at.slice(0, 16), 'datetime-local', 'required')); if (!v) return; const at = v.at + p.at.slice(16); if (v.at !== p.at.slice(0, 16) && media.isAt(at)) { p.at = at; delete p.est; p.hand = 1; } p.c = v.c.trim(); await db.save(); await keepQ(); fam.changed(); l = list(); i = l.findIndex(y => y.id === p.id); show(); if (on()) X.render(); }
     if (q === 'del') { if (!await X.ask(t('alDel'), t('delete'), true)) return; await remove(p); l = list(); i = Math.min(i, l.length - 1); if (on()) X.render(); show(); }
   }; show();
 }
@@ -118,7 +166,7 @@ async function show(mu) {
 }
 
 // ---- saving: single files, a day, everything
-const safe = s => String(s || '').replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 24), fname = p => `${p.at.slice(0, 10)}_${p.at.slice(11).replace(/:/g, '-')}${p.by ? '_' + safe(X.name(p.by)) : ''}_${p.id.slice(-4)}.${p.v ? /webm/.test(p.ty) ? 'webm' : 'mp4' : 'jpg'}`;
+const safe = s => String(s || '').replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 24), fname = p => `${p.at.slice(0, 10)}_${p.at.slice(11).replace(/:/g, '-')}${p.by ? '_' + safe(X.name(p.by)) : ''}_${p.id.slice(-4)}.${p.v ? /webm/.test(p.ty) ? 'webm' : 'mp4' : { 'image/heic': 'heic', 'image/heif': 'heif', 'image/png': 'png', 'image/webp': 'webp' }[p.ty] || 'jpg'}`;
 /** iPhone: the share sheet has "Save Image". Android: straight to the phone's downloads, which the gallery shows. */
 async function hand(files) {
   if (X.IOS && navigator.canShare?.({ files })) try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }

@@ -136,3 +136,11 @@ test('Lycabettus moves to Saturday sunset once', async () => {
   const { update } = await import('../src/js/seed.js'), o = defaults(), x = o.plan.filter(a => a.place === 'lycabettus'); assert.equal(x.length, 1); assert.equal(x[0].date + x[0].time, '2027-01-0216:45');
   x[0].time = '20:00'; update(o, 4); assert.equal(o.plan.filter(a => a.place === 'lycabettus').length, 1); assert.equal(x[0].time, '20:00');
 });
+test('album: time from the file name when the camera data is gone', async () => {
+  const { nameDate: n, taken, xmpDate, serial } = await import('../src/js/media.js'), rd = f => fs.readFileSync(new URL('./media/' + f, import.meta.url)), F = (b, name, type = 'image/jpeg', mod = Date.UTC(2026, 11, 30, 20)) => new File([b], name, { type, lastModified: mod });
+  for (const [f, at, est] of [['20261230_143512.jpg', '2026-12-30T14:35:12'], ['IMG_20261230_143512_1.jpg', '2026-12-30T14:35:12'], ['PXL_20261230_123512123.jpg', '2026-12-30T14:35:12'], ['Screenshot_20261230-143512_Maps.png', '2026-12-30T14:35:12'], ['1798634112000.jpg', '2026-12-30T14:35:12'], ['WhatsApp Image 2026-12-30 at 2.35.12 PM.jpeg', '2026-12-30T14:35:12', 1], ['photo_2026-12-30_14-35-12.jpg', '2026-12-30T14:35:12', 1], ['IMG-20261230-WA0007.jpg', '2026-12-30T12:00:07', 1]]) { const r = n(f); assert.equal(r?.at, at, f); assert.equal(r.est, est, f); }
+  for (const f of ['1000012345.jpg', 'IMG_1234.HEIC', 'image.jpg', '20991230_143512.jpg', '']) assert.equal(n(f), null, f);
+  assert.deepEqual(await taken(F(rd('p1.jpg'), '20250101_000000.jpg')), { at: '2026-12-29T16:10:05' }); assert.equal((await taken(F(rd('p7.jpg'), '20261230_091500.jpg'))).at, '2026-12-30T09:15:00');
+  const wa = await taken(F(rd('p7.jpg'), 'IMG-20261230-WA0001.jpg')); assert.deepEqual([wa.at, wa.est], ['2026-12-30T22:00:00', 1]); assert.equal((await taken(F(rd('v1.mp4'), '20261230_135800.mp4', 'video/mp4'))).at, '2026-12-30T13:58:00');
+  assert.equal(xmpDate(new TextEncoder().encode('<x photoshop:DateCreated="2026-12-30T14:35:12+01:00">')), '2026-12-30T15:35:12'); assert.equal(xmpDate(new TextEncoder().encode('<xmp:CreateDate>2026-12-30T14:35:12</xmp:CreateDate>')), '2026-12-30T14:35:12'); assert.ok(serial('IMG_0010.jpg') > serial('IMG_0009.jpg'));
+});

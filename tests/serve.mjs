@@ -5,11 +5,11 @@ export const stats = { ranges: 0, failAfter: Infinity };
 /** A small Nostr relay for tests: checks signatures, stores events, replaces events with the same d tag. */
 export const relay = { log: [], off: false };
 /** A small Blossom server for tests: checks the signed permission and the hash. */
-export const vault = { m: new Map(), off: false };
+export const vault = { m: new Map(), off: false, flaky: 0, n: 0 };
 async function vaultServe(q, r) {
   const { schnorr } = await import('@noble/curves/secp256k1.js'), { createHash } = await import('node:crypto'), un = h => Uint8Array.from(Buffer.from(h, 'hex')), sum = b => createHash('sha256').update(b).digest('hex'), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization', 'access-control-allow-methods': '*' }, end = (c, b) => { r.writeHead(c, H); r.end(b); };
   if (vault.off) return q.socket.destroy(); if (q.method === 'OPTIONS') return end(204); const x = q.url.split('/').pop(), ok = (act, hash) => { try { const e = JSON.parse(Buffer.from(q.headers.authorization.split(' ')[1], 'base64')), id = sum(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])); return id === e.id && e.kind === 24242 && schnorr.verify(un(e.sig), un(e.id), un(e.pubkey)) && e.tags.some(t => t[0] === 't' && t[1] === act) && e.tags.some(t => t[0] === 'x' && t[1] === hash) && e.pubkey; } catch { return false; } };
-  if (q.method === 'PUT') { const c = []; for await (const b of q) c.push(b); const b = Buffer.concat(c), h = sum(b), pk = ok('upload', h); if (!pk) return end(401); vault.m.set(h, { b, pk }); return end(200, JSON.stringify({ sha256: h })); }
+  if (q.method === 'PUT') { const c = []; for await (const b of q) c.push(b); if (vault.flaky && ++vault.n % vault.flaky === 0) return end(503); const b = Buffer.concat(c), h = sum(b), pk = ok('upload', h); if (!pk) return end(401); vault.m.set(h, { b, pk }); return end(200, JSON.stringify({ sha256: h })); }
   const v = vault.m.get(x); if (!v) return end(404); if (q.method === 'DELETE') { if (ok('delete', x) !== v.pk) return end(403); vault.m.delete(x); return end(204); } end(200, q.method === 'HEAD' ? undefined : v.b);
 }
 async function attach(server) {
