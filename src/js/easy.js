@@ -128,3 +128,16 @@ export function near(o, EATS, WORDS) {
   call('call-sun', d6, ['Call at 11:00 to check they are open: Motor Museum +30 210 881 6187, I Kriti +30 210 382 6998', 'להתקשר ב־11:00 ולוודא שפתוח: מוזיאון המכוניות ‎+30 210 881 6187, ‏I Kriti ‎+30 210 382 6998', 'الاتصال الساعة 11:00 للتأكد أنهما مفتوحان: متحف السيارات ‎+30 210 881 6187، ‏I Kriti ‎+30 210 382 6998', 'Τηλεφωνήστε στις 11:00: Μουσείο Αυτοκινήτου 210 881 6187, Η Κρήτη 210 382 6998']);
   return o;
 }
+/** Little Kook is done: straight from the sunset to dinner. */
+export function noKook(o) {
+  if (!o.plan.length) return o;
+  o.plan = o.plan.filter(a => a.done || !(a.date >= d5 && a.place === 'little-kook'));
+  for (const a of o.plan) {
+    if (a.done || a.date !== d5) continue;
+    if (a.place === 'eat-kokkora' && a.time === '19:30') a.time = '18:45';
+    if (a.place === 'lycabettus' && Array.isArray(a.note)) a.note = ['A short taxi to the cable car at Aristippou 1, Kolonaki. There are steps before the lower station and after the upper one. Anyone who wants no stairs rests at the hotel and meets everyone at dinner at 18:45. Sunset is about 17:17. Ask the driver to wait or to come back at 18:10.', 'מונית קצרה לרכבל ברחוב אריסטיפו 1, קולונאקי. יש מדרגות לפני התחנה התחתונה ואחרי העליונה. מי שלא רוצה מדרגות נח במלון ופוגש את כולם בארוחת הערב ב־18:45. השקיעה בערך ב־17:17. בקשו מהנהג לחכות או לחזור ב־18:10.', 'تاكسي قصير إلى التلفريك في أريستيبو 1، كولوناكي. توجد درجات قبل المحطة السفلى وبعد العليا. من لا يريد الدرج يستريح في الفندق ويلتقي بالجميع على العشاء 18:45. الغروب نحو 17:17.', 'Ταξί έως το τελεφερίκ, Αριστίππου 1. Υπάρχουν σκαλιά κάτω και πάνω. Όποιος δεν θέλει σκαλιά ξεκουράζεται και έρχεται στο δείπνο στις 18:45. Δύση περίπου 17:17.'];
+  }
+  const c = o.check.find(x => x.id === 'call-sat' && !x.done);
+  if (c) c.title = ['Call to check they are open today: Blends at Aigli +30 214 409 9800, Kokkora +30 210 321 1565', 'להתקשר ולוודא שפתוח היום: Blends at Aigli ‎+30 214 409 9800, ‏Kokkora ‎+30 210 321 1565', 'الاتصال للتأكد أنهما مفتوحان اليوم: Blends at Aigli ‎+30 214 409 9800، Kokkora ‎+30 210 321 1565', 'Τηλεφωνήστε αν είναι ανοιχτά σήμερα: Blends στην Αίγλη 214 409 9800, Κόκκορας 210 321 1565'];
+  return o;
+}
