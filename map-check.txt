@@ -1,0 +1,69 @@
+{
+ "version": "354c060fea06",
+ "built": "2026-12-28",
+ "bbox": [
+  23.6,
+  37.8,
+  24.03,
+  38.09
+ ],
+ "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+ "files": [
+  {
+   "name": "athens.pmtiles",
+   "size": 29279068,
+   "sha256": "d2242a08efc02e9b3e3ebce3c516ee801d464414e385bddd3f78fa65ff199c8b"
+  },
+  {
+   "name": "graph.bin.gz",
+   "size": 4735632,
+   "sha256": "6f85dc33c98d716377b0d60f5966c34de9a50c05eed4b3487ee042f247769da6"
+  },
+  {
+   "name": "pois.json.gz",
+   "size": 1301678,
+   "sha256": "e7fd8d40ed3a16e5ae05e3d9fdb073fae50f77fd7382653039f20e5e0a9b9881"
+  }
+ ],
+ "stats": {
+  "nodes": 174981,
+  "edges": 254657,
+  "pois": 34743,
+  "streets": 28954
+ }
+}
+acropolis-museum  32 m to a path | near: Acropolis Museum 4m; Road NMA I 6m
+plaka             3 m to a path | near: Dora Stratou 42m; Museum of Folk Art and Tradition 77m
+syntagma          1 m to a path | near: Syntagma Square 13m; Onomata Thymaton Sidirodromikou Dystychimatos sta Tempi to 2023 97m
+ermou             7 m to a path | near: Mary of Romvi 29m; Saint Barbara 121m
+monastiraki       8 m to a path | near: Vaulted bed of Eridanos river 23m; Olivium Museum 30m
+little-kook       6 m to a path | near: Gennisi Christou 35m; Chabad House Athens 39m
+national-garden   1 m to a path | near: Ioannis Kapodistrias 18m; Aristotelis Valaoritis 46m
+stadium           3 m to a path | near: Panathenaic Stadium 20m; Olympic Torches and Posters 130m
+flisvos           40 m to a path | near: Floating "Neraida" museum 101m; Protefs II S-113 159m
+zoo               5 m to a path | near: Drakos Komonto 6m; Gigantiaia chelona 16m
+lycabettus        6 m to a path | near: Lycabettus 7m; Chapel of St. George 26m
+santa-park        29 m to a path | near: Children's shadow theater 94m; Children's toys Benaki Museum 170m
+illusions         7 m to a path | near: Museum of Illusions 5m; Poikili Stoa 47m
+aquarium          38 m to a path | near: Athens Olympic Museum 82m; Kormos freatiou Adrianeiou Ydragogeiou 305m
+garden-play       21 m to a path | near: Amalia's Seat 32m; Dionysios Solomos 47m
+cook              2 m to a path | near: Mnimeio ektelesthenton tis PEAN 70m; Kostas Perrikos 74m
+motor             9 m to a path | near: Hellenic Motor Museum 23m; Theatro Poreia 66m
+planetarium       2 m to a path | near: Eugenides Foundation New Digital Planetarium 21m; Archeological Excavation Site Faliro Delta 215m
+snfcc             29 m to a path | near: Greek National Opera 55m; Thea pros Faliriko Delta 122m
+xmas-village      33 m to a path | near: King Constantine I 58m; Notis Botsaris 68m
+xmas-factory      15 m to a path | near: Industrial Gas Museum 29m; Amfitheatro «Miltiadis Evert» 87m
+kypseli           1 m to a path | near: Snehta Residency 110m; "o" art space 135m
+airport           9 m to a path | near: Exhibition of archeological findings from the airport area 223m; Petrou kai Pavlou 1384m
+syntagma > monastiraki: 881 m walk, 800 m direct, 10 steps, 7 ms
+syntagma > acropolis-museum: 1188 m walk, 954 m direct, 12 steps, 7 ms
+national-garden > stadium: 781 m walk, 667 m direct, 14 steps, 5 ms
+monastiraki > little-kook: 265 m walk, 216 m direct, 4 steps, 5 ms
+syntagma > kypseli: 3384 m walk, 2862 m direct, 19 steps, 10 ms
+syntagma > lycabettus: 1823 m walk, 1018 m direct, 23 steps, 7 ms
+syntagma > flisvos: 7314 m walk, 6556 m direct, 40 steps, 12 ms
+Σύνταγμα -> Syntagma (transit) 37.9755,23.73567 | Syntagma (transit) 37.97443,23.73534
+Little Kook -> Little Kook (cafe) 37.97774,23.72437
+Ermou -> Ermou (street) 37.97662,23.72686 | Ermou (street) 37.9773,23.72172
+Flisvos -> Flisvos (transit) 37.92356,23.69271 | Flisvos Marina (area) 37.93205,23.68112
+Ippokrateio -> IPPOKRATEION (shop) 37.98244,23.7268 | Parartima Ippokrateiou Nosokomeiou Athinon (hospital) 37.98302,23.75843

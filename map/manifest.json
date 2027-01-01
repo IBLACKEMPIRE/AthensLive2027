@@ -1,0 +1,34 @@
+{
+ "version": "354c060fea06",
+ "built": "2026-12-28",
+ "bbox": [
+  23.6,
+  37.8,
+  24.03,
+  38.09
+ ],
+ "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+ "files": [
+  {
+   "name": "athens.pmtiles",
+   "size": 29279068,
+   "sha256": "d2242a08efc02e9b3e3ebce3c516ee801d464414e385bddd3f78fa65ff199c8b"
+  },
+  {
+   "name": "graph.bin.gz",
+   "size": 4735632,
+   "sha256": "6f85dc33c98d716377b0d60f5966c34de9a50c05eed4b3487ee042f247769da6"
+  },
+  {
+   "name": "pois.json.gz",
+   "size": 1301678,
+   "sha256": "e7fd8d40ed3a16e5ae05e3d9fdb073fae50f77fd7382653039f20e5e0a9b9881"
+  }
+ ],
+ "stats": {
+  "nodes": 174981,
+  "edges": 254657,
+  "pois": 34743,
+  "streets": 28954
+ }
+}
