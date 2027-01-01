@@ -12,7 +12,7 @@ export function dayStops(list, hotel, place, { arrival, departure } = {}) {
   };
   if (home && !arrival) add(home);
   for (const a of list) {
-    const p = place(a.place), here = p ? { lat: p.lat, lon: p.lon, id: p.id } : home && (a.icon === 'bed' || (a.icon === 'luggage' && !arrival && !departure)) ? home : null;
+    const p = place(a.place), here = p ? { lat: p.lat, lon: p.lon, id: p.id } : home && (a.icon === 'bed' || a.id === 'm-coin' || (a.icon === 'luggage' && !arrival && !departure)) ? home : null;
     if (/^car-taxi/.test(a.icon)) { taxi = true; if (here) add(here); continue; }
     if (here) add(here, a);
   }
