@@ -608,6 +608,14 @@ mlNote|The dishes are suggestions. Menus and holiday hours can change, so check 
 alFixed|time corrected for {n}|הזמן תוקן ב־{n}|صُحّح وقت {n}|διορθώθηκε η ώρα σε {n}
 alEst|≈ {n} without the exact capture time, for example from WhatsApp. To correct one, add the original from the phone’s gallery, or open it and tap the pencil.|≈ ב־{n} אין שעת צילום מדויקת, למשל כשהתמונה הגיעה מוואטסאפ. לתיקון: הוסיפו את המקור מהגלריה של מי שצילם, או פתחו את התמונה והקישו על העיפרון.|≈ {n} بلا وقت تصوير دقيق، مثل صور واتساب. للتصحيح: أضيفوا الأصل من معرض الهاتف، أو افتحوا الصورة واضغطوا القلم.|≈ {n} χωρίς ακριβή ώρα λήψης, π.χ. από WhatsApp. Προσθέστε το πρωτότυπο ή ανοίξτε τη φωτογραφία και πατήστε το μολύβι.
 walkEasy|No walk of 5 minutes or more: a taxi takes you door to door, without the metro. You are six, so ask for a van or order two taxis.|בלי הליכה של 5 דקות או יותר: מונית מדלת לדלת, בלי מטרו. אתם שישה, אז בקשו ואן או הזמינו שתי מוניות.|لا مشي لخمس دقائق أو أكثر: تاكسي من الباب إلى الباب، بلا مترو. أنتم ستة، فاطلبوا فان أو سيارتي أجرة.|Καμία διαδρομή 5 λεπτών ή περισσότερο: ταξί πόρτα πόρτα, χωρίς μετρό. Είστε έξι: βαν ή δύο ταξί.
+shareDay|Send the plan to someone|שליחת התוכנית למישהו|إرسال البرنامج إلى شخص|Αποστολή προγράμματος
+shareDayS|An ordinary message with times, addresses and map links. They don’t need the app.|הודעה רגילה עם שעות, כתובות וקישורי מפה. לא צריך את האפליקציה כדי לקרוא.|رسالة عادية فيها الأوقات والعناوين وروابط الخريطة. لا حاجة إلى التطبيق.|Απλό μήνυμα με ώρες, διευθύνσεις και χάρτες. Δεν χρειάζεται η εφαρμογή.
+shareWhat|Which days|אילו ימים|أي أيام|Ποιες μέρες
+shareRest|From this day to the end of the trip|מהיום הזה ועד סוף הטיול|من هذا اليوم حتى نهاية الرحلة|Από αυτή τη μέρα έως το τέλος
+shareNotes|How much|כמה פירוט|مقدار التفاصيل|Λεπτομέρειες
+shareShort|Short list|רשימה קצרה|قائمة قصيرة|Σύντομη λίστα
+shareLong|With explanations|עם הסברים|مع الشرح|Με εξηγήσεις
+shareOther|Another app|אפליקציה אחרת|تطبيق آخر|Άλλη εφαρμογή
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];
