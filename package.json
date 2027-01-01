@@ -22,7 +22,7 @@
     "playwright": "1.66.1",
     "ws": "8.23.4"
   },
-  "version": "2.15.0",
+  "version": "2.16.0",
   "description": "Offline-first family trip companion for Athens",
   "scripts": {
     "build": "node build.mjs mapout",
