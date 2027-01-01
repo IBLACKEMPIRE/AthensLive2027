@@ -105,3 +105,7 @@ export function late(o) {
   set('n-agora', '19:45', '21:15', ['Something small to share: a sandwich or pasta, and hot chocolate. Order early, in case the kitchen closes before the café. Taxi back at about 22:15.', 'משהו קטן לחלוקה: כריך או פסטה, ושוקו חם. הזמינו מוקדם, למקרה שהמטבח נסגר לפני בית הקפה. מונית חזרה בערך ב־22:15.', 'شيء خفيف للمشاركة: سندويش أو باستا وشوكولاتة ساخنة. اطلبوا مبكراً فقد يُغلق المطبخ قبل المقهى. تاكسي للعودة نحو 22:15.', 'Κάτι μικρό στη μέση και ζεστή σοκολάτα. Παραγγείλετε νωρίς. Ταξί επιστροφής περίπου στις 22:15.']);
   return o;
 }
+/** Italian dinner on New Year's evening. */
+export function italian(o, EATS) {
+  const a = o.plan.find(x => x.id === 'n-agora'), p = EATS.find(e => e.id === 'eat-machevuoi'); if (a && !a.done && a.place === 'eat-agora') Object.assign(a, { time: '21:40', place: p.id, title: ['Dinner', 'ארוחת ערב', 'عشاء', 'Δείπνο'].map((t, i) => `${t}: ${p.name[i]}`), note: p.order }); return o;
+}

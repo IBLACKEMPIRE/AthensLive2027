@@ -12,7 +12,7 @@ export const DAYS = {
   '2027-01-04': ['airport', ['Time to fly home', 'חוזרים הביתה', 'العودة إلى البيت', 'Ώρα για το σπίτι']],
 };
 /** Photos that set a mood instead of showing the exact place. */
-import { fillMeals, EATS, WORDS } from './meals.js'; import { easyDays, bringBack, aquarium, today, swap, late } from './easy.js';
+import { fillMeals, EATS, WORDS } from './meals.js'; import { easyDays, bringBack, aquarium, today, swap, late, italian } from './easy.js';
 export const MOOD = ['xmas-village', 'xmas-park'];
 export const DATES = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'];
 
@@ -199,14 +199,14 @@ let n = 0;
 export const uid = () => Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 6);
 export function defaults() {
   const nm = (en, he, ar, el) => [en, he, ar, el];
-  return late(swap(today(aquarium(bringBack(easyDays(hill(fillMeals({
-    app: 'athens-live', v: 1, rev: 11, lang: '', me: '',
+  return italian(late(swap(today(aquarium(bringBack(easyDays(hill(fillMeals({
+    app: 'athens-live', v: 1, rev: 12, lang: '', me: '',
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
     plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], maxWalk: 15, expenses: [], rate: { v: null, ts: 0 }, target: null,
     meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {}, under6: 0,
-  })), EATS, WORDS), PLAN, HILL[0], EATS, WORDS)), PLAN, EATS, WORDS), PLAN, EATS, WORDS));
+  })), EATS, WORDS), PLAN, HILL[0], EATS, WORDS)), PLAN, EATS, WORDS), PLAN, EATS, WORDS)), EATS);
 }
 
 const HILL = [['Lycabettus at sunset, and Athens lit up', 'ליקביטוס: שקיעה ואתונה מוארת', 'ليكابيتوس: الغروب وأثينا المضيئة', 'Λυκαβηττός: ηλιοβασίλεμα και φώτα'], ['Taxi to the cable car at Aristippou 1, Kolonaki. A return ticket is €13 each; ask about a children’s fare and bring cash. The sun sets at about 17:15. Stay until the city lights up, see the little white church of St George, and be back down by 18:15. It is windy at the top, so bring coats, and hold the children’s hands by the wall. If it is cloudy or raining, go on Sunday 3 January at 09:45 instead.', 'מונית לרכבל ברחוב אריסטיפו 1, קולונאקי. כרטיס הלוך ושוב €13 לאדם; שאלו על מחיר לילדים וקחו מזומן. השקיעה בערך ב־17:15. נשארים עד שהעיר נדלקת, רואים את כנסיית גאורגיוס הקדוש הלבנה, ויורדים עד 18:15. למעלה יש רוח, אז קחו מעילים, והחזיקו לילדים ידיים ליד המעקה. אם מעונן או יורד גשם, עוברים ליום ראשון 3 בינואר ב־09:45.', 'تاكسي إلى التلفريك في شارع أريستيبو 1، كولوناكي. التذكرة ذهاباً وإياباً ‎€13 للشخص؛ اسألوا عن سعر الأطفال وخذوا نقوداً. الغروب نحو 17:15. ابقوا حتى تضيء المدينة، وشاهدوا كنيسة القديس جورج البيضاء، وانزلوا قبل 18:15. الجو عاصف في الأعلى، فخذوا معاطف وأمسكوا أيدي الأطفال قرب الحاجز. إن كان الجو غائماً أو ماطراً فاذهبوا الأحد 3 يناير 09:45.', 'Ταξί έως το τελεφερίκ, Αριστίππου 1, Κολωνάκι. Με επιστροφή €13 το άτομο. Δύση περίπου 17:15, κάτω έως 18:15. Πάρτε μπουφάν και μετρητά. Με συννεφιά ή βροχή, Κυριακή 3/1 στις 09:45.']];
@@ -246,6 +246,7 @@ export function update(o, from) {
   if (from < 9) today(o, PLAN, EATS, WORDS);
   if (from < 10) swap(o, PLAN, EATS, WORDS);
   if (from < 11) late(o);
-  o.rev = 11;
+  if (from < 12) italian(o, EATS);
+  o.rev = 12;
   return o;
 }
