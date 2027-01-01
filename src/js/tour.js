@@ -26,6 +26,7 @@ export function dayLegs(stops, graph, avoidSteps, { limit = 15, date = '' } = {}
   return stops.slice(1).map((b, i) => {
     const a = stops[i], direct = dist(a, b), base = { i, color: COLORS[i % COLORS.length] }, cab = x => ({ ...base, ride: true, dist: direct, mins: null, exact: false, pts: [a, b], ...x }); if (b.ride || direct > 6000 || a.id === 'lycabettus' || b.id === 'lycabettus') return cab(); // a steep hill: never on foot
     const w = direct < 3200 ? foot(a, b) : null; if (w && w.mins < limit) return { ...base, ride: false, dist: w.rough ? direct : w.dist, mins: w.mins, exact: !w.rough, pts: w.pts };
+    if (limit <= 5) return cab(w ? { onFoot: w.mins } : {}); // easy days: a car to the door, no metro stairs
     const shut = rules(date, b.time ? '' : a.time, b.time), m = shut && trip(a, b, (x, y) => foot(x, y).mins, limit, shut), on = w ? { onFoot: w.mins } : {}; if (!m) return cab(on);
     const at = k => ({ lat: ST[k][0], lon: ST[k][1] }); return { ...base, ride: false, metro: m, ...on, dist: direct, walkDist: m.walk * 69, mins: m.mins, exact: false, pts: [a, at(m.legs[0].from), ...m.legs.map(h => at(h.to)), b] };
   });

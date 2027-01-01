@@ -1,0 +1,41 @@
+// The easy version of the last days: door to door by taxi, places to sit, and no walk longer than a few minutes.
+const d4 = '2027-01-01', d5 = '2027-01-02', d6 = '2027-01-03', d7 = '2027-01-04', at = (time, title, note, x = {}) => ({ time, ...(title ? { title } : {}), ...(note ? { note } : {}), ...x });
+/** [date, start of the English title now, the change; null removes the item] */
+const STEPS = [
+  [d4, 'Little Kook', at('11:45', null, ['Taxi to the corner of Karaiskaki Street, then 1–2 minutes. Ask for a table on the ground floor, because some rooms are up the stairs. If there is a queue, sit next door while one person waits. Holiday hours may differ; call first: +30 210 321 4144.', 'מונית עד פינת רחוב קראיסקאקי, ומשם דקה־שתיים. בקשו שולחן בקומת הקרקע, כי חלק מהחדרים במעלה מדרגות. אם יש תור, שבו בבית קפה סמוך ואחד מחכה. שעות החג יכולות להשתנות; התקשרו לפני: ‎+30 210 321 4144.', 'تاكسي إلى زاوية شارع كارايسكاكي ثم دقيقة أو دقيقتان. اطلبوا طاولة في الطابق الأرضي لأن بعض الغرف على درج. إن وُجد طابور فاجلسوا في مقهى قريب وينتظر واحد منكم. اتصلوا أولاً: ‎+30 210 321 4144.', 'Ταξί έως τη γωνία της Καραϊσκάκη. Ζητήστε τραπέζι στο ισόγειο. Τηλεφωνήστε πρώτα: 210 321 4144.'])],
+  [d4, 'Stroll through Monastiraki', null],
+  [d4, 'Lunch', 'eat-nikitas', '13:15'],
+  [d4, 'Rest', at('14:30')],
+  [d4, 'Christmas Factory', at('17:00', null, ['Taxi to the gate at Pireos 100. Find a table in the café first: that is the meeting point, and the adults take turns on the rides with the children. Listed as open 12:00–23:00 on 1 January. Buy tickets online first.', 'מונית עד השער ברחוב פיראוס 100. קודם תופסים שולחן בבית הקפה: זו נקודת המפגש, והמבוגרים מתחלפים עם הילדים במתקנים. לפי הפרסום פתוח ב־1 בינואר 12:00–23:00. קנו כרטיסים מראש באינטרנט.', 'تاكسي إلى البوابة في شارع بيريوس 100. احجزوا طاولة في المقهى أولاً كنقطة لقاء، ويتناوب الكبار مع الأطفال على الألعاب. مفتوح 12:00–23:00 حسب المنشور. اشتروا التذاكر مسبقاً.', 'Ταξί έως Πειραιώς 100. Πρώτα τραπέζι στο καφέ ως σημείο συνάντησης. Ανοιχτό 1/1 12:00–23:00. Εισιτήρια online.'])],
+  [d4, 'Dinner', at('19:15')],
+  [d5, 'Breakfast', at('09:00')],
+  [d5, 'Taxi or van to the zoo', at('10:30', ['Taxi to the planetarium', 'מונית לפלנטריום', 'تاكسي إلى القبة الفلكية', 'Ταξί για το Πλανητάριο'], ['Ask for the entrance at Pentelis 11.', 'בקשו את הכניסה ברחוב פנטליס 11.', 'اطلبوا المدخل في شارع بينتيليس 11.', 'Είσοδος από Πεντέλης 11.'])],
+  [d5, 'Attica Zoological Park', at('11:00', ['Planetarium: a film on a giant dome', 'פלנטריום: סרט על כיפה ענקית', 'القبة الفلكية: فيلم على قبة عملاقة', 'Πλανητάριο: ταινία σε τεράστιο θόλο'], ['Everyone sits for the whole show, and there is a lift. Choose a children’s show between 11:00 and 12:30. The films are recommended from age 5, so ask about younger children, and ask for the English headphones. Check the times and buy tickets first: +30 210 946 9600.', 'כולם יושבים לאורך כל ההקרנה, ויש מעלית. בחרו הקרנה לילדים בין 11:00 ל־12:30. הסרטים מומלצים מגיל 5, אז שאלו לגבי ילדים קטנים יותר, ובקשו אוזניות באנגלית. בדקו שעות וקנו כרטיסים מראש: ‎+30 210 946 9600.', 'الجميع جالسون طوال العرض وهناك مصعد. اختاروا عرضاً للأطفال بين 11:00 و12:30. يُنصح به من عمر 5 سنوات، فاسألوا عن الأصغر سناً، واطلبوا سماعات بالإنجليزية. تحققوا من المواعيد: ‎+30 210 946 9600.', 'Όλοι καθιστοί, υπάρχει ασανσέρ. Παιδική παράσταση 11:00–12:30, από 5 ετών. Ώρες και εισιτήρια: 210 946 9600.'], { place: 'planetarium', icon: 'sparkles' })],
+  [d5, 'Lunch', 'eat-nisos', '13:15'],
+  [d5, 'Rest', at('14:45')],
+  [d5, 'Lycabettus', 'eat-roof', '17:00', 'coffee'],
+  [d5, 'Christmas lights in Psyrri', null],
+  [d5, 'Dinner', at('19:00', null, ['Taxi to the corner of Karaiskaki Street, 1–2 minutes from the door. The decorated street is right there, so you see the lights without a walk. Order moussaka, slow-cooked lamb and baked feta with honey; pasta or chicken with chips for the children.', 'מונית עד פינת רחוב קראיסקאקי, דקה־שתיים מהדלת. הרחוב המקושט ממש שם, אז רואים את האורות בלי לטייל ברגל. הזמינו מוסקה, כבש בבישול ארוך ופטה אפויה בדבש; לילדים פסטה או עוף עם צ׳יפס.', 'تاكسي إلى زاوية شارع كارايسكاكي، دقيقة أو دقيقتان من الباب. الشارع المزيّن هناك مباشرة. اطلبوا مسقعة ولحم خروف وفيتا بالعسل؛ وللأطفال باستا أو دجاج.', 'Ταξί έως τη γωνία της Καραϊσκάκη. Ο στολισμένος δρόμος είναι ακριβώς εκεί. Μουσακάς, αρνί, φέτα με μέλι.'])],
+  [d6, 'Breakfast', at('09:30')],
+  [d6, 'Flisvos Marina', at('10:30', ['Slow morning: pack the suitcases', 'בוקר רגוע: אורזים את המזוודות', 'صباح هادئ: توضيب الحقائب', 'Ήρεμο πρωινό: βαλίτσες'], ['Packing now leaves the evening free for an early bedtime.', 'אורזים עכשיו, ובערב נשאר רק ללכת לישון מוקדם.', 'التوضيب الآن يترك المساء للنوم المبكر.', 'Έτσι το βράδυ μένει ελεύθερο για νωρίς ύπνο.'], { place: '', icon: 'luggage' })],
+  [d6, 'Lunch', 'eat-agora', '13:00'],
+  [d6, 'SNFCC: Makers', at('14:00', null, ['Everything is flat and close together, with benches by the water. A wheelchair can be borrowed, and there are electric carts for anyone who needs a ride; call before: +30 216 809 1000. Skating is free, from age 5; younger children can enjoy the market and the playground. Anyone who is tired can take a taxi back earlier.', 'הכול מישורי וקרוב, עם ספסלים מול המים. אפשר לשאול כיסא גלגלים, ויש רכבים חשמליים למי שצריך הסעה בפארק; התקשרו לפני: ‎+30 216 809 1000. החלקה חינם, מגיל 5; לקטנים יותר יש שוק וגן שעשועים. מי שמתעייף יכול לחזור במונית מוקדם יותר.', 'كل شيء مستوٍ وقريب مع مقاعد قرب الماء. يمكن استعارة كرسي متحرك وهناك عربات كهربائية؛ اتصلوا أولاً: ‎+30 216 809 1000. التزلج مجاني من عمر 5؛ وللأصغر السوق والملعب. من يتعب يعود بالتاكسي مبكراً.', 'Όλα επίπεδα και κοντά, με παγκάκια. Δανεισμός αμαξιδίου και ηλεκτρικά οχήματα, τηλεφωνήστε: 216 809 1000. Δωρεάν πατινάζ από 5 ετών.'])],
+  [d7, 'Check out', { note: ['A van from the hotel door, booked the night before, with room for six and the suitcases. Unused return metro tickets stay as a backup.', 'ואן מדלת המלון שהוזמן ערב קודם, עם מקום לשישה ולמזוודות. אם נשארו כרטיסי מטרו חזור, הם הגיבוי.', 'فان من باب الفندق محجوز من الليلة السابقة، يتسع لستة وللحقائب. تذاكر المترو المتبقية للاحتياط.', 'Βαν από την πόρτα, με κράτηση από το προηγούμενο βράδυ. Τα εισιτήρια του μετρό μένουν για εφεδρεία.'], icon: 'car-taxi-front', go: undefined }],
+];
+const TODO = [
+  ['call-planet', d4, ['Planetarium: check Saturday’s times and buy tickets, +30 210 946 9600', 'פלנטריום: לבדוק שעות לשבת ולקנות כרטיסים, ‎+30 210 946 9600', 'القبة الفلكية: التحقق من مواعيد السبت وشراء التذاكر، ‎+30 210 946 9600', 'Πλανητάριο: ώρες Σαββάτου και εισιτήρια, 210 946 9600']],
+  ['call-roof', d4, ['Roof garden: book for six, Saturday 17:00, and ask for a table by the window near the lift, +30 214 100 6290', 'גג עם נוף: להזמין לשישה, שבת 17:00, ולבקש שולחן ליד החלון וקרוב למעלית, ‎+30 214 100 6290', 'حديقة السطح: حجز لستة، السبت 17:00، وطاولة قرب النافذة والمصعد، ‎+30 214 100 6290', 'Roof garden: κράτηση για έξι, Σάββατο 17:00, κοντά στο ασανσέρ, 214 100 6290']],
+  ['call-snfcc', d5, ['SNFCC: ask for a wheelchair or an electric cart for Sunday 13:00, +30 216 809 1000', 'מרכז ניארכוס: לבקש כיסא גלגלים או רכב חשמלי ליום ראשון 13:00, ‎+30 216 809 1000', 'مركز نيارخوس: طلب كرسي متحرك أو عربة كهربائية للأحد 13:00، ‎+30 216 809 1000', 'ΚΠΙΣΝ: αμαξίδιο ή ηλεκτρικό όχημα για Κυριακή 13:00, 216 809 1000']],
+];
+/** Items that the family renamed or already ticked stay as they are. */
+export function easyDays(o, EATS, meal) {
+  const en = a => Array.isArray(a.title) ? a.title[0] : '', gone = new Set();
+  o.plan = o.plan.map(a => {
+    if (a.done) return a; const s = STEPS.find(([d, t]) => d === a.date && en(a).startsWith(t)); if (!s) return a; if (s[2] === null) { gone.add(a.id); return a; }
+    if (typeof s[2] !== 'string') { const n = { ...a, ...s[2] }; if (n.go === undefined) delete n.go; return n; }
+    const p = EATS.find(e => e.id === s[2]); return { ...a, place: p.id, time: s[3], icon: s[4] || a.icon, title: meal[s[4] ? 'view' : 'lunch'].map((t, i) => `${t}: ${p.name[i]}`), note: p.order };
+  }).filter(a => !gone.has(a.id));
+  o.check = o.check.filter(c => c.done || !/\bto the zoo\b|for the zoo|Lycabettus/i.test(en(c)));
+  if (o.plan.length) for (const [id, date, title] of TODO) if (!o.check.some(c => c.id === id)) o.check.push({ id, date, title, done: false });
+  o.maxWalk = 5; return o;
+}

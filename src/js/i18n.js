@@ -607,6 +607,7 @@ bk_no|No need to book. Phone:|אין צורך להזמין. טלפון:|لا ح�
 mlNote|The dishes are suggestions. Menus and holiday hours can change, so check by phone.|המנות הן הצעות. תפריטים ושעות בחג יכולים להשתנות, אז בדקו בטלפון.|الأطباق اقتراحات. قد تتغير القوائم وساعات العيد، فتأكدوا بالهاتف.|Τα πιάτα είναι προτάσεις. Μενού και ωράριο μπορεί να αλλάξουν, τηλεφωνήστε.
 alFixed|time corrected for {n}|הזמן תוקן ב־{n}|صُحّح وقت {n}|διορθώθηκε η ώρα σε {n}
 alEst|≈ {n} without the exact capture time, for example from WhatsApp. To correct one, add the original from the phone’s gallery, or open it and tap the pencil.|≈ ב־{n} אין שעת צילום מדויקת, למשל כשהתמונה הגיעה מוואטסאפ. לתיקון: הוסיפו את המקור מהגלריה של מי שצילם, או פתחו את התמונה והקישו על העיפרון.|≈ {n} بلا وقت تصوير دقيق، مثل صور واتساب. للتصحيح: أضيفوا الأصل من معرض الهاتف، أو افتحوا الصورة واضغطوا القلم.|≈ {n} χωρίς ακριβή ώρα λήψης, π.χ. από WhatsApp. Προσθέστε το πρωτότυπο ή ανοίξτε τη φωτογραφία και πατήστε το μολύβι.
+walkEasy|No walk of 5 minutes or more: a taxi takes you door to door, without the metro. You are six, so ask for a van or order two taxis.|בלי הליכה של 5 דקות או יותר: מונית מדלת לדלת, בלי מטרו. אתם שישה, אז בקשו ואן או הזמינו שתי מוניות.|لا مشي لخمس دقائق أو أكثر: تاكسي من الباب إلى الباب، بلا مترو. أنتم ستة، فاطلبوا فان أو سيارتي أجرة.|Καμία διαδρομή 5 λεπτών ή περισσότερο: ταξί πόρτα πόρτα, χωρίς μετρό. Είστε έξι: βαν ή δύο ταξί.
 `;
 export const LANGS = { en: 'English', he: 'עברית', ar: 'العربية', el: 'Ελληνικά' };
 const order = ['en', 'he', 'ar', 'el'];

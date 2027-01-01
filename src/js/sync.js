@@ -60,7 +60,7 @@ export async function create() { F = fresh(newKey()); await keep(); await connec
 /** full: take the whole trip from the group. origin: the trip file both phones started from, so that later edits on this phone are sent too. */
 export async function join(key, { full = false, origin } = {}) {
   if (!isKey(key)) throw new Error('badKey'); if (F?.key === key) { if (origin) await connect(); return; }
-  F = fresh(key); if (origin) F.base = flat(migrate(origin)); F.joining = full; await keep(); await connect(); if (origin) await changed(true);
+  F = fresh(key); held = []; if (origin) F.base = flat(migrate(origin)); F.joining = full; await keep(); await connect(); if (origin) await changed(true);
 }
 export async function leave() { held = []; dbox = null; F = null; box = null; drop(); clearTimeout(timer); await db.del('kv', 'fam'); set('off'); }
 let line = Promise.resolve(); const queue = m => { const f = F; line = line.then(() => F === f && got(m)).catch(x => console.warn('group', x.message)); return line; };
@@ -106,7 +106,6 @@ async function door(e) {
 const up = () => socks.some(s => s.ok), drop = () => { const l = socks; socks = []; for (const s of l) { clearTimeout(s.again); s.ws?.close(); } };
 const SLOTS = ['sa', 'sb'].flatMap(s => Array.from({ length: MAX }, (_, i) => `${s}.${i}`));
 async function connect() {
-  early = [];
   const f = F; box = await open(f.key); dbox = f.dk ? await open(f.dk) : null; if (F !== f) return; drop(); parts.clear(); if (!navigator.onLine) return set('wait'); set('wait');
   socks = (globalThis.__relay || RELAYS).map(url => ({ url, wait: 2000, acks: new Map() })); socks.forEach(dial);
 }
@@ -132,27 +131,27 @@ async function got(m) {
   if (!F) return; const [, id, i, n, d] = /^(\w+)\.(\d+)\.(\d+)\.([\w-]+)$/.exec(m.content || '') || []; if (!id || F.ids.includes(id) || +n > MAX) return;
   let p = parts.get(id); if (!p) parts.set(id, p = []); p[+i] = d; if (p.filter(Boolean).length < +n) return; parts.delete(id);
   let o; try { o = await box.unseal(p.join('')); } catch { return; } if (o.id !== id) return; let au = null;
-  if (F.mgr) { const pk = o.u === '*' ? F.mgr : S.members.find(x => x.id === o.u)?.pk; if (F.joining && !(o.u === '*' && JSON.parse(o.j).k === 'snap')) { held.push(m); return; } let good = false; try { good = !!pk && schnorr.verify(un16(o.g), await sha(o.j), un16(pk)); } catch { } if (!good) return; au = o.u === '*' ? { mgr: 1 } : { id: o.u }; o = JSON.parse(o.j); if (o.id !== id) return; if (!au.mgr) o.from = au.id; }
+  if (F.mgr) { const pk = o.u === '*' ? F.mgr : S.members.find(x => x.id === o.u)?.pk; if (F.joining && !(o.u === '*' && JSON.parse(o.j).k === 'snap')) { parts.set(id, p); held.push(m); return; } /* all its parts stay, so that it can be read again */ let good = false; try { good = !!pk && schnorr.verify(un16(o.g), await sha(o.j), un16(pk)); } catch { } if (!good) return; au = o.u === '*' ? { mgr: 1 } : { id: o.u }; o = JSON.parse(o.j); if (o.id !== id) return; if (!au.mgr) o.from = au.id; }
+  if (!F.mgr && F.joining && o.k === 'set') { parts.set(id, p); held.push(m); return; } // a change that came before the trip itself: read it again afterwards
   F.ids.push(id); F.ids = F.ids.slice(-500); F.last = Math.max(F.last, Math.min((m.created_at || 0) * 1000, Date.now())); F.clock = Math.max(F.clock, Math.min(+o.t || 0, Date.now() + 6e4));
-  await take(o, au); await keep(); if (F?.mgr && !F.joining && held.length) { const h = held.sort((a, b) => a.created_at - b.created_at); held = []; h.forEach(queue); }
+  await take(o, au); await keep(); if (F && !F.joining && held.length) { const h = held.sort((a, b) => a.created_at - b.created_at); held = []; h.forEach(queue); }
 }
 const who = x => S.members.some(m => m.id === x) ? x : '';
 const addMsg = m => { if (!m || typeof m.text !== 'string' || F.msgs.some(x => x.id === m.id)) return false; F.msgs.push({ id: String(m.id), text: m.text.slice(0, 1000), from: String(m.from || ''), dev: String(m.dev || ''), t: +m.t || 0, ...(isFinite(m.lat) && m.lat ? { lat: +m.lat, lon: +m.lon } : {}), ...(m.sos ? { sos: 1 } : {}) }); F.msgs.sort((a, b) => a.t - b.t); F.msgs = F.msgs.slice(-300); return true; };
 const addLoc = (id, l) => { if (!who(id) || !isFinite(l?.lat) || !isFinite(l?.lon) || (S.locs[id]?.ts || 0) >= +l.ts) return false; S.locs[id] = { lat: +l.lat, lon: +l.lon, acc: +l.acc || 0, ts: +l.ts }; return true; };
 const saw = o => { F.on ||= {}; const t = Math.min(+o.t || 0, Date.now()), p = F.on[o.from]; if (p && p.t >= t) return; F.on[o.from] = { t, ...(o.off ? { off: 1 } : {}) }; on.seen?.(); };
-let early = []; // changes that came before the trip itself, while joining
 async function take(o, au) {
   const mine = o.dev === F.dev; if (o.k === 'moved') { if (!F.mgr) { await leave(); on.moved?.(); } return; }
   if (o.k === 'msg' && !mine && who(o.from)) saw(o);
   if (o.k === 'msg') { if (addMsg(o) && !mine) on.msg?.(F.msgs.find(x => x.id === o.id)); return; }
   if (o.from && who(o.from) && !mine && (o.k === 'on' || o.k === 'loc')) saw(o); if (mine) return; if (o.k === 'on') return;
   if (o.k === 'loc') { if (addLoc(o.from, o)) { await db.save(); on.change?.('loc'); } return; }
-  if (o.k === 'set') { if (F.joining) { early.push([o, au]); return; } await changed(true); if (merge(S, F, o.ops, au)) { await db.save(); on.change?.('set'); } return; }
+  if (o.k === 'set') { if (F.joining) return; await changed(true); if (merge(S, F, o.ops, au)) { await db.save(); on.change?.('set'); } return; }
   if (o.k === 'hi') { if (F.mgr) return; const f = F; if (F.joining || Date.now() - o.t > 432e5) return; setTimeout(async () => { if (F !== f || answers.has(o.id)) return; await changed(true); await snap(o.full, o.id); }, 600 + Math.random() * 3000); return; }
   if (o.k === 'snap') {
     if (F.mgr && !au?.mgr) return; answers.add(o.re); if (F.joining && !o.full) return; let n = 0;
     if (F.joining) { for (const l of LISTS) S[l] = []; F.base = {}; F.t = {}; F.joining = false; n = 1; } else await changed(true);
-    n += merge(S, F, o.ops, au); if (F.mgr && !F.msk) S.me = F.meId; for (const m of o.msgs || []) addMsg(m); for (const [k, l] of Object.entries(o.locs || {})) addLoc(k, l); for (const [x, y] of early.splice(0)) merge(S, F, x.ops, y); if (!member(S.me)) S.me = ''; await db.save(); on.change?.(n === 0 ? 'chat' : 'snap');
+    n += merge(S, F, o.ops, au); if (F.mgr && !F.msk) S.me = F.meId; for (const m of o.msgs || []) addMsg(m); for (const [k, l] of Object.entries(o.locs || {})) addLoc(k, l); if (!member(S.me)) S.me = ''; await db.save(); on.change?.(n === 0 ? 'chat' : 'snap');
   }
 }
 const member = id => S.members.some(m => m.id === id);
