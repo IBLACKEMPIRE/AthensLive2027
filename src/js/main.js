@@ -7,7 +7,7 @@ import { APPS, TARIFF, CENTRE, cars, fare, uber, store } from './ride.js';
 import { OMONIA, ROW, THERE, OMO, OTHER, BACK, SAFE, WHENVAN, VAN_URL, SRC, trains, options } from './airport.js';
 import { BEFORE, FOOD, NOBOOK, AIRLINES, TICKETS } from './before.js';
 import { ABOUT } from './about.js'; import * as album from './album.js'; import * as food from './food.js'; import { EATS } from './meals.js';
-export const VERSION = '2.12';
+export const VERSION = '2.13';
 import { heb, hebHours } from './hebrew.js';
 import { PLACES, MARKETS, TRANSPORT, FESTIVE, PHRASES, DATES, TRIP, uid, colour, defaults, DAYS, MOOD } from './seed.js';
 import { dist, bearing, fmtDist, progress, search, parseLoc, settle, zoned } from './geo.js';
