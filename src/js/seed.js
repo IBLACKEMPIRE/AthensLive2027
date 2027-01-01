@@ -7,12 +7,12 @@ export const DAYS = {
   '2026-12-30': ['xmas-village', ['Christmas markets day', 'יום של שוקי חג מולד', 'يوم أسواق الميلاد', 'Ημέρα χριστουγεννιάτικων αγορών']],
   '2026-12-31': ['xmas-square', ['New Year’s Eve', 'ערב השנה החדשה', 'ليلة رأس السنة', 'Παραμονή Πρωτοχρονιάς']],
   '2027-01-01': ['snfcc', ['Illusions, Plaka and skating', 'אשליות, פלאקה והחלקה', 'أوهام وبلاكا وتزلج', 'Ψευδαισθήσεις, Πλάκα και πατινάζ']],
-  '2027-01-02': ['zoo', ['Animals, sunset and lights', 'חיות, שקיעה ואורות', 'حيوانات وغروب وأضواء', 'Ζώα, ηλιοβασίλεμα και φώτα']],
-  '2027-01-03': ['flisvos', ['Fish, sea and Santa’s Park', 'דגים, ים ופארק סנטה', 'أسماك وبحر وحديقة سانتا', 'Ψάρια, θάλασσα και Πάρκο του Άη Βασίλη']],
+  '2027-01-02': ['national-garden', ['Garden, sunset and lights', 'גן, שקיעה ואורות', 'حديقة وغروب وأضواء', 'Κήπος, ηλιοβασίλεμα και φώτα']],
+  '2027-01-03': ['syntagma', ['Parade and old cars', 'מצעד ומכוניות עתיקות', 'عرض وسيارات قديمة', 'Παρέλαση και παλιά αυτοκίνητα']],
   '2027-01-04': ['airport', ['Time to fly home', 'חוזרים הביתה', 'العودة إلى البيت', 'Ώρα για το σπίτι']],
 };
 /** Photos that set a mood instead of showing the exact place. */
-import { fillMeals, EATS, WORDS } from './meals.js'; import { easyDays, bringBack, aquarium, today, swap, late, italian } from './easy.js';
+import { fillMeals, EATS, WORDS } from './meals.js'; import { easyDays, bringBack, aquarium, today, swap, late, italian, near } from './easy.js';
 export const MOOD = ['xmas-village', 'xmas-park'];
 export const DATES = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'];
 
@@ -49,6 +49,12 @@ export const PLACES = [
   { id: 'aquarium', icon: 'fish', lat: 38.03457, lon: 23.79198, name: ['XPLORE Oceans aquarium', 'אקווריום XPLORE Oceans', 'أكواريوم XPLORE Oceans', 'Ενυδρείο XPLORE Oceans'],
     info: ['About 20 tanks with sharks, rays, jellyfish and seahorses, in the Golden Hall mall in Marousi. All indoors, and small: about an hour is enough. Check holiday hours and prices first: +30 210 688 5450.', 'כ־20 מכלים עם כרישים, טריגונים, מדוזות וסוסוני ים, בקניון Golden Hall במרוסי. הכול מקורה ולא גדול: שעה בערך מספיקה. בדקו לפני שעות חג ומחירים: ‎+30 210 688 5450.', 'نحو 20 حوضاً فيها أسماك قرش وشفنين وقناديل بحر وأحصنة بحر، في مول Golden Hall في ماروسي. كله داخلي وصغير: ساعة تقريباً تكفي. تحققوا من المواعيد والأسعار: ‎+30 210 688 5450.', 'Περίπου 20 δεξαμενές με καρχαρίες, σαλάχια, μέδουσες και ιππόκαμπους, στο Golden Hall. Μία ώρα αρκεί. Ώρες και τιμές: 210 688 5450.'],
     url: 'https://www.athens24.com/directory/aquarium-athens-xplore-oceans.html', src: 'https://www.turbopass.com/en/athens/attractions/xplore-oceans-aquarium' },
+  { id: 'garden-play', icon: 'trees', lat: 37.97208, lon: 23.73869, name: ['National Garden playground', 'גן השעשועים בגן הלאומי', 'ملعب الحديقة الوطنية', 'Παιδική χαρά Εθνικού Κήπου'],
+    info: ['A big wooden playground with slides and a sandpit, and many benches. Free. The gate is on Irodou Attikou Street, so a taxi can stop right next to it. Listed as open 09:00–18:30.', 'גן שעשועים גדול מעץ עם מגלשות וארגז חול, והרבה ספסלים. חינם. השער ברחוב אירודו אטיקו, כך שמונית עוצרת ממש לידו. לפי הפרסום פתוח 09:00–18:30.', 'ملعب خشبي كبير فيه زلاقات ورمل ومقاعد كثيرة. مجاني. البوابة في شارع إيرودو أتيكو فيتوقف التاكسي بجانبها. 09:00–18:30 حسب المنشور.', 'Μεγάλη ξύλινη παιδική χαρά με παγκάκια. Δωρεάν. Είσοδος από Ηρώδου Αττικού. 09:00–18:30.'],
+    url: 'https://www.cityofathens.gr/', src: 'https://www.cityofathens.gr/' },
+  { id: 'motor', icon: 'car', lat: 37.99134, lon: 23.72998, name: ['Hellenic Motor Museum', 'מוזיאון המכוניות', 'متحف السيارات', 'Ελληνικό Μουσείο Αυτοκινήτου'],
+    info: ['About 110 cars on three floors, all indoors. Weekends listed as 11:00–18:00, but closed on 1 and 2 January. Listed prices: €12, reduced €10 (ages 6–18 and over 65). Phone: +30 210 881 6187.', 'כ־110 מכוניות בשלוש קומות, הכול מקורה. בסופי שבוע לפי הפרסום 11:00–18:00, אבל סגור ב־1 וב־2 בינואר. מחירים לפי הפרסום: €12, מוזל €10 (גיל 6–18 ומעל 65). טלפון: ‎+30 210 881 6187.', 'نحو 110 سيارات في ثلاثة طوابق، كله داخلي. نهاية الأسبوع 11:00–18:00 حسب المنشور، ومغلق في 1 و2 يناير. ‎€12، مخفض ‎€10. هاتف: ‎+30 210 881 6187.', 'Περίπου 110 αυτοκίνητα σε τρεις ορόφους. Σ/Κ 11:00–18:00, κλειστά 1 και 2/1. €12, μειωμένο €10. 210 881 6187.'],
+    url: 'https://www.hellenicmotormuseum.gr/', src: 'https://www.activebaby.gr/company/hellenic-motor-museum' },
   { id: 'planetarium', icon: 'sparkles', lat: 37.93993, lon: 23.69664, name: ['Eugenides Planetarium', 'פלנטריום אבגנידס', 'قبة إفغينيذيس الفلكية', 'Ευγενίδειο Πλανητάριο'],
     info: ['Films about space and nature on a huge dome, all seated. Regular price listed as €7, children and over 65 €5. Recommended from age 5. Entrance at Pentelis 11. Holiday times change, so check first: +30 210 946 9600.', 'סרטים על החלל והטבע על כיפה ענקית, כולם בישיבה. מחיר רגיל לפי האתר €7, ילדים ומעל גיל 65 €5. מומלץ מגיל 5. הכניסה ברחוב פנטליס 11. שעות החג משתנות, אז בדקו לפני: ‎+30 210 946 9600.', 'أفلام عن الفضاء والطبيعة على قبة ضخمة، الجميع جلوس. السعر العادي ‎€7، والأطفال وفوق 65 عاماً ‎€5. يُنصح به من عمر 5. المدخل بينتيليس 11. تحققوا من المواعيد: ‎+30 210 946 9600.', 'Ταινίες σε τεράστιο θόλο. Κανονικό €7, μειωμένο €5. Από 5 ετών. Είσοδος Πεντέλης 11. Ώρες: 210 946 9600.'],
     url: 'https://www.eef.edu.gr/el/programme/', src: 'https://www.eef.edu.gr/el/programme/polaris/' },
@@ -199,14 +205,14 @@ let n = 0;
 export const uid = () => Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 6);
 export function defaults() {
   const nm = (en, he, ar, el) => [en, he, ar, el];
-  return italian(late(swap(today(aquarium(bringBack(easyDays(hill(fillMeals({
-    app: 'athens-live', v: 1, rev: 12, lang: '', me: '',
+  return near(italian(late(swap(today(aquarium(bringBack(easyDays(hill(fillMeals({
+    app: 'athens-live', v: 1, rev: 13, lang: '', me: '',
     members: [1, 2, 3, 4, 5, 6].map((i, k) => ({ id: 'm' + i, name: k < 4 ? nm(`Adult ${i}`, `מבוגר ${i}`, `بالغ ${i}`, `Ενήλικας ${i}`) : nm(`Child ${i - 4}`, `ילד/ה ${i - 4}`, `طفل ${i - 4}`, `Παιδί ${i - 4}`), kind: k < 4 ? 'adult' : 'child', phone: '', color: colour(k) })),
     flights: [{ id: 'out', dir: 'outbound', no: '', from: 'TLV', to: 'ATH', dep: '', arr: '', ref: '' }, { id: 'in', dir: 'inbound', no: '', from: 'ATH', to: 'TLV', dep: '', arr: '', ref: '' }],
     hotel: { name: '', address: '', phone: '', ref: '', note: '', lat: null, lon: null, checkin: '2026-12-29', checkout: '2027-01-04' },
     plan: PLAN.map(a => ({ id: uid(), ...a })), photos: [], shared: [], maxWalk: 15, expenses: [], rate: { v: null, ts: 0 }, target: null,
     meeting: [], locs: {}, contacts: [], check: [...CHECK.map(title => ({ id: uid(), title, done: false })), ...TODO.map(([date, title]) => ({ id: uid(), date, title, done: false }))], favs: [], weather: null, theme: 'light', avoidSteps: false, voice: false, installSeen: false, booked: {}, under6: 0,
-  })), EATS, WORDS), PLAN, HILL[0], EATS, WORDS)), PLAN, EATS, WORDS), PLAN, EATS, WORDS)), EATS);
+  })), EATS, WORDS), PLAN, HILL[0], EATS, WORDS)), PLAN, EATS, WORDS), PLAN, EATS, WORDS)), EATS), EATS, WORDS);
 }
 
 const HILL = [['Lycabettus at sunset, and Athens lit up', 'ליקביטוס: שקיעה ואתונה מוארת', 'ليكابيتوس: الغروب وأثينا المضيئة', 'Λυκαβηττός: ηλιοβασίλεμα και φώτα'], ['Taxi to the cable car at Aristippou 1, Kolonaki. A return ticket is €13 each; ask about a children’s fare and bring cash. The sun sets at about 17:15. Stay until the city lights up, see the little white church of St George, and be back down by 18:15. It is windy at the top, so bring coats, and hold the children’s hands by the wall. If it is cloudy or raining, go on Sunday 3 January at 09:45 instead.', 'מונית לרכבל ברחוב אריסטיפו 1, קולונאקי. כרטיס הלוך ושוב €13 לאדם; שאלו על מחיר לילדים וקחו מזומן. השקיעה בערך ב־17:15. נשארים עד שהעיר נדלקת, רואים את כנסיית גאורגיוס הקדוש הלבנה, ויורדים עד 18:15. למעלה יש רוח, אז קחו מעילים, והחזיקו לילדים ידיים ליד המעקה. אם מעונן או יורד גשם, עוברים ליום ראשון 3 בינואר ב־09:45.', 'تاكسي إلى التلفريك في شارع أريستيبو 1، كولوناكي. التذكرة ذهاباً وإياباً ‎€13 للشخص؛ اسألوا عن سعر الأطفال وخذوا نقوداً. الغروب نحو 17:15. ابقوا حتى تضيء المدينة، وشاهدوا كنيسة القديس جورج البيضاء، وانزلوا قبل 18:15. الجو عاصف في الأعلى، فخذوا معاطف وأمسكوا أيدي الأطفال قرب الحاجز. إن كان الجو غائماً أو ماطراً فاذهبوا الأحد 3 يناير 09:45.', 'Ταξί έως το τελεφερίκ, Αριστίππου 1, Κολωνάκι. Με επιστροφή €13 το άτομο. Δύση περίπου 17:15, κάτω έως 18:15. Πάρτε μπουφάν και μετρητά. Με συννεφιά ή βροχή, Κυριακή 3/1 στις 09:45.']];
@@ -247,6 +253,7 @@ export function update(o, from) {
   if (from < 10) swap(o, PLAN, EATS, WORDS);
   if (from < 11) late(o);
   if (from < 12) italian(o, EATS);
-  o.rev = 12;
+  if (from < 13) near(o, EATS, WORDS);
+  o.rev = 13;
   return o;
 }
